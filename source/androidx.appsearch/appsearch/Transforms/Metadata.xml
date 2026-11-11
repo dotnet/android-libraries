@@ -1,0 +1,14 @@
+<metadata>
+  <attr path="/api/package[@name='androidx.appsearch.usagereporting']" name="managedName">AndroidX.AppSearch.UsageReporting</attr>
+  <attr path="/api/package[@name='androidx.appsearch.safeparcel']" name="managedName">AndroidX.AppSearch.SafeParcel</attr>
+  <attr path="/api/package[@name='androidx.appsearch.safeparcel.stub']" name="managedName">AndroidX.AppSearch.SafeParcel.Stub</attr>
+
+  <!-- Keep the concrete build return type instead of the package-private base builder's method. -->
+  <remove-node path="/api/package[@name='androidx.appsearch.usagereporting']/class/method[@name='build' and @return='androidx.appsearch.usagereporting.TakenAction']" />
+
+  <!-- Concrete statistics builders expose build with their own return types. -->
+  <remove-node path="/api/package[@name='androidx.appsearch.stats']/class[@name='BaseStats.Builder']/method[@name='build' and @visibility='protected']" />
+
+  <attr path="/api/package[@name='androidx.appsearch.safeparcel']/class[implements[@name='android.os.Parcelable.Creator']]/method[@name='createFromParcel']" name="managedReturn">Java.Lang.Object</attr>
+  <attr path="/api/package[@name='androidx.appsearch.safeparcel']/class[implements[@name='android.os.Parcelable.Creator']]/method[@name='newArray']" name="managedReturn">Java.Lang.Object[]</attr>
+</metadata>

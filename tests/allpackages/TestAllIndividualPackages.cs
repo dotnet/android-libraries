@@ -163,6 +163,41 @@ public class TestAllIndividualPackages
 	}
 
 	[Test]
+	[TestCase ("appsearch", "Xamarin.AndroidX.AppSearch", "AndroidX.AppSearch.UsageReporting", "ClickAction")]
+	[TestCase ("appsearch-builtin-types", "Xamarin.AndroidX.AppSearch.BuiltInTypes", "AndroidX.AppSearch.BuiltInTypes", "Alarm")]
+	[TestCase ("appsearch-builtin-types", "Xamarin.AndroidX.AppSearch.BuiltInTypes", "AndroidX.AppSearch.BuiltInTypes", "Thing")]
+	[TestCase ("appsearch-local-storage", "Xamarin.AndroidX.AppSearch.LocalStorage", "AndroidX.AppSearch.LocalStorage.Stats", "ClickStats")]
+	public void AppSearchBuildersKeepConcreteReturnTypes (string artifact, string assemblyName, string ns, string name)
+	{
+		var assembly_dir = Path.Combine (base_dir, "generated", $"androidx.appsearch.{artifact}", "bin", configuration);
+		var assemblies = Directory.GetFiles (assembly_dir, $"{assemblyName}.dll", SearchOption.AllDirectories);
+
+		Assert.That (assemblies, Is.Not.Empty, "Build the AppSearch bindings before checking their builders.");
+
+		foreach (var assembly in assemblies) {
+			using var stream = File.OpenRead (assembly);
+			using var reader = new PEReader (stream);
+			var metadata = reader.GetMetadataReader ();
+			var type = metadata.TypeDefinitions.Single (handle => {
+				var definition = metadata.GetTypeDefinition (handle);
+				return metadata.GetString (definition.Namespace) == ns && metadata.GetString (definition.Name) == name;
+			});
+			var builder = metadata.GetTypeDefinition (type).GetNestedTypes ()
+				.Select (metadata.GetTypeDefinition)
+				.Single (definition => metadata.GetString (definition.Name) == "Builder");
+			var methods = builder.GetMethods ().Select (metadata.GetMethodDefinition)
+				.Where (method => metadata.GetString (method.Name) == "Build").ToArray ();
+
+			Assert.That (methods, Has.Length.EqualTo (1), assembly);
+			var signature = metadata.GetBlobReader (methods [0].Signature);
+			signature.ReadSignatureHeader ();
+			Assert.That (signature.ReadCompressedInteger (), Is.Zero);
+			Assert.That (signature.ReadSignatureTypeCode (), Is.EqualTo (SignatureTypeCode.TypeHandle));
+			Assert.That (signature.ReadTypeHandle (), Is.EqualTo ((EntityHandle) type), assembly);
+		}
+	}
+
+	[Test]
 	[Category ("Android")]
 	public Task TestAndroidDotNetAllPackages ()
 		=> TestAllPackages ("android", false);
