@@ -157,8 +157,11 @@ namespace Xamarin.Build.Download
 				if (File.Exists (flagFile))
 					return true;
 
-				if (!File.Exists (xbd.CacheFile) || !IsValidDownload (xbd.DestinationDir + ".sha256", xbd.CacheFile, xbd.Sha256)) {
+				var hashFile = xbd.DestinationDir + ".sha256";
+				if (!File.Exists (xbd.CacheFile) || !IsValidDownload (hashFile, xbd.CacheFile, xbd.Sha256)) {
 					try {
+						// The cached hash is for the old file, it must not validate the new one
+						File.Delete (hashFile);
 						int progress = -1;
 						DownloadProgressChangedEventHandler downloadHandler = (o, e) => {
 							if (e.ProgressPercentage % 10 != 0 || progress == e.ProgressPercentage)
@@ -187,6 +190,12 @@ namespace Xamarin.Build.Download
 
 				if (!File.Exists (xbd.CacheFile)) {
 					LogCodedError (ThisOrThat (xbd.CustomErrorCode, ErrorCodes.DownloadedFileMissing), ThisOrThat (xbd.CustomErrorMessage, () => string.Format ("Downloaded file '{0}' is missing.", xbd.CacheFile)));
+					return false;
+				}
+
+				if (!IsValidDownload (hashFile, xbd.CacheFile, xbd.Sha256)) {
+					File.Delete (xbd.CacheFile);
+					LogCodedError (ThisOrThat (xbd.CustomErrorCode, ErrorCodes.DownloadFailed), ThisOrThat (xbd.CustomErrorMessage, () => string.Format ("Downloaded file '{0}' does not match SHA256 '{1}'.", xbd.Url, xbd.Sha256)));
 					return false;
 				}
 

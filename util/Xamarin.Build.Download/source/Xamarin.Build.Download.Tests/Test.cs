@@ -326,6 +326,40 @@ namespace NativeLibraryDownloaderTests
 			Assert.True (File.Exists (Path.Combine (unpackDir, "Gson-2.11.0", "Gson-2.11.0.uncompressed")));
 		}
 
+		[Theory]
+		[InlineData ("payload", false)]
+		[InlineData ("other", false)]
+		[InlineData ("other", true)]
+		public void TestDownloadValidatesSha256 (string pinnedContent, bool hasCachedHash)
+		{
+			var source = Path.Combine (TempDir, "payload.jar");
+			File.WriteAllText (source, "payload");
+			var sha256 = Convert.ToHexString (System.Security.Cryptography.SHA256.HashData (Encoding.UTF8.GetBytes (pinnedContent)));
+
+			var unpackDir = GetTempPath ("unpacked");
+			Directory.CreateDirectory (unpackDir);
+			if (hasCachedHash)
+				File.WriteAllText (Path.Combine (unpackDir, "Fixture-1.0.0.sha256"), sha256);
+
+			var engine = new ProjectCollection ();
+			var prel = ProjectRootElement.Create (Path.Combine (TempDir, "project.csproj"), engine);
+			prel.SetProperty ("XamarinBuildDownloadDir", unpackDir);
+			prel.AddItem (
+				"XamarinBuildDownload", "Fixture-1.0.0", new Dictionary<string, string> {
+					{ "Url", new Uri (source).AbsoluteUri },
+					{ "Kind", "Uncompressed" },
+					{ "ToFile", "payload.jar" },
+					{ "Sha256", sha256 },
+				});
+			AddCoreTargets (prel);
+
+			var success = BuildProject (engine, new ProjectInstance (prel), "_XamarinBuildDownload", new MSBuildTestLogger ());
+
+			var expected = pinnedContent == "payload";
+			Assert.Equal (expected, success);
+			Assert.Equal (expected, File.Exists (Path.Combine (unpackDir, "Fixture-1.0.0", "payload.jar")));
+		}
+
 		//in google maps, the tar inside the tgz doesn't match the tgz name
 		[Fact]
 		public void TestGMapsDownload ()
