@@ -49,13 +49,18 @@ static class MavenArtifactDownloader
 
 			// Extract .aar files
 			if (Path.GetExtension (artifact_file) == ".aar") {
+				if (config_artifact.KotlinModuleNameToNormalize is string module_name) {
+					using var aar = File.Open (output_file, FileMode.Open, FileAccess.ReadWrite);
+					KotlinModuleNameNormalizer.Normalize (aar, module_name);
+				}
+
 				var extract_dir = Path.Combine (output_dir, config_artifact.ArtifactId!);
 
 				if (Directory.Exists (extract_dir))
 					Directory.Delete (extract_dir, true);
 
 				Directory.CreateDirectory (extract_dir);
-				ZipFile.ExtractToDirectory (artifact_file, extract_dir);
+				ZipFile.ExtractToDirectory (output_file, extract_dir);
 			}
 		});
 	}
