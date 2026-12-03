@@ -109,6 +109,6 @@ if (!diffs.Any()) {
 
 	var temps = GetFiles($"{temp}/**/*.md");
 	foreach (var t in temps.OrderBy(x => x.FullPath)) {
-		Information($"##vso[task.uploadsummary]{t}");
+		System.Console.WriteLine($"##vso[task.uploadsummary]{t}");
 	}
 }
