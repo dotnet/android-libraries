@@ -57,6 +57,9 @@ public class MavenArtifactConfig
 	[JsonProperty ("extraDependencies")]
 	public string? ExtraDependencies { get; set; }
 
+	[JsonProperty ("kotlinModuleNameToNormalize")]
+	public string? KotlinModuleNameToNormalize { get; set; }
+
 	[JsonProperty ("type")]
 	public BindingType? BindingsType { get; set; }
 

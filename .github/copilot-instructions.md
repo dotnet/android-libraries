@@ -117,6 +117,12 @@ See `source/GPS.Metadata.Common.xml` (ReflectedParcelable/Parcelable) and
 ### Build File Locking Errors (XARLP7024)
 Transient parallel build issue. Usually resolves on retry. If persistent, may need to reduce build parallelism in `build/cake/build-and-package.cake`.
 
+### R8 creates a Windows-invalid `.kotlin_module` path
+R8 can rebuild this path from the name in `@kotlin.Metadata`, even when the
+input JAR entry already uses underscores. For an affected AAR, set
+`kotlinModuleNameToNormalize` to the exact colon-bearing name in `config.json`.
+Rerun binderation to apply the rewrite to the staged AAR before packing.
+
 ### Identifying Failing Package from Build Logs
 Look for the `.csproj` path in error messages:
 ```

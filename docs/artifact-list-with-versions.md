@@ -244,10 +244,10 @@
 | 237|androidx.navigation:navigation-runtime-ktx                            |2.10.2              |Xamarin.AndroidX.Navigation.Runtime.Ktx                               |2.10.2              |
 | 238|androidx.navigation:navigation-ui                                     |2.10.2              |Xamarin.AndroidX.Navigation.UI                                        |2.10.2              |
 | 239|androidx.navigation:navigation-ui-ktx                                 |2.10.2              |Xamarin.AndroidX.Navigation.UI.Ktx                                    |2.10.2              |
-| 240|androidx.navigationevent:navigationevent                              |1.2.0               |Xamarin.AndroidX.NavigationEvent                                      |1.2.0               |
-| 241|androidx.navigationevent:navigationevent-android                      |1.2.0               |Xamarin.AndroidX.NavigationEvent.Android                              |1.2.0               |
-| 242|androidx.navigationevent:navigationevent-compose                      |1.2.0               |Xamarin.AndroidX.NavigationEvent.Compose                              |1.2.0               |
-| 243|androidx.navigationevent:navigationevent-compose-android              |1.2.0               |Xamarin.AndroidX.NavigationEvent.Compose.Android                      |1.2.0               |
+| 240|androidx.navigationevent:navigationevent                              |1.2.0               |Xamarin.AndroidX.NavigationEvent                                      |1.2.0.1             |
+| 241|androidx.navigationevent:navigationevent-android                      |1.2.0               |Xamarin.AndroidX.NavigationEvent.Android                              |1.2.0.1             |
+| 242|androidx.navigationevent:navigationevent-compose                      |1.2.0               |Xamarin.AndroidX.NavigationEvent.Compose                              |1.2.0.1             |
+| 243|androidx.navigationevent:navigationevent-compose-android              |1.2.0               |Xamarin.AndroidX.NavigationEvent.Compose.Android                      |1.2.0.1             |
 | 244|androidx.paging:paging-common                                         |3.5.3               |Xamarin.AndroidX.Paging.Common                                        |3.5.3               |
 | 245|androidx.paging:paging-common-jvm                                     |3.3.6               |Xamarin.AndroidX.Paging.Common.Jvm                                    |3.3.6.6             |
 | 246|androidx.paging:paging-common-ktx                                     |3.5.3               |Xamarin.AndroidX.Paging.Common.Ktx                                    |3.5.3               |
