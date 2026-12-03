@@ -22,12 +22,13 @@ static class KotlinModuleNameNormalizer
 		using var archive = new ZipArchive (aar, ZipArchiveMode.Update, leaveOpen: true);
 		var classes = archive.GetEntry ("classes.jar") ?? throw new InvalidDataException ("AAR is missing classes.jar.");
 		using var jar = new ZipArchive (classes.Open (), ZipArchiveMode.Update);
+		using var buffer = new MemoryStream ();
 		foreach (var entry in jar.Entries) {
 			if (!entry.FullName.EndsWith (".class", StringComparison.Ordinal))
 				continue;
 
 			using var stream = entry.Open ();
-			using var buffer = new MemoryStream ();
+			buffer.SetLength (0);
 			stream.CopyTo (buffer);
 			var data = buffer.GetBuffer ().AsSpan (0, (int) buffer.Length);
 			NormalizeConstantPool (stream, data, original, replacement);
