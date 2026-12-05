@@ -14,7 +14,9 @@ variables:
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   RUNNINGONCI: true
   # Agent 5.283+ does not include Node 20; an external AGENT_USE_NODE20_1=true makes every Node task fail.
+  # AGENT_USE_NODE24 also runs Node 20-only tasks (such as MicroBuild Telemetry) on Node 24.
   AGENT_USE_NODE20_1: false
+  AGENT_USE_NODE24: true
 
   # Reporting variables
   areaPath: DevDiv\VS Client - Runtime SDKs\Android                                     # AzDo area path to log any issues
