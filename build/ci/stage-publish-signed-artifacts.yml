@@ -7,6 +7,9 @@ parameters:
 - name: validationSignedBuildId
   type: number
   default: 0
+- name: listenableFutureMajorVersion
+  type: string
+  default: '1'
 
 stages:
 - stage: publish_signed_packages
@@ -139,6 +142,7 @@ stages:
                   --package-output "$outputRoot\PackageArtifacts" `
                   --inventory "$outputRoot\Audit\signed-package-inventory.json" `
                   --manifest "$outputRoot\AssetManifests\Manifest.xml" `
+                  --listenablefuture-major-version '${{ parameters.listenableFutureMajorVersion }}' `
                   --repository-name '$(Build.Repository.Name)' `
                   --build-number '$(Build.BuildNumber)' `
                   --branch '$(Build.SourceBranch)' `

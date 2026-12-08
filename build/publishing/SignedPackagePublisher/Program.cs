@@ -16,7 +16,11 @@ public static class Program
 				CancellationToken.None);
 
 			PublishingOutput.StagePackages(options.PackageOutputDirectory, packages);
-			PublishingOutput.WriteManifest(options.ManifestPath, options.ManifestIdentity, packages);
+			PublishingOutput.WriteManifest(
+				options.ManifestPath,
+				options.ManifestIdentity,
+				packages,
+				options.ListenableFutureMajorVersion);
 			Console.WriteLine($"Inspected and prepared {packages.Count} signed packages.");
 			return 0;
 		}
@@ -33,7 +37,8 @@ public sealed record Options(
 	string PackageOutputDirectory,
 	string InventoryPath,
 	string ManifestPath,
-	ManifestIdentity ManifestIdentity)
+	ManifestIdentity ManifestIdentity,
+	int ListenableFutureMajorVersion)
 {
 	public static Options Parse(string[] args)
 	{
@@ -68,6 +73,7 @@ public sealed record Options(
 				Required("azure-project"),
 				RequiredInt("azure-build-id"),
 				RequiredInt("azure-definition-id"),
-				Required("azure-repository-uri")));
+				Required("azure-repository-uri")),
+			RequiredInt("listenablefuture-major-version"));
 	}
 }
