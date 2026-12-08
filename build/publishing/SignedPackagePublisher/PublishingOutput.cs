@@ -71,7 +71,8 @@ public static class PublishingOutput
 	public static void WriteManifest(
 		string path,
 		ManifestIdentity identity,
-		IReadOnlyList<SignedPackage> packages)
+		IReadOnlyList<SignedPackage> packages,
+		int listenableFutureMajorVersion)
 	{
 		var build = new BuildModel(new BuildIdentity {
 			PublishingVersion = PublishingInfraVersion.V3,
@@ -93,6 +94,9 @@ public static class PublishingOutput
 
 		foreach (SignedPackage package in packages)
 		{
+			if (IsExcludedFromManifest(package, listenableFutureMajorVersion))
+				continue;
+
 			var asset = new PackageArtifactModel {
 				Id = package.Id,
 				Version = package.Version.ToNormalizedString(),
@@ -105,6 +109,12 @@ public static class PublishingOutput
 		EnsureParentDirectory(path);
 		File.WriteAllText(path, build.ToXml().ToString(SaveOptions.DisableFormatting));
 	}
+
+	// BAR identifies assets by package ID only. ListenableFuture 1.0.0.x (config.json) and
+	// 9999.0.0.x (listenablefuture-empty) have the same ID, so register only the selected one.
+	private static bool IsExcludedFromManifest(SignedPackage package, int listenableFutureMajorVersion)
+		=> package.Id.Equals("Xamarin.Google.Guava.ListenableFuture", StringComparison.OrdinalIgnoreCase)
+			&& package.Version.Major != listenableFutureMajorVersion;
 
 	private static void EnsureParentDirectory(string path)
 	{

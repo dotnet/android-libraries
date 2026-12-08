@@ -50,7 +50,8 @@ public sealed class PublishingOutputTests
 				123,
 				456,
 				"https://dev.azure.com/devdiv/DevDiv/_git/android-libraries"),
-			new[] { package });
+			new[] { package },
+			listenableFutureMajorVersion: 1);
 
 		string xml = File.ReadAllText(manifestPath);
 		XElement root = XElement.Parse(xml);
@@ -62,6 +63,39 @@ public sealed class PublishingOutputTests
 			Assert.That(xml, Does.Contain("NonShipping=\"False\""));
 			Assert.That(xml, Does.Contain("Category=\"Package\""));
 		});
+	}
+
+	[TestCase(1, "1.0.0.32")]
+	[TestCase(9999, "9999.0.0.1")]
+	public void ManifestRegistersOnlySelectedListenableFuture(int majorVersion, string expectedVersion)
+	{
+		using var directory = new TemporaryDirectory();
+		string manifestPath = Path.Combine(directory.Path, "Manifest.xml");
+
+		PublishingOutput.WriteManifest(
+			manifestPath,
+			new ManifestIdentity(
+				"dotnet/android-libraries",
+				"20260817.1",
+				"refs/heads/main",
+				new string('a', 40),
+				"https://dev.azure.com/devdiv/",
+				"DevDiv",
+				123,
+				456,
+				"https://dev.azure.com/devdiv/DevDiv/_git/android-libraries"),
+			new[] {
+				Package("a.nupkg", "Xamarin.Google.Guava.ListenableFuture", "1.0.0.32", "aa"),
+				Package("b.nupkg", "Xamarin.Google.Guava.ListenableFuture", "9999.0.0.1", "bb"),
+				Package("c.nupkg", "Xamarin.Google.Guava", "33.8.0.1", "cc"),
+			},
+			majorVersion);
+
+		string?[] versions = XElement.Load(manifestPath)
+			.Descendants("Package")
+			.Select(package => (string?)package.Attribute("Version"))
+			.ToArray();
+		Assert.That(versions, Is.EquivalentTo(new[] { expectedVersion, "33.8.0.1" }));
 	}
 
 	private static SignedPackage Package(string path, string id, string version, string hash)
