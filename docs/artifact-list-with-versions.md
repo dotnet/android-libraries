@@ -506,7 +506,7 @@
 | 499|com.google.code.findbugs:jsr305                                       |3.0.2               |Xamarin.Google.Code.FindBugs.JSR305                                   |3.0.2.24            |
 | 500|com.google.code.gson:gson                                             |2.15.0              |GoogleGson                                                            |2.15.0              |
 | 501|com.google.crypto.tink:tink-android                                   |1.24.0              |Xamarin.Google.Crypto.Tink.Android                                    |1.24.0              |
-| 502|com.google.dagger:dagger                                              |2.61.0              |Xamarin.Google.Dagger                                                 |2.61.0              |
+| 502|com.google.dagger:dagger                                              |2.61                |Xamarin.Google.Dagger                                                 |2.61.0              |
 | 503|com.google.errorprone:error_prone_annotations                         |2.53.0              |Xamarin.Google.ErrorProne.Annotations                                 |2.53.0              |
 | 504|com.google.errorprone:error_prone_type_annotations                    |2.53.0              |Xamarin.Google.ErrorProne.TypeAnnotations                             |2.53.0              |
 | 505|com.google.firebase:firebase-abt                                      |24.0.0              |Xamarin.Firebase.Abt                                                  |124.0.0.1           |
