@@ -19,6 +19,10 @@
   <PropertyGroup>
     <!-- Mark .NET6+ packages as supporting trimming -->
     <IsTrimmable Condition=" $([MSBuild]::VersionGreaterThanOrEquals('$([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)'))', '6.0')) ">true</IsTrimmable>
+    <!-- Generated bindings have no per-project hook; list known NativeAOT-incompatible projects here with a tracking issue -->
+    <_AotIncompatibleProjects>;</_AotIncompatibleProjects>
+    <IsAotCompatible Condition=" '$(IsAotCompatible)' == '' and '$(TargetPlatformIdentifier)' == 'android' and '$(OutputType)' == 'Library' and '$(IsPackable)' != 'false' and !$(_AotIncompatibleProjects.Contains(';$(MSBuildProjectName);')) ">true</IsAotCompatible>
+    <TrimmerSingleWarn Condition=" '$(TrimmerSingleWarn)' == '' and '$(TargetPlatformIdentifier)' == 'android' and '$(OutputType)' == 'Library' and '$(IsPackable)' != 'false' ">false</TrimmerSingleWarn>
   </PropertyGroup>
 
   <ItemGroup>
