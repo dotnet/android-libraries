@@ -4,7 +4,14 @@
 
 Before building the libraries and samples in this repository, you will need to install:
 
-  * [.NET 10.0](https://dotnet.microsoft.com/download) (.NET SDK 10.0 or newer with the .NET 10 Android workload is required)
+  * The pinned nightly .NET 12 SDK and Android workload:
+
+    ```powershell
+    pwsh ./eng/provision-dotnet.ps1
+    ```
+
+    This installs into `.dotnet` without changing the machine-wide SDK. Use
+    `.dotnet/dotnet` (`.dotnet\dotnet.exe` on Windows) for the commands below.
 
   * [Cake .NET Tool](http://cakebuild.net):
 
@@ -19,7 +26,8 @@ Before building the libraries and samples in this repository, you will need to i
   * The [Android SDK](https://developer.android.com/studio), and the
     `ANDROID_SDK_ROOT` environment variable set to the Android SDK location.
 
-    API-29 should be installed.
+    API 37.2 and build-tools 37.0.0 must be installed. The minimum supported
+    deployment target is API 24.
 
     If you have a [dotnet/android](https://github.com/dotnet/android/) build,
     then these should work:

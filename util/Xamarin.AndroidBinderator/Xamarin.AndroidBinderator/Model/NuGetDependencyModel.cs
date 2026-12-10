@@ -41,7 +41,7 @@ public class NuGetDependencyModel
 		var nuget_second = 0;
 		var nuget_third = 0;
 
-		var nuget_parts = nugetVersion.Split ('.');
+		var nuget_parts = nugetVersion.Split ('-') [0].Split ('.');
 
 		if (nuget_parts.Length > 0 && int.TryParse (nuget_parts [0], out var p1))
 			nuget_first = p1;

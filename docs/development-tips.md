@@ -2,6 +2,25 @@
 
 This is a collection of tasks you might want to do in this repository, and how to do them.
 
+## .NET 12 preview branch
+
+For `release/net12.0` setup, see [BUILDING.md](../BUILDING.md). Update the pinned
+nightly SDK and Android builds with:
+
+```text
+darc update-dependencies --channel ".NET 12.0.1xx SDK"
+```
+
+Update `AndroidManifestPackageId` in `eng/Versions.props` if Android changes its
+manifest package band. A maintainer must create Maestro subscriptions from
+`dotnet/dotnet` and `dotnet/android` to `release/net12.0`; version files alone do
+not create subscriptions.
+
+Keep `nugetVersionSuffix` in `config.json` and `PackageVersionSuffix` in the root
+and `util/Directory.Build.props` set to `-net12.0-preview`, not on each artifact.
+Use `bump-config` before shipping another preview with unchanged Maven versions.
+Keep `SignedPackagePublisher`'s `IsStable = true` for isolated BAR feeds.
+
 ## Updating Packages
 
 Initially, run:

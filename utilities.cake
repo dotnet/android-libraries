@@ -328,7 +328,7 @@ Task ("mappings-artifact-nuget")
                 string artifact_id  = (string) jo["artifactId"];
                 string artifact_v   = (string) jo["version"];
                 string nuget_id  	= (string) jo["nugetId"];
-                string nuget_v  	= (string) jo["nugetVersion"];
+                string nuget_v  	= (string) jo["nugetVersion"] + (string) binderator_json_array[0]["nugetVersionSuffix"];
 
                 mappings_artifact_nuget.Add
                 (
@@ -399,7 +399,7 @@ Task ("list-artifacts")
                 string artifact_id  = (string) jo["artifactId"];
                 string artifact_v   = (string) jo["version"];
                 string nuget_id  	= (string) jo["nugetId"];
-                string nuget_v  	= (string) jo["nugetVersion"];
+                string nuget_v  	= (string) jo["nugetVersion"] + (string) binderator_json_array[0]["nugetVersionSuffix"];
 
                 string maven = $"{group_id}:{artifact_id}";
                 string nuget = $"{nuget_id}";

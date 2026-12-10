@@ -16,7 +16,7 @@ public class TestAllIndividualPackages
 	static string test_dir = Path.Combine ("output", "tests" , "allpackages");
 	static string configuration = "Release";
 	static string platform_version = "29";
-	static string net_version = "net10.0";
+	static string net_version = "net12.0";
 
 	// These packages are ignored because they contain the same Java code as
 	// other packages, which causes a conflict when building the project.
@@ -126,17 +126,11 @@ public class TestAllIndividualPackages
 			File.WriteAllText (directory_props, props_content);
 
 		// Set up a NuGet.config file that allows us to use the locally built NuGet packages.
-		var nuget_config_src = Path.Combine (base_dir, "tests", "common", "NuGet.config");
-		var nuget_config_dst = Path.Combine (base_dir, test_dir, "NuGet.config");
-
-		if (!File.Exists (nuget_config_dst)) {
-			var contents = File.ReadAllText (nuget_config_src);
-			contents = contents.Replace ("../output", "../..");
-			File.WriteAllText (nuget_config_dst, contents);
-		}
+		AndroidLibraries.Tests.TestNuGetConfig.Write (base_dir, test_dir);
 	}
 
 	[Test]
+	[Category ("Android")]
 	public void ListenableFuture9999 ()
 	{
 		var package = Directory.GetFiles (Path.Combine (base_dir, "output"), "Xamarin.Google.Guava.ListenableFuture.9999.*.nupkg").Single ();
@@ -240,10 +234,10 @@ public class TestAllIndividualPackages
 				node.InnerText = $"{net_version}-android";
 			}
 		}
+		foreach (XmlNode node in xd.GetElementsByTagName ("SupportedOSPlatformVersion"))
+			node.InnerText = platform_version;
 		xd.Save(proj_file);
 
-    	ReplaceInFile (proj_file, ">21</SupportedOSPlatformVersion>", $">{platform_version}</SupportedOSPlatformVersion>");
-		ReplaceInFile (proj_file, ">21.0</SupportedOSPlatformVersion>", $">{platform_version}</SupportedOSPlatformVersion>");
 		ReplaceInFile (proj_file, $";{net_version}-ios", "");
 		ReplaceInFile (proj_file, $";{net_version}-maccatalyst", "");
 		ReplaceInFile (proj_file, $";{net_version}-windows10.0.19041.0", "");

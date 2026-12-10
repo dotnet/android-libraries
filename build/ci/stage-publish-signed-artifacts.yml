@@ -198,6 +198,7 @@ stages:
                 -task PublishBuildAssets
                 -restore
                 -msbuildEngine dotnet
+                -runtimeSourceFeed https://ci.dot.net/public
                 /p:ManifestsPath='$(Build.ArtifactStagingDirectory)\SignedPackagePublishing\AssetManifests'
                 /p:IsAssetlessBuild=false
                 /p:MaestroApiEndpoint=https://maestro.dot.net
