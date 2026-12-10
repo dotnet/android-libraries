@@ -86,6 +86,7 @@ public class TestAllIndividualPackages
 
 			XmlDocument xd = new ();
 			xd.Load (proj_file);
+			AndroidLibraries.Tests.TestNuGetConfig.PinAndroidPackage (xd, base_dir);
 
 			XmlNodeList? nl = xd.SelectNodes("//*[starts-with(name(), 'TargetFramework')]");
 

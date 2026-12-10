@@ -4,6 +4,21 @@ namespace AndroidLibraries.Tests;
 
 static class TestNuGetConfig
 {
+	public static void PinAndroidPackage (XmlDocument project, string baseDirectory)
+	{
+		var versions = new XmlDocument ();
+		versions.Load (Path.Combine (baseDirectory, "eng", "Versions.props"));
+		var reference = project.SelectSingleNode ("/Project/ItemGroup/PackageReference[@Include='Microsoft.Android']") as XmlElement;
+		if (reference is null) {
+			reference = project.CreateElement ("PackageReference");
+			reference.SetAttribute ("Include", "Microsoft.Android");
+			var group = project.CreateElement ("ItemGroup");
+			group.AppendChild (reference);
+			project.DocumentElement!.AppendChild (group);
+		}
+		reference.SetAttribute ("Version", versions.SelectSingleNode ("/Project/PropertyGroup/MicrosoftAndroidVersion")!.InnerText);
+	}
+
 	public static void Write (string baseDirectory, string testDirectory)
 	{
 		var destination = Path.GetFullPath (Path.Combine (baseDirectory, testDirectory));
