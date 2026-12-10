@@ -17,11 +17,8 @@ Creates .NET for Android bindings for Google's Java/Kotlin libraries (AndroidX, 
 - `net12.0-android37.2` (minimum Android API 24)
 - Legacy Xamarin.Android support ended May 1, 2024
 
-This branch uses nightly builds. Run `pwsh ./eng/provision-dotnet.ps1` to install
-the pinned SDK and Android workload into `.dotnet`, then use that local `dotnet`
-for builds. `eng/Versions.props` pins the required `Microsoft.Android` package.
-Keep the top-level `config.json` `nugetVersionSuffix` and handwritten
-`PackageVersionSuffix` set to `-net12.0-preview`; do not add it to each artifact.
+Run `pwsh ./eng/provision-dotnet.ps1` to install the pinned nightly toolchain.
+See `docs/development-tips.md` for preview versioning and dependency updates.
 
 ## Common Build Commands
 ```bash

@@ -1,4 +1,5 @@
 <Project>
+  <Import Project="eng/Versions.props" />
   <ItemGroup Condition=" '$(TargetPlatformIdentifier)' == 'android' and $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) ">
     <PackageReference Include="Microsoft.Android" Version="$(MicrosoftAndroidVersion)" PrivateAssets="all"
                       Condition=" '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.Android'))' == '' " />

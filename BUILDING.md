@@ -12,8 +12,6 @@ Before building the libraries and samples in this repository, you will need to i
 
     This installs into `.dotnet` without changing the machine-wide SDK. Use
     `.dotnet/dotnet` (`.dotnet\dotnet.exe` on Windows) for the commands below.
-    See [the preview branch notes](docs/development-tips.md#net-12-preview-branch)
-    for dependency updates and versioning.
 
   * [Cake .NET Tool](http://cakebuild.net):
 
