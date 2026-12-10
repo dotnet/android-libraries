@@ -13,7 +13,7 @@ public class TestAllIndividualPackages
 	static string test_dir = Path.Combine ("output", "tests");
 	static string configuration = "Release";
 	static string platform_version = "29";
-	static string net_version = "net10.0";
+	static string net_version = "net12.0";
 
 	static TestAllIndividualPackages ()
 	{
@@ -40,18 +40,7 @@ public class TestAllIndividualPackages
 			File.WriteAllText (directory_props, props_content);
 
 		// Set up a NuGet.config file that allows us to use the locally built NuGet packages.
-		// Note we also need to allow things to come from NuGet.org (*) in order to test when
-		// NuGet resolves a mix of the new local packages and existing ones published on NuGet.org.
-		var nuget_config_src = Path.Combine (base_dir, "tests", "common", "NuGet.config");
-		var nuget_config_dst = Path.Combine (base_dir, test_dir, "NuGet.config");
-
-		if (!File.Exists (nuget_config_dst)) {
-			var contents = File.ReadAllText (nuget_config_src);
-			contents = contents.Replace ("../output", "..");
-			contents = contents.Replace ("../packages", "packages");
-			contents = contents.Replace ("Microsoft.Android.Ref.*", "*");
-			File.WriteAllText (nuget_config_dst, contents);
-		}
+		AndroidLibraries.Tests.TestNuGetConfig.Write (base_dir, test_dir);
 	}
 
 	[Test]

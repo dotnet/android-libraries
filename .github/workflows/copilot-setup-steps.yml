@@ -16,10 +16,10 @@ jobs:
       with:
         fetch-depth: 0
 
-    - name: Ensure local main branch for API diff
+    - name: Ensure local release branch for API diff
       run: |
-        if ! git show-ref --verify --quiet refs/heads/main; then
-          git branch main origin/main
+        if ! git show-ref --verify --quiet refs/heads/release/net12.0; then
+          git branch release/net12.0 origin/release/net12.0
         fi
 
     - name: Log disk space (after checkout)
@@ -45,16 +45,12 @@ jobs:
         ls -la | grep -E "(output|externals|generated)"
         df -h /mnt
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: '10.x'
+    - name: Install pinned nightly SDK and Android workload
+      shell: pwsh
+      run: ./eng/provision-dotnet.ps1
 
     - name: Log disk space (after .NET setup)
       uses: ./.github/workflows/log-disk-space
-
-    - name: Install Android workload
-      run: dotnet workload install android --configfile NuGet.config
 
     - name: Log disk space (after Android workload)
       uses: ./.github/workflows/log-disk-space

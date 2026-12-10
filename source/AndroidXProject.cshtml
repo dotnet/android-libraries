@@ -71,7 +71,7 @@
     <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
 }
     <PackageIcon>icon.png</PackageIcon>
-    <PackageVersion>@(Model.NuGetVersion)$(PackageVersionSuffix)</PackageVersion>
+    <PackageVersion>@(Model.NuGetVersion)@(string.IsNullOrWhiteSpace(Model.NuGetVersionSuffix) ? "$(PackageVersionSuffix)" : "")</PackageVersion>
     <!-- Include symbol files (*.pdb) in the built .nupkg -->
     <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
   </PropertyGroup>
