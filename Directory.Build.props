@@ -6,11 +6,13 @@
     <RepositoryCommit>$(BUILD_SOURCEVERSION)</RepositoryCommit>
 
     <!-- Default TFM's we build for -->
-    <_DefaultNetTargetFramework>net10.0</_DefaultNetTargetFramework>
+    <_DefaultNetTargetFramework>net12.0</_DefaultNetTargetFramework>
+    <PackageVersionSuffix>-net12.0-preview</PackageVersionSuffix>
     <!-- base -->
-    <_DefaultPlatformVersionBase>36</_DefaultPlatformVersionBase>
-    <_DefaultTargetFrameworkVersionBase>10.0</_DefaultTargetFrameworkVersionBase>
-    <_DefaultTargetFrameworkBase>net$(_DefaultTargetFrameworkVersionBase)-android$(_DefaultPlatformVersionBase).0</_DefaultTargetFrameworkBase>
+    <_DefaultPlatformVersionBase>37.2</_DefaultPlatformVersionBase>
+    <_DefaultTargetFrameworkVersionBase>12.0</_DefaultTargetFrameworkVersionBase>
+    <_DefaultTargetFrameworkBase>net$(_DefaultTargetFrameworkVersionBase)-android$(_DefaultPlatformVersionBase)</_DefaultTargetFrameworkBase>
+    <_DefaultTargetFrameworkBase Condition="!$(_DefaultPlatformVersionBase.Contains('.'))">$(_DefaultTargetFrameworkBase).0</_DefaultTargetFrameworkBase>
     <_DefaultTargetFrameworks>$(_DefaultTargetFrameworkBase)</_DefaultTargetFrameworks>
 
     <CheckEolWorkloads>false</CheckEolWorkloads>
