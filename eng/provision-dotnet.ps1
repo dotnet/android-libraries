@@ -13,11 +13,11 @@ if ($sdkVersion -ne $globalJson.tools.dotnet) {
 # Run Arcade's installer in a child process because it exits on completion.
 if ($IsWindows) {
     & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'common' 'dotnet-install.ps1') `
-        -version $sdkVersion -runtime sdk -dotnetPath $installDirectory `
+        -version $sdkVersion -runtime '' -dotnetPath $installDirectory `
         -RuntimeSourceFeed 'https://ci.dot.net/public'
 } else {
     & bash (Join-Path $PSScriptRoot 'common' 'dotnet-install.sh') `
-        -version $sdkVersion -runtime sdk -dotnetPath $installDirectory `
+        -version $sdkVersion -runtime '' -dotnetPath $installDirectory `
         -runtimesourcefeed 'https://ci.dot.net/public'
 }
 if ($LASTEXITCODE -ne 0) {
