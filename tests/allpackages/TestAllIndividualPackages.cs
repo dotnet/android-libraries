@@ -70,6 +70,10 @@ public class TestAllIndividualPackages
 		"Xamarin.Firebase.ML.Vision.Object.Detection.Model",
 		"Xamarin.Firebase.ProtoliteWellKnownTypes",
 
+		// Paging packages
+		// - Duplicate Java types
+		"Xamarin.AndroidX.Paging.Common.Jvm",
+
 		// MLKit packages
 		// - Duplicate Java types
 		"Xamarin.Google.MLKit.FaceDetection",
