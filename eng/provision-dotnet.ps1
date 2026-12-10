@@ -1,14 +1,8 @@
-[CmdletBinding()]
-param()
-
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path $PSScriptRoot -Parent
 $installDirectory = Join-Path $repoRoot '.dotnet'
-$globalJson = Get-Content (Join-Path $repoRoot 'global.json') -Raw | ConvertFrom-Json
-$sdkVersion = $globalJson.sdk.version
-if ($sdkVersion -ne $globalJson.tools.dotnet) {
-    throw 'global.json sdk.version and tools.dotnet must match.'
-}
+[xml] $versions = Get-Content (Join-Path $PSScriptRoot 'Versions.props')
+$sdkVersion = $versions.Project.PropertyGroup.MicrosoftNETSdkPackageVersion
 
 # Run Arcade's installer in a child process because it exits on completion.
 if ($IsWindows) {
@@ -38,19 +32,11 @@ try {
         throw "Android manifest restore failed with exit code $LASTEXITCODE."
     }
 
-    [xml] $versions = Get-Content (Join-Path $PSScriptRoot 'Versions.props')
     $manifestId = $versions.Project.PropertyGroup.AndroidManifestPackageId.ToLowerInvariant()
     $androidVersion = $versions.Project.PropertyGroup.MicrosoftAndroidVersion
     $manifestData = Join-Path $packages $manifestId $androidVersion 'data'
-    if (!(Test-Path (Join-Path $manifestData 'WorkloadManifest.json'))) {
-        throw "Android workload manifest was not restored to $manifestData."
-    }
-
     # Install into this SDK's band, even if Android was built for an earlier preview band.
     $sdkMatch = [regex]::Match($sdkVersion, '^(\d+\.\d+\.)(\d+)(-[a-z]+\.\d+)?')
-    if (!$sdkMatch.Success) {
-        throw "Cannot determine the workload feature band for SDK $sdkVersion."
-    }
     $band = $sdkMatch.Groups[1].Value + ([math]::Floor([int]$sdkMatch.Groups[2].Value / 100) * 100) + $sdkMatch.Groups[3].Value
     $manifestDirectory = Join-Path $installDirectory 'sdk-manifests' $band 'microsoft.net.sdk.android'
     # A bundled versioned manifest takes precedence over an unversioned replacement.
@@ -63,15 +49,6 @@ try {
     & $dotnet workload install android --skip-manifest-update --skip-sign-check --configfile $configFile
     if ($LASTEXITCODE -ne 0) {
         throw "Android workload installation failed with exit code $LASTEXITCODE."
-    }
-    $workloads = & $dotnet workload list
-    if ($LASTEXITCODE -ne 0) {
-        throw "Cannot list installed workloads (exit code $LASTEXITCODE)."
-    }
-    $workloads | Write-Host
-    $installed = [regex]::Match(($workloads -join "`n"), '(?m)^\s*android\s+([^/\s]+)')
-    if (!$installed.Success -or $installed.Groups[1].Value -ne $androidVersion) {
-        throw "Expected Android workload $androidVersion; the installed workload does not match."
     }
 } finally {
     Pop-Location

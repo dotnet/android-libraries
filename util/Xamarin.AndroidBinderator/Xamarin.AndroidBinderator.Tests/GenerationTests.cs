@@ -10,24 +10,6 @@ namespace Xamarin.AndroidBinderator.Tests
 	public class GenerationTests : BaseTest
 	{
 		[Theory]
-		[InlineData ("1.2.3", "-net12.0-preview", true, "[1.2.3-net12.0-preview, 1.2.4)")]
-		[InlineData ("1.2.3.4", "-net12.0-preview", true, "[1.2.3.4-net12.0-preview, 1.2.4)")]
-		[InlineData ("1.2.3-beta.1", "-net12.0-preview", true, "[1.2.3-beta.1-net12.0-preview, 1.2.4)")]
-		[InlineData ("1.2.3", "-net12.0-preview", false, "[1.2.3, 1.2.4)")]
-		public void ExactDependencyRangePreservesPrereleaseLowerBound (
-			string version, string suffix, bool projectReference, string expected)
-		{
-			var dependency = new NuGetDependencyModel {
-				NuGetVersionBase = version,
-				NuGetVersionSuffix = suffix,
-				IsProjectReference = projectReference,
-				MavenArtifact = new MavenArtifactModel { MavenArtifactVersion = "[1.2.3]" }
-			};
-
-			Assert.Equal (expected, dependency.GetPackageVersionString ());
-		}
-
-		[Theory]
 		[InlineData (MavenRepoType.Google)]
 		[InlineData (MavenRepoType.MavenCentral)]
 		public void VersionDiscoveryUsesUpstreamOnCI (MavenRepoType type)

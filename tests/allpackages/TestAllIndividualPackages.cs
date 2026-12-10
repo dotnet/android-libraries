@@ -130,6 +130,7 @@ public class TestAllIndividualPackages
 	}
 
 	[Test]
+	[Category ("Android")]
 	public void ListenableFuture9999 ()
 	{
 		var package = Directory.GetFiles (Path.Combine (base_dir, "output"), "Xamarin.Google.Guava.ListenableFuture.9999.*.nupkg").Single ();
@@ -225,7 +226,6 @@ public class TestAllIndividualPackages
 
 		XmlDocument xd = new ();
 		xd.Load (proj_file);
-		AndroidLibraries.Tests.TestNuGetConfig.PinAndroidPackage (xd, base_dir);
 
 		XmlNodeList nl = xd.SelectNodes("//*[starts-with(name(), 'TargetFramework')]");
 
@@ -234,10 +234,10 @@ public class TestAllIndividualPackages
 				node.InnerText = $"{net_version}-android";
 			}
 		}
+		foreach (XmlNode node in xd.GetElementsByTagName ("SupportedOSPlatformVersion"))
+			node.InnerText = platform_version;
 		xd.Save(proj_file);
 
-    	ReplaceInFile (proj_file, ">21</SupportedOSPlatformVersion>", $">{platform_version}</SupportedOSPlatformVersion>");
-		ReplaceInFile (proj_file, ">21.0</SupportedOSPlatformVersion>", $">{platform_version}</SupportedOSPlatformVersion>");
 		ReplaceInFile (proj_file, $";{net_version}-ios", "");
 		ReplaceInFile (proj_file, $";{net_version}-maccatalyst", "");
 		ReplaceInFile (proj_file, $";{net_version}-windows10.0.19041.0", "");
