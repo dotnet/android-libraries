@@ -159,6 +159,39 @@ public class TestAllIndividualPackages
 	}
 
 	[Test]
+	public void Camera2ZoomValueImplementsZoomState ()
+	{
+		var assembly_dir = Path.Combine (base_dir, "generated", "androidx.camera.camera-camera2", "bin", configuration);
+		var assemblies = Directory.GetFiles (assembly_dir, "Xamarin.AndroidX.Camera.Camera2.dll", SearchOption.AllDirectories);
+
+		Assert.That (assemblies, Is.Not.Empty, "Build the Camera2 binding before checking its zoom state.");
+
+		foreach (var assembly in assemblies) {
+			using var stream = File.OpenRead (assembly);
+			using var reader = new PEReader (stream);
+			var metadata = reader.GetMetadataReader ();
+			var zoom = metadata.TypeDefinitions.Select (metadata.GetTypeDefinition)
+				.Single (type => metadata.GetString (type.Namespace) == "AndroidX.Camera.Camera2.Adapter"
+					&& metadata.GetString (type.Name) == "ZoomValue");
+			var interfaces = zoom.GetInterfaceImplementations ()
+				.Select (metadata.GetInterfaceImplementation)
+				.Select (implementation => implementation.Interface)
+				.Where (handle => handle.Kind == HandleKind.TypeReference)
+				.Select (handle => metadata.GetTypeReference ((TypeReferenceHandle) handle))
+				.Select (type => $"{metadata.GetString (type.Namespace)}.{metadata.GetString (type.Name)}")
+				.ToArray ();
+			var methods = zoom.GetMethods ().Select (metadata.GetMethodDefinition)
+				.Select (method => metadata.GetString (method.Name)).ToArray ();
+
+			Assert.That (interfaces, Does.Contain ("AndroidX.Camera.Core.IZoomState"), assembly);
+			Assert.That (methods, Does.Contain ("AndroidX.Camera.Core.IZoomState.get_LinearZoom"), assembly);
+			Assert.That (methods, Does.Contain ("GetLinearZoom"), assembly);
+			Assert.That (zoom.GetNestedTypes ().Select (metadata.GetTypeDefinition)
+				.Select (type => metadata.GetString (type.Name)), Does.Contain ("LinearZoom"), assembly);
+		}
+	}
+
+	[Test]
 	public void PaletteKtxForwardsPaletteKt ()
 	{
 		var assembly_dir = Path.Combine (base_dir, "generated", "androidx.palette.palette-ktx", "bin", configuration);
