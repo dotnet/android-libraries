@@ -2,6 +2,45 @@
 
 This is a collection of tasks you might want to do in this repository, and how to do them.
 
+## .NET 12 preview branch
+
+`release/net12.0` builds `net12.0-android37.2` packages. Run
+`pwsh ./eng/provision-dotnet.ps1` to install the pinned nightly SDK and Android
+workload into `.dotnet`. This does not update the machine-wide SDK. Use
+`.dotnet/dotnet` (`.dotnet\dotnet.exe` on Windows) for builds and workload commands.
+The same script runs in Azure DevOps and Copilot setup.
+The minimum supported Android version is API 24, as required by .NET 12.
+
+`eng/Version.Details.xml`, `eng/Versions.props`, and `global.json` track builds
+from the `.NET 12.0.1xx SDK` Maestro channel. Update them with:
+
+```text
+darc update-dependencies --channel ".NET 12.0.1xx SDK"
+```
+
+The Android manifest package ID in `eng/Versions.props` identifies the package
+published by `dotnet/android`. Update that ID if Android changes its manifest
+package band. Provisioning copies the pinned manifest into the consuming SDK's
+feature band, then installs only `android`. MAUI tests are excluded to avoid
+depending on a MAUI build that consumes these bindings.
+The .NET 12 Android build also requires a `Microsoft.Android` package reference;
+`Directory.Build.targets` and the test harness pin it to `MicrosoftAndroidVersion`.
+
+The top-level `nugetVersionSuffix` in `config.json` adds `-net12.0-preview` to
+generated packages and their in-repo dependencies. `PackageVersionSuffix` in the
+root and `util/Directory.Build.props` applies the same suffix to handwritten
+packages. Do not append the suffix to individual artifact versions. Before
+shipping another preview with the same Maven versions, use `bump-config` so the
+public NuGet versions are unique.
+
+Keep `SignedPackagePublisher`'s `IsStable = true`: official builds publish to
+separate BAR feeds even when package versions are unchanged. Its independent
+.NET 10 publishing toolchain does not change on this branch. A maintainer must
+create the Maestro subscriptions targeting `release/net12.0` for `dotnet/dotnet`
+and `dotnet/android`; version files alone do not create subscriptions. Current
+upstream builds use `dotnet12`; Darc manages any isolated feeds supplied by later
+builds in the marked section of `NuGet.config`.
+
 ## Updating Packages
 
 Initially, run:

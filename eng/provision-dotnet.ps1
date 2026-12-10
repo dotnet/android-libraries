@@ -17,7 +17,7 @@ if ($IsWindows) {
         -RuntimeSourceFeed 'https://ci.dot.net/public'
 } else {
     & bash (Join-Path $PSScriptRoot 'common' 'dotnet-install.sh') `
-        -version $sdkVersion -runtime '' -dotnetPath $installDirectory `
+        -version $sdkVersion -runtime sdk -dotnetPath $installDirectory `
         -runtimesourcefeed 'https://ci.dot.net/public'
 }
 if ($LASTEXITCODE -ne 0) {
@@ -64,9 +64,14 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw "Android workload installation failed with exit code $LASTEXITCODE."
     }
-    & $dotnet workload list
+    $workloads = & $dotnet workload list
     if ($LASTEXITCODE -ne 0) {
         throw "Cannot list installed workloads (exit code $LASTEXITCODE)."
+    }
+    $workloads | Write-Host
+    $installed = [regex]::Match(($workloads -join "`n"), '(?m)^\s*android\s+([^/\s]+)')
+    if (!$installed.Success -or $installed.Groups[1].Value -ne $androidVersion) {
+        throw "Expected Android workload $androidVersion; the installed workload does not match."
     }
 } finally {
     Pop-Location
