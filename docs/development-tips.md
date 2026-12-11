@@ -54,6 +54,29 @@ same set of bindings.
 Use the [AndroidX Push NuGet.org pipeline][androidx-pipeline] and
 select a specific build via `Resources > AndroidX`.
 
+## Weekly Release Branch Sync
+
+The `Inter-branch merge` GitHub Actions workflow runs every Monday at 09:00 UTC.
+It uses the shared Arcade workflow to open or update a PR from
+`merge/main-to-release/net12.0` into `release/net12.0`, containing changes from
+`main`. `github-merge-flow.jsonc` defines this single branch pair. Maintainers can
+also run the workflow manually from `main`.
+
+The workflow enables GitHub auto-merge with a merge commit, not a squash or
+rebase, to preserve branch history. It does not bypass branch rules: the PR still
+needs one approval and a successful `dotnet.android-libraries` check. Approval
+must come after the most recent push, so if a later Monday run adds commits to an
+open PR, the PR needs a new approval. Because the required check must run on a
+branch that is up to date with `release/net12.0`, the workflow also merges `main`
+and `release/net12.0` into the PR branch. If `release/net12.0` changes after the
+run, update the PR branch before it can merge. Resolve merge conflicts on the PR
+branch. Arcade leaves manually diverged PR branches unchanged rather than
+overwriting conflict resolutions; the workflow merges new `main` commits into them.
+
+Repository Actions settings must allow GitHub Actions to create pull requests,
+and policy must allow the shared `dotnet/arcade` workflow. The workflow uses
+`GITHUB_TOKEN`; no other secret is needed.
+
 ## Bumping Versions
 
 In the case of [#1118][1118], we introduced `net10.0-android` target
