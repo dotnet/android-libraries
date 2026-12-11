@@ -2,6 +2,8 @@
 
 The `publish_signed_packages` stage consumes only the `nuget-signed` pipeline artifact produced by the existing Xamarin signing job. It reads each signed `.nupkg` identity and normalized version, stages every package, and creates an Arcade V3 manifest. Every inspected package and its SHA-256 is recorded in the deterministic `SignedPackagePublishingInventory` pipeline artifact.
 
+BAR identifies assets by package ID only. `Xamarin.Google.Guava.ListenableFuture` has two builds with the same ID: `1.0.0.x` from `config.json` and `9999.0.0.x` from `source/com.google.guava/listenablefuture-empty`. The manifest registers only the version that the `BarListenableFutureMajorVersion` pipeline parameter selects. The default is `1`. To ship a new `9999.0.0.x`, queue a manual `main` build with this parameter set to `9999`, then gather that build with `darc gather-drop --id <BAR build ID>`; a later `main` build can replace it as the latest build on the channel. Both packages stay in the inventory and in the `PackageArtifacts` pipeline artifact.
+
 The manifest sets `BuildIdentity.IsStable=true` and uses Arcade's `PackageArtifactModel` with `Category=Package` and `NonShipping=false`. Arcade V3 therefore creates a repository/commit-specific Azure DevOps feed for stable shipping packages, marks that feed as isolated, and skips the channel's shared shipping feed. Downstream release tooling can gather the resulting BAR drop and select packages for NuGet.org; this stage does not publish directly to NuGet.org. The stage does not consume or register `output-windows`.
 
 ## One-time Azure DevOps setup

@@ -26,6 +26,15 @@ parameters:
   displayName: Official AndroidX build ID supplying nuget-signed
   type: number
   default: 0
+
+# BAR allows one version per package ID in a build.
+- name: BarListenableFutureMajorVersion
+  displayName: Xamarin.Google.Guava.ListenableFuture version to register in BAR
+  type: string
+  default: '1'
+  values:
+  - '1'
+  - '9999'
   
 variables:
   # Variables used by both AndroidX/GPS go in the template
@@ -111,3 +120,4 @@ extends:
       parameters:
         runValidation: ${{ parameters.RunBarValidation }}
         validationSignedBuildId: ${{ parameters.BarValidationSignedBuildId }}
+        listenableFutureMajorVersion: ${{ parameters.BarListenableFutureMajorVersion }}

@@ -13,6 +13,15 @@ jobs:
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Ensure local main branch for API diff
+      run: |
+        git fetch --no-tags origin main:refs/remotes/origin/main
+        if ! git show-ref --verify --quiet refs/heads/main; then
+          git branch main origin/main
+        fi
 
     - name: Log disk space (after checkout)
       uses: ./.github/workflows/log-disk-space
@@ -25,10 +34,13 @@ jobs:
         sudo mkdir -p /mnt/generated
         sudo chmod -R 777 /mnt/build-output /mnt/externals /mnt/generated
         
-        # Create symlinks to use the secondary disk
+        # Keep data on the secondary disk.
         ln -s /mnt/build-output ./output
         ln -s /mnt/externals ./externals
-        ln -s /mnt/generated ./generated
+
+        # Avoid symlink resolution outside the repo and its Directory.Build.props.
+        mkdir -p ./generated
+        sudo mount --bind /mnt/generated ./generated
         
         echo "Build directories configured:"
         ls -la | grep -E "(output|externals|generated)"
@@ -78,9 +90,9 @@ jobs:
 
     - name: Run dotnet cake
       run: dotnet cake
-      continue-on-error: true
 
     - name: Log disk space (after dotnet cake)
+      if: always()
       uses: ./.github/workflows/log-disk-space
 
     # Save the externals cache after dotnet cake runs
