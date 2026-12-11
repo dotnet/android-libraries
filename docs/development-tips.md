@@ -84,6 +84,17 @@ You should see the changes to `config.json`, noticing that none of the
 
 ## Releasing Preview Packages
 
+For a branch-wide prerelease suffix (for example, `-net12.0-preview`):
+
+* Set `nugetVersionSuffix` in `config.json` and regenerate the projects.
+* Set `$(PackageVersionSuffix)` to the same value for the handwritten
+  `additionalProjects`. `util/Directory.Build.props` does not import the root
+  `Directory.Build.props`, so pass it on the command line or set it in both.
+
+Generated projects ignore `$(PackageVersionSuffix)` when `nugetVersionSuffix`
+is set, so the suffix is not appended twice. Existing prerelease labels are
+kept, for example `1.0.0.36-alpha05-net12.0-preview`.
+
 .NET MAUI was using version `1.1.0.3-alpha07` of
 Xamarin.AndroidX.Security.SecurityCrypto, but main is building
 `1.0.0.26`.
