@@ -22,7 +22,7 @@
 |  15|androidx.autofill:autofill                                            |1.3.0               |Xamarin.AndroidX.AutoFill                                             |1.3.0.4             |
 |  16|androidx.biometric:biometric                                          |1.1.0               |Xamarin.AndroidX.Biometric                                            |1.1.0.33            |
 |  17|androidx.browser:browser                                              |1.10.0              |Xamarin.AndroidX.Browser                                              |1.10.0.1            |
-|  18|androidx.camera:camera-camera2                                        |1.7.0               |Xamarin.AndroidX.Camera.Camera2                                       |1.7.0               |
+|  18|androidx.camera:camera-camera2                                        |1.7.0               |Xamarin.AndroidX.Camera.Camera2                                       |1.7.0.1             |
 |  19|androidx.camera:camera-camera2-pipe                                   |1.7.0               |Xamarin.AndroidX.Camera.Camera2.Pipe                                  |1.7.0               |
 |  20|androidx.camera:camera-common                                         |1.7.0               |Xamarin.AndroidX.Camera.Common                                        |1.7.0               |
 |  21|androidx.camera:camera-core                                           |1.7.0               |Xamarin.AndroidX.Camera.Core                                          |1.7.0               |
