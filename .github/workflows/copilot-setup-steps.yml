@@ -18,6 +18,7 @@ jobs:
 
     - name: Ensure local main branch for API diff
       run: |
+        git fetch --no-tags origin main:refs/remotes/origin/main
         if ! git show-ref --verify --quiet refs/heads/main; then
           git branch main origin/main
         fi

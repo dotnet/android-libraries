@@ -69,9 +69,9 @@ public class TestAllIndividualPackages
 	public static object [] GetPackagesToTest ()
 	{
 		var config_file = Path.Combine (base_dir, "config.json");
-		var config = BinderatorConfigFileParser.ParseConfigurationFile (config_file).Result;
+		var config = BinderatorConfigFileParser.ParseConfigurationFile (config_file).Result.FirstOrDefault ();
 
-		return config.FirstOrDefault ()?.Artifacts?.Where (a => !a.DependencyOnly && !a.SkipExtendedTests).Select (a => new object [] { a.NugetId, a.NugetVersion }).ToArray () ?? Array.Empty<object> ();
+		return config?.Artifacts?.Where (a => !a.DependencyOnly && !a.SkipExtendedTests).Select (a => new object [] { a.NugetId, a.NugetVersion + config.NugetVersionSuffix }).ToArray () ?? Array.Empty<object> ();
 	}
 
 	async Task TestPackage (string id, string version, string template)

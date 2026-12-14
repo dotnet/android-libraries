@@ -70,6 +70,10 @@ public class TestAllIndividualPackages
 		"Xamarin.Firebase.ML.Vision.Object.Detection.Model",
 		"Xamarin.Firebase.ProtoliteWellKnownTypes",
 
+		// Paging packages
+		// - Duplicate Java types
+		"Xamarin.AndroidX.Paging.Common.Jvm",
+
 		// MLKit packages
 		// - Duplicate Java types
 		"Xamarin.Google.MLKit.FaceDetection",
@@ -268,9 +272,14 @@ public class TestAllIndividualPackages
 	static IEnumerable<BinderatorConfigFileParser.ArtifactModel> GetAllPackages (bool isGps)
 	{
 		var config_file = Path.Combine (base_dir, "config.json");
-		var config = BinderatorConfigFileParser.ParseConfigurationFile (config_file).Result;
+		var config = BinderatorConfigFileParser.ParseConfigurationFile (config_file).Result.FirstOrDefault ();
+		if (config?.Artifacts is null)
+			return [];
 
-		var packages = config.FirstOrDefault ()?.Artifacts?.Where (a => !a.DependencyOnly) ?? [];
+		var packages = config.Artifacts.Where (a => !a.DependencyOnly).ToArray ();
+
+		foreach (var package in packages)
+			package.NugetVersion += config.NugetVersionSuffix;
 
 		if (isGps)
 			return packages.Where (p => p.TemplateSet == "gps");

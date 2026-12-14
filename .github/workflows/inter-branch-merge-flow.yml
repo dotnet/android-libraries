@@ -1,0 +1,79 @@
+name: Inter-branch merge
+
+on:
+  schedule:
+    # Every Monday at 09:00 UTC.
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: merge-main-to-release-net12.0
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: github.repository == 'dotnet/android-libraries' && github.ref == 'refs/heads/main'
+    uses: dotnet/arcade/.github/workflows/inter-branch-merge-base.yml@5ab50b23eb6c364b16961cab1dfcb221193bd31f # main
+    with:
+      configuration_file_branch: main
+      configuration_file_path: github-merge-flow.jsonc
+      script_version: 5ab50b23eb6c364b16961cab1dfcb221193bd31f
+
+  enable-auto-merge:
+    needs: merge
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable auto-merge after required checks and approval
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data: pulls } = await github.rest.pulls.list({
+              owner, repo,
+              state: 'open',
+              base: 'release/net12.0',
+              head: `${owner}:merge/main-to-release/net12.0`
+            });
+            if (pulls.length === 0) {
+              core.info('No open merge PR; the target branch may already be up to date.');
+              return;
+            }
+            const pull = pulls[0];
+            if (pull.auto_merge && pull.auto_merge.merge_method !== 'merge') {
+              throw new Error('The merge PR must use a merge commit, not squash or rebase.');
+            }
+            // Strict required checks need the PR branch to contain the base branch.
+            for (const head of ['main', 'release/net12.0']) {
+              try {
+                await github.rest.repos.merge({
+                  owner, repo, base: 'merge/main-to-release/net12.0', head
+                });
+              } catch (err) {
+                if (err.status !== 409) throw err;
+                core.warning(`Merge conflict with ${head}; resolve it on the PR branch.`);
+              }
+            }
+            if (!pull.auto_merge) {
+              await github.graphql(`
+                mutation($pullRequestId: ID!) {
+                  enablePullRequestAutoMerge(input: {
+                    pullRequestId: $pullRequestId, mergeMethod: MERGE
+                  }) { pullRequest { number } }
+                }
+              `, { pullRequestId: pull.node_id });
+            }
+            const originalBody = pull.body ?? '';
+            const body = originalBody.replace(
+              'This PR will not be auto-merged.',
+              'Auto-merge is enabled after required checks and approval.'
+            );
+            if (body !== originalBody) {
+              await github.rest.pulls.update({
+                owner, repo, pull_number: pull.number, body
+              });
+            }
+            core.info(`Auto-merge enabled for ${pull.html_url}; branch rules still apply.`);

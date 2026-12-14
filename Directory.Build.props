@@ -10,7 +10,9 @@
     <!-- base -->
     <_DefaultPlatformVersionBase>36</_DefaultPlatformVersionBase>
     <_DefaultTargetFrameworkVersionBase>10.0</_DefaultTargetFrameworkVersionBase>
-    <_DefaultTargetFrameworkBase>net$(_DefaultTargetFrameworkVersionBase)-android$(_DefaultPlatformVersionBase).0</_DefaultTargetFrameworkBase>
+    <_DefaultPlatformVersion>$(_DefaultPlatformVersionBase)</_DefaultPlatformVersion>
+    <_DefaultPlatformVersion Condition="!$(_DefaultPlatformVersionBase.Contains('.'))">$(_DefaultPlatformVersionBase).0</_DefaultPlatformVersion>
+    <_DefaultTargetFrameworkBase>net$(_DefaultTargetFrameworkVersionBase)-android$(_DefaultPlatformVersion)</_DefaultTargetFrameworkBase>
     <_DefaultTargetFrameworks>$(_DefaultTargetFrameworkBase)</_DefaultTargetFrameworks>
 
     <CheckEolWorkloads>false</CheckEolWorkloads>
