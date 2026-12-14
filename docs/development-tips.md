@@ -54,6 +54,13 @@ same set of bindings.
 Use the [AndroidX Push NuGet.org pipeline][androidx-pipeline] and
 select a specific build via `Resources > AndroidX`.
 
+## Backporting Pull Requests
+
+If you have write access, comment `/backport to release/net12.0` on a merged pull
+request. Replace `release/net12.0` with the name of the existing target branch.
+The [backport workflow](../.github/workflows/backport.yml) opens a pull request
+against that branch if the changes apply cleanly.
+
 ## Weekly Release Branch Sync
 
 The `Inter-branch merge` GitHub Actions workflow runs every Monday at 09:00 UTC.
