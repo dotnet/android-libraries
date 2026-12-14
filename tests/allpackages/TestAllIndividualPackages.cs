@@ -159,13 +159,18 @@ public class TestAllIndividualPackages
 	[Test]
 	public void PaletteKtxForwardsPaletteKt ()
 	{
-		var assembly_dir = Path.Combine (base_dir, "generated", "androidx.palette.palette-ktx", "bin", configuration);
-		var assemblies = Directory.GetFiles (assembly_dir, "Xamarin.AndroidX.Palette.Palette.Ktx.dll", SearchOption.AllDirectories);
+		var package = Directory.GetFiles (Path.Combine (base_dir, "output"), "Xamarin.AndroidX.Palette.Palette.Ktx.*.nupkg").Single ();
+		using var archive = ZipFile.OpenRead (package);
+		var assemblies = archive.Entries.Where (e => e.Name == "Xamarin.AndroidX.Palette.Palette.Ktx.dll"
+			&& e.FullName.StartsWith ("lib/", StringComparison.Ordinal)).ToArray ();
 
-		Assert.That (assemblies, Is.Not.Empty, "Build the Palette Ktx binding before checking compatibility.");
+		Assert.That (assemblies, Is.Not.Empty, "The Palette Ktx package must contain a library assembly.");
 
 		foreach (var assembly in assemblies) {
-			using var stream = File.OpenRead (assembly);
+			using var stream = new MemoryStream ();
+			using (var entry = assembly.Open ())
+				entry.CopyTo (stream);
+			stream.Position = 0;
 			using var reader = new PEReader (stream);
 			var metadata = reader.GetMetadataReader ();
 			var forwarders = metadata.ExportedTypes
@@ -174,12 +179,12 @@ public class TestAllIndividualPackages
 					&& metadata.GetString (type.Name) == "PaletteKt")
 				.ToArray ();
 
-			Assert.That (forwarders, Has.Length.EqualTo (1), assembly);
-			Assert.That (forwarders [0].IsForwarder, Is.True, assembly);
-			Assert.That (forwarders [0].Implementation.Kind, Is.EqualTo (HandleKind.AssemblyReference), assembly);
+			Assert.That (forwarders, Has.Length.EqualTo (1), assembly.FullName);
+			Assert.That (forwarders [0].IsForwarder, Is.True, assembly.FullName);
+			Assert.That (forwarders [0].Implementation.Kind, Is.EqualTo (HandleKind.AssemblyReference), assembly.FullName);
 
 			var target = metadata.GetAssemblyReference ((AssemblyReferenceHandle) forwarders [0].Implementation);
-			Assert.That (metadata.GetString (target.Name), Is.EqualTo ("Xamarin.AndroidX.Palette"), assembly);
+			Assert.That (metadata.GetString (target.Name), Is.EqualTo ("Xamarin.AndroidX.Palette"), assembly.FullName);
 		}
 	}
 
