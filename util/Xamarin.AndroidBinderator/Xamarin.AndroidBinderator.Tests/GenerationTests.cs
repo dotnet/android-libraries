@@ -1,14 +1,64 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using AndroidBinderator;
+using RazorLight;
 using Xunit;
 
 namespace Xamarin.AndroidBinderator.Tests
 {
 	public class GenerationTests : BaseTest
 	{
+		[Theory]
+		[InlineData ("1.14.3.2", "", "[1.14.3.2, 1.14.4)")]
+		[InlineData ("1.14.3-alpha05", "", "[1.14.3-alpha05, 1.14.4)")]
+		[InlineData ("1.14.3", "-net12.0-preview", "[1.14.3-net12.0-preview, 1.14.4)")]
+		[InlineData ("1.14.3.2-alpha05", "-net12.0-preview", "[1.14.3.2-alpha05-net12.0-preview, 1.14.4)")]
+		public void ExactDependencyVersionsAllowFloatingRevisions (string version, string suffix, string expected)
+		{
+			var dependency = new NuGetDependencyModel {
+				IsProjectReference = true,
+				NuGetVersionBase = version,
+				NuGetVersionSuffix = suffix,
+				MavenArtifact = new MavenArtifactModel { MavenArtifactVersion = "[1.14.3]" },
+			};
+
+			Assert.Equal (expected, dependency.GetPackageVersionString ());
+			Assert.Equal (expected, dependency.GetProjectVersionString ());
+		}
+
+		[Theory]
+		[InlineData ("1.14.3", null, "1.14.3$(PackageVersionSuffix)")]
+		[InlineData ("1.14.3", "-net12.0-preview", "1.14.3-net12.0-preview")]
+		public async Task BindingTemplateAppendsOnlyOneSuffix (string version, string suffix, string expected)
+		{
+			var directory = new DirectoryInfo (AppContext.BaseDirectory);
+			while (directory != null && !File.Exists (Path.Combine (directory.FullName, "source", "AndroidXProject.cshtml")))
+				directory = directory.Parent;
+
+			Assert.NotNull (directory);
+			var engine = new RazorLightEngineBuilder ()
+				.UseMemoryCachingProvider ()
+				.UseFileSystemProject (directory.FullName)
+				.Build ();
+			var model = new BindingProjectModel {
+				Name = "test",
+				MavenGroupId = "test",
+				NuGetPackageId = "Test.Binding",
+				NuGetVersionBase = version,
+				NuGetVersionSuffix = suffix,
+				Type = BindingType.NoBindings,
+			};
+
+			var result = await engine.CompileRenderAsync ("source/AndroidXProject.cshtml", model);
+			var packageVersion = XDocument.Parse (result).Descendants ("PackageVersion").Single ().Value;
+
+			Assert.Equal (expected, packageVersion);
+		}
+
 		[Theory]
 		[InlineData (MavenRepoType.Google)]
 		[InlineData (MavenRepoType.MavenCentral)]

@@ -18,6 +18,7 @@ jobs:
 
     - name: Ensure local release branch for API diff
       run: |
+        git fetch --no-tags origin release/net12.0:refs/remotes/origin/release/net12.0
         if ! git show-ref --verify --quiet refs/heads/release/net12.0; then
           git branch release/net12.0 origin/release/net12.0
         fi

@@ -28,12 +28,7 @@ public class BinderatorConfigFileParser
 			json = File.ReadAllText (filename);
 		}
 
-		var configs = JsonConvert.DeserializeObject<List<MyArray>> (json);
-		foreach (var config in configs) {
-			foreach (var artifact in config.Artifacts.Where (a => !a.DependencyOnly))
-				artifact.NugetVersion += config.NugetVersionSuffix;
-		}
-		return configs;
+		return JsonConvert.DeserializeObject<List<MyArray>> (json);
 	}
 
 	static async Task<List<ArtifactModel>> GetExternalDependencies (Options options)
