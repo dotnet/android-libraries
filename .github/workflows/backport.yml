@@ -1,0 +1,18 @@
+name: Backport PR to branch
+
+on:
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: '0 13 * * *' # Clean up old workflow runs.
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  backport:
+    if: github.repository_owner == 'dotnet'
+    uses: dotnet/arcade/.github/workflows/backport-base.yml@main

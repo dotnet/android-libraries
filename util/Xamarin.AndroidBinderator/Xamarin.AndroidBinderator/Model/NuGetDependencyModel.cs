@@ -37,20 +37,7 @@ public class NuGetDependencyModel
 		// NuGet expresses that as "[1.2.0.4, 1.2.1)", so that's what we need to create.
 		var lower_bound = nugetVersion;
 
-		var nuget_first = 0;
-		var nuget_second = 0;
-		var nuget_third = 0;
-
-		var nuget_parts = nugetVersion.Split ('.');
-
-		if (nuget_parts.Length > 0 && int.TryParse (nuget_parts [0], out var p1))
-			nuget_first = p1;
-
-		if (nuget_parts.Length > 1 && int.TryParse (nuget_parts [1], out var p2))
-			nuget_second = p2;
-
-		if (nuget_parts.Length > 2 && int.TryParse (nuget_parts [2], out var p3))
-			nuget_third = p3;
+		var (nuget_first, nuget_second, nuget_third) = Extensions.GetThreePartVersionAsIntegers (NuGetVersionBase!);
 
 		// Bump the third number
 		nuget_third++;

@@ -107,6 +107,9 @@ public class BinderatorConfigFileParser
 
 	public class MyArray
 	{
+		[JsonProperty ("nugetVersionSuffix")]
+		public string NugetVersionSuffix { get; set; }
+
 		[JsonProperty ("mavenRepositoryType")]
 		public MavenRepoType MavenRepositoryType { get; set; }
 

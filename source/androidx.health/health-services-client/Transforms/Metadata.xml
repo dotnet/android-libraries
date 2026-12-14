@@ -1,0 +1,15 @@
+<metadata>
+  <!-- impl.MeasureCallbackStub and impl.internal.ExerciseInfoCallback extend the AIDL stub of IMeasureCallback /
+       IExerciseInfoCallback, and the generator gives that stub the same managed name, so each class ends up
+       deriving from itself. Rename the Kotlin classes. -->
+  <attr path="/api/package[@name='androidx.health.services.client.impl']/class[@name='MeasureCallbackStub']" name="managedName">MeasureCallbackStubImpl</attr>
+  <attr path="/api/package[@name='androidx.health.services.client.impl.internal']/class[@name='ExerciseInfoCallback']" name="managedName">ExerciseInfoCallbackImpl</attr>
+
+  <!-- Two overloads that differ only in the erased generic parameter (AggregateDataType / DeltaDataType) become
+       the same C# method. Keep the DeltaDataType one. -->
+  <remove-node path="/api/package[@name='androidx.health.services.client.data']/class[@name='DebouncedDataTypeCondition']/method[@name='createDebouncedDataTypeCondition' and @jni-signature='(Landroidx/health/services/client/data/AggregateDataType;Ljava/lang/Number;Landroidx/health/services/client/data/ComparisonType;II)Landroidx/health/services/client/data/DebouncedDataTypeCondition;']" />
+  <remove-node path="/api/package[@name='androidx.health.services.client.data']/class[@name='DebouncedDataTypeCondition.Companion']/method[@name='createDebouncedDataTypeCondition' and @jni-signature='(Landroidx/health/services/client/data/AggregateDataType;Ljava/lang/Number;Landroidx/health/services/client/data/ComparisonType;II)Landroidx/health/services/client/data/DebouncedDataTypeCondition;']" />
+
+  <!-- The constructor takes an internal IServiceGetter type. -->
+  <attr path="/api/package[@name='androidx.health.services.client.impl.ipc']/class[@name='Client']/constructor[@name='Client' and count(parameter)=4 and parameter[3][@type='androidx.health.services.client.impl.ipc.Client.ServiceGetter&lt;S&gt;']]" name="visibility">protected</attr>
+</metadata>

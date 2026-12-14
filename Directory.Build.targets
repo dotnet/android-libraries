@@ -19,6 +19,7 @@
   <PropertyGroup>
     <!-- Mark .NET6+ packages as supporting trimming -->
     <IsTrimmable Condition=" $([MSBuild]::VersionGreaterThanOrEquals('$([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)'))', '6.0')) ">true</IsTrimmable>
+    <IsAotCompatible Condition=" '$(IsAotCompatible)' == '' and '$(TargetPlatformIdentifier)' == 'android' and '$(OutputType)' == 'Library' and '$(IsPackable)' != 'false' ">true</IsAotCompatible>
   </PropertyGroup>
 
   <ItemGroup>
