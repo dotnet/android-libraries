@@ -27,7 +27,8 @@ $packages = Join-Path $repoRoot 'output' 'provision-dotnet' 'packages'
 
 Push-Location $repoRoot
 try {
-    & $dotnet restore (Join-Path $PSScriptRoot 'AndroidWorkload.csproj') --packages $packages --configfile $configFile
+    # Do not cache the bundled workload manifest in an MSBuild server before replacing it.
+    & $dotnet restore (Join-Path $PSScriptRoot 'AndroidWorkload.csproj') --disable-build-servers --packages $packages --configfile $configFile
     if ($LASTEXITCODE -ne 0) {
         throw "Android manifest restore failed with exit code $LASTEXITCODE."
     }
@@ -49,6 +50,12 @@ try {
     & $dotnet workload install android --skip-manifest-update --skip-sign-check --configfile $configFile
     if ($LASTEXITCODE -ne 0) {
         throw "Android workload installation failed with exit code $LASTEXITCODE."
+    }
+
+    $provisionProject = Join-Path $repoRoot 'build' 'scripts' 'provision-android' 'provision-android.csproj'
+    $resolvedAndroidVersion = & $dotnet msbuild $provisionProject -nologo -getProperty:MicrosoftAndroidPackageVersion
+    if ($LASTEXITCODE -ne 0 -or $resolvedAndroidVersion -ne $androidVersion) {
+        throw "MSBuild resolved Android workload '$resolvedAndroidVersion'; expected '$androidVersion'."
     }
 } finally {
     Pop-Location
