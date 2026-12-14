@@ -22,6 +22,6 @@
   <ItemGroup>
   @foreach (var art in @Model.MavenArtifacts)
   {
-    <None Include="..\..\externals\@(art.MavenGroupId)\@(art.MavenArtifactId).@(art.MavenArtifactPackaging)" Pack="True" PackagePath="@(art.MavenArtifactPackaging)" Visible="false" />
+    <None Include="..\..\@(Model.Config.ExternalsDir)\@(art.MavenGroupId)\@(art.MavenArtifactId).@(art.MavenArtifactPackaging)" Pack="True" PackagePath="@(art.MavenArtifactPackaging)" Visible="false" />
   }
   </ItemGroup>

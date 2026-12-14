@@ -13,6 +13,7 @@
 #load "build/cake/gps-parameters.cake"
 #load "build/cake/binderate.cake"
 #load "build/cake/build-and-package.cake"
+#load "build/cake/servicing.cake"
 #load "build/cake/validations.cake"
 #load "build/cake/executive-order.cake"
 #load "build/cake/clean.cake"
@@ -60,6 +61,7 @@ Task ("ci-build")
     .IsDependentOn ("inject-variables")
     .IsDependentOn ("binderate")
     .IsDependentOn ("nuget")
+    .IsDependentOn ("nuget-servicing")
     .IsDependentOn ("tools-executive-order");
 
 // for local builds, conditionally do the first binderate

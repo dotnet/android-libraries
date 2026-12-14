@@ -51,6 +51,7 @@ namespace Xamarin.AndroidBinderator.Tests
 				NuGetVersionBase = version,
 				NuGetVersionSuffix = suffix,
 				Type = BindingType.NoBindings,
+				Config = new BindingConfig (),
 			};
 
 			var result = await engine.CompileRenderAsync ("source/AndroidXProject.cshtml", model);

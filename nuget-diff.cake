@@ -36,9 +36,12 @@ if (!nupkgs.Any()) {
 		if (nupkg.FullPath.Contains ("Xamarin.AndroidX.Car.App.App") || nupkg.FullPath.Contains ("Xamarin.AndroidX.Fragment") || nupkg.FullPath.Contains ("Xamarin.AndroidX.Lifecycle.LiveData.Core"))
 		  return;
 		var version = "--latest";
+		var output = OUTPUT_DIR;
 		var versionFile = nupkg.FullPath + ".baseversion";
 		if (FileExists(versionFile)) {
 			version = "--version=" + System.IO.File.ReadAllText(versionFile).Trim();
+			// Servicing packages (see build/cake/servicing.cake) have the same ID as a current package
+			output = OUTPUT_DIR.Combine("servicing");
 		}
 		var exitCode = StartProcess("dotnet", new ProcessSettings {
 			Arguments = new ProcessArgumentBuilder()
@@ -52,7 +55,7 @@ if (!nupkgs.Any()) {
 				.Append("--ignore-unchanged")
 				.Append("--compare-nuget-structure")
 				.AppendSwitch("--source", "=", NUGET_SOURCE)
-				.AppendSwitchQuoted("--output", OUTPUT_DIR.FullPath)
+				.AppendSwitchQuoted("--output", output.FullPath)
 				.AppendSwitchQuoted("--cache", CACHE_DIR.Combine("package-cache").FullPath)
 		});
 		if (exitCode != 0)
@@ -101,6 +104,8 @@ if (!diffs.Any()) {
 
 		// using non-breaking spaces
 		var newName = breaking ? "[BREAKING]   " : "";
+		if (segments.Length > 3 && segments[3] == "servicing")
+			newName += "[SERVICING]   ";
 		newName += $"{nugetId}    {assembly} ({platform}).md";
 		var newPath = temp.CombineWithFilePath(newName);
 

@@ -112,6 +112,38 @@ You should see the changes to `config.json`, noticing that none of the
   not ship the jar. `Xamarin.Google.Guava` depends on it, because `guava.jar`
   already contains `ListenableFuture`.
 
+## Servicing Packages
+
+`play-services-gass` 20.0.0 and `firebase-analytics-impl` 16.3.0 pin exact old
+Maven versions (`play-services-ads-base`/`play-services-ads-lite` 20.0.0 and
+`play-services-measurement-base` 16.3.0). The published NuGet packages for
+these versions support only `MonoAndroid`, so NuGet shows `NU1703`.
+
+`servicing/config.json` binds these old Maven versions again as new NuGet
+revisions for `net-android` (`120.0.0.1` and `116.3.0.1`). It is separate from
+`config.json`, because `config.json` binds newer versions of the same
+artifacts. It uses `generated-servicing/`, `externals-servicing/` and the
+customizations in `servicing/source/`, which keep the earlier managed API.
+
+```dotnetcli
+dotnet cake --target=nuget-servicing
+```
+
+The `ci` target runs this task. `nuget-diff.cake` compares each servicing
+package with its earlier version (for example `120.0.0.1` with `120.0.0`).
+
+To release servicing packages:
+
+1. Queue a manual `main` build with `BarRegisterServicingPackages` set to
+   `true` (see [Publishing signed packages through BAR](publishing-signed-packages.md)),
+   and push its servicing packages to NuGet.org.
+2. After the packages are on NuGet.org, raise the `nugetVersion` of the
+   matching `dependencyOnly` rows in `config.json`, and increment the
+   `nugetVersion` of the packages that depend on them. Restore fails if you do
+   this before the packages are on NuGet.org.
+3. Run `dotnet cake utilities.cake -t=generate-component-governance` and
+   `dotnet cake utilities.cake -t=list-artifacts`, and update the artifact
+   lists in `docs/`.
 ## Releasing Preview Packages
 
 For a branch-wide prerelease suffix (for example, `-net12.0-preview`):
