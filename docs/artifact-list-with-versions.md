@@ -379,7 +379,7 @@
 | 372|com.google.ai.edge.litert:litert-gpu-api                              |1.4.2               |Xamarin.Google.AI.Edge.LiteRT.GPU.API                                 |1.4.2.1             |
 | 373|com.google.ai.edge.litert:litert-metadata                             |2.4.1               |Xamarin.Google.AI.Edge.LiteRT.Metadata                                |2.4.1               |
 | 374|com.google.ai.edge.litert:litert-support                              |1.4.2               |Xamarin.Google.AI.Edge.LiteRT.Support                                 |1.4.2.3             |
-| 375|com.google.ai.edge.litert:litert-support-api                          |1.4.2               |Xamarin.Google.AI.Edge.LiteRT.Support.API                             |1.4.2.1             |
+| 375|com.google.ai.edge.litert:litert-support-api                          |1.4.2               |Xamarin.Google.AI.Edge.LiteRT.Support.API                             |1.4.2.2             |
 | 376|com.google.ai.edge.localagents:localagents-fc                         |0.1.0               |Xamarin.Google.AI.Edge.LocalAgents.FunctionCalling                    |0.1.0.4             |
 | 377|com.google.ai.edge.localagents:localagents-rag                        |0.3.0               |Xamarin.Google.AI.Edge.LocalAgents.RAG                                |0.3.0.4             |
 | 378|com.google.android:annotations                                        |4.1.1.4             |Xamarin.Google.Android.Annotations                                    |4.1.1.27            |
