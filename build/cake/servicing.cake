@@ -44,7 +44,10 @@ Task ("nuget-servicing")
     var build_settings = new DotNetMSBuildSettings ()
         .SetConfiguration (CONFIGURATION)
         .EnableBinaryLogger ($"./output/libs-servicing.{CONFIGURATION}.binlog")
-        .WithProperty ("Verbosity", VERBOSITY.ToString ());
+        .WithProperty ("Verbosity", VERBOSITY.ToString ())
+        // Some dependencies (for example Xamarin.AndroidX.Room.Runtime.Android) are not on dotnet-public.
+        // The 'nuget' task packs them into ./output, so run it first.
+        .WithProperty ("RestoreAdditionalProjectSources", MakeAbsolute ((DirectoryPath)"./output/").FullPath);
     // Serialize Windows project builds because dependent bindings access shared .aar files, the same as 'libs'.
     if (IsRunningOnWindows ())
         build_settings.SetMaxCpuCount (1);

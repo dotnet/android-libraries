@@ -129,8 +129,11 @@ customizations in `servicing/source/`, which keep the earlier managed API.
 dotnet cake --target=nuget-servicing
 ```
 
-The `ci` target runs this task. `nuget-diff.cake` compares each servicing
-package with its earlier version (for example `120.0.0.1` with `120.0.0`).
+The `ci` target runs this task after the `nuget` task. Some dependencies (for
+example `Xamarin.AndroidX.Room.Runtime.Android`) are not on `dotnet-public`, so
+the servicing restore also uses the packages that `nuget` writes to `output/`.
+`nuget-diff.cake` compares each servicing package with its earlier version
+(for example `120.0.0.1` with `120.0.0`).
 
 To release servicing packages:
 
