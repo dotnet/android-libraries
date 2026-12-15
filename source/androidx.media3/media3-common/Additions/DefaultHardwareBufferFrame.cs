@@ -1,5 +1,8 @@
 using System.Collections.Generic;
 
+// IHardwareBufferFrame is a Media3 @UnstableApi type.
+#pragma warning disable ExperimentalApi
+
 namespace AndroidX.Media3.Common.Video
 {
 	public sealed partial class DefaultHardwareBufferFrame
