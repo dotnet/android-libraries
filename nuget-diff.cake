@@ -49,6 +49,7 @@ if (!nupkgs.Any()) {
 				.Append("--prerelease")
 				.Append("--prefer-release")
 				.Append("--group-ids")
+				.Append("--group-versions")
 				.Append("--ignore-unchanged")
 				.Append("--compare-nuget-structure")
 				.AppendSwitch("--source", "=", NUGET_SOURCE)
@@ -63,9 +64,10 @@ if (!nupkgs.Any()) {
 // SECTION: Create combined nuget-diff.md
 
 var nu_diffs = GetFiles($"{OUTPUT_DIR.FullPath}/**/nuget-diff.md");
+var combinedDiff = OUTPUT_DIR.CombineWithFilePath("all-nuget-diffs.md");
 
 if (nu_diffs.Any()) {
-  using (var output = System.IO.File.Create(System.IO.Path.Combine(OUTPUT_DIR.FullPath, "all-nuget-diffs.md"))) {
+  using (var output = System.IO.File.Create(combinedDiff.FullPath)) {
     foreach (var file in nu_diffs) {
       using (var input = System.IO.File.OpenRead(file.FullPath)) {
           input.CopyTo(output);
@@ -93,15 +95,21 @@ if (!diffs.Any()) {
 	EnsureDirectoryExists(temp);
 
 	foreach (var diff in diffs) {
+		if (diff.Equals(combinedDiff)) {
+			CopyFile(diff, temp.CombineWithFilePath(diff.GetFilename()));
+			continue;
+		}
+
 		var segments = diff.Segments.Reverse().ToArray();
-		var nugetId = segments[2];
+		var nugetId = segments[3];
+		var version = segments[2];
 		var platform = segments[1];
 		var assembly = ((FilePath)segments[0]).GetFilenameWithoutExtension().GetFilenameWithoutExtension();
 		var breaking = segments[0].EndsWith(".breaking.md");
 
 		// using non-breaking spaces
 		var newName = breaking ? "[BREAKING]   " : "";
-		newName += $"{nugetId}    {assembly} ({platform}).md";
+		newName += $"{nugetId} {version}    {assembly} ({platform}).md";
 		var newPath = temp.CombineWithFilePath(newName);
 
 		CopyFile(diff, newPath);

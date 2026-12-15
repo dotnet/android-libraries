@@ -99,7 +99,10 @@ public class ConfigUpdater
 			if (!includePrerelease && parsed.IsPrerelease && parsed.Release != "android")
 				continue;
 
-			if (latest is null || parsed > latest.Value.Parsed)
+			// Prefer the shorter upstream spelling when version precedence is equal.
+			if (latest is not { } current || parsed > current.Parsed ||
+				(parsed == current.Parsed && (raw.Length < current.Raw.Length ||
+					(raw.Length == current.Raw.Length && string.CompareOrdinal (raw, current.Raw) < 0))))
 				latest = (raw, parsed);
 		}
 		return latest;
