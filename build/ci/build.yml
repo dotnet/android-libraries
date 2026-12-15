@@ -77,7 +77,7 @@ jobs:
           targetPath: ${{ parameters.artifactsPath }}
 
       - task: PublishPipelineArtifact@1
-        displayName: Upload logs
+        displayName: Upload output (failed/canceled attempt)
         condition: or(failed(), canceled())
         inputs:
           artifactName: output-${{ parameters.name }}-attempt$(System.JobAttempt)
