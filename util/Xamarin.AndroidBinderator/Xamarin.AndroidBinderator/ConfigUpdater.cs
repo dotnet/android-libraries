@@ -91,16 +91,18 @@ public class ConfigUpdater
 
 	internal static (string Raw, SemanticVersion Parsed)? GetLatestVersion (Artifact artifact, bool includePrerelease = false)
 	{
-		var versions = artifact.Versions.Select (v => (Raw: v, Parsed: GetVersion (v)));
+		(string Raw, SemanticVersion Parsed)? latest = null;
+		foreach (var raw in artifact.Versions) {
+			var parsed = GetVersion (raw);
 
-		// Handle 'com.google.guava.guava' which ships its release packages looking like prerelease, ex: '33.1.0-android'
-		if (!includePrerelease)
-			versions = versions.Where (v => !v.Parsed.IsPrerelease || v.Parsed.Release == "android");
+			// Handle 'com.google.guava.guava' which ships its release packages looking like prerelease, ex: '33.1.0-android'
+			if (!includePrerelease && parsed.IsPrerelease && parsed.Release != "android")
+				continue;
 
-		if (!versions.Any ())
-			return null;
-
-		return versions.MaxBy (v => v.Parsed);
+			if (latest is null || parsed > latest.Value.Parsed)
+				latest = (raw, parsed);
+		}
+		return latest;
 	}
 
 	static SemanticVersion GetVersion (string s)
