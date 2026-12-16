@@ -23,7 +23,7 @@ $env:DOTNET_ROOT = $installDirectory
 $env:PATH = "$installDirectory$([IO.Path]::PathSeparator)$env:PATH"
 $env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = 'true'
 $configFile = Join-Path $repoRoot 'NuGet.config'
-$packages = Join-Path $repoRoot 'output' 'provision-dotnet' 'packages'
+$packages = Join-Path $installDirectory 'provision-android' 'packages'
 
 Push-Location $repoRoot
 try {

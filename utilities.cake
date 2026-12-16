@@ -945,18 +945,17 @@ Task("binderate-diff")
         {
 			EnsureDirectoryExists("./output/");
 
-			// "git diff -U999999 main:config.json config.json" > ./output/config.json.diff-from-main.txt"
-			string process = "git";
-			string process_args = "diff -U999999 main:config.json config.json";
-			IEnumerable<string> redirectedStandardOutput;
-			ProcessSettings process_settings = new ProcessSettings ()
+			const string baseline = "refs/remotes/origin/release/net12.0";
+			var settings = new ProcessSettings
 			{
-             Arguments = process_args,
-             RedirectStandardOutput = true
-         	};
-			int exitCodeWithoutArguments = StartProcess(process, process_settings, out redirectedStandardOutput);
+				Arguments = $"diff -U999999 {baseline} -- config.json",
+				RedirectStandardOutput = true
+			};
+			int exitCode = StartProcess("git", settings, out var redirectedStandardOutput);
+			if (exitCode != 0)
+				throw new Exception($"Could not compare config.json with {baseline} (git exited with code {exitCode}).");
+
 			System.IO.File.WriteAllLines("./output/config.json.diff-from-main.txt", redirectedStandardOutput.ToArray());
-			Information("Exit code: {0}", exitCodeWithoutArguments);
 		}
 	);
 

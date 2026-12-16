@@ -40,9 +40,10 @@ dotnet cake utilities.cake -t=generate-namespace-file
 dotnet cake utilities.cake -t=list-artifacts
 ```
 
-For PR descriptions, run:
+For PR descriptions on this branch, fetch the `release/net12.0` baseline and run:
 
 ```bash
+git fetch --no-tags origin release/net12.0:refs/remotes/origin/release/net12.0
 dotnet cake utilities.cake -t=api-diff-markdown-info-pr
 ```
 
