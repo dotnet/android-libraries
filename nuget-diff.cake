@@ -95,17 +95,24 @@ if (!diffs.Any()) {
 	EnsureDirectoryExists(temp);
 
 	foreach (var diff in diffs) {
-		if (diff.Equals(combinedDiff)) {
+		if (string.Equals (
+			System.IO.Path.GetFullPath (diff.FullPath),
+			System.IO.Path.GetFullPath (combinedDiff.FullPath),
+			StringComparison.OrdinalIgnoreCase)) {
 			CopyFile(diff, temp.CombineWithFilePath(diff.GetFilename()));
 			continue;
 		}
 
-		var segments = diff.Segments.Reverse().ToArray();
-		var nugetId = segments[3];
-		var version = segments[2];
-		var platform = segments[1];
-		var assembly = ((FilePath)segments[0]).GetFilenameWithoutExtension().GetFilenameWithoutExtension();
-		var breaking = segments[0].EndsWith(".breaking.md");
+		var segments = System.IO.Path.GetRelativePath (OUTPUT_DIR.FullPath, diff.FullPath)
+			.Split (System.IO.Path.DirectorySeparatorChar, System.IO.Path.AltDirectorySeparatorChar);
+		if (segments.Length < 4)
+			throw new InvalidOperationException ($"Unexpected API diff path: {diff.FullPath}");
+
+		var nugetId = segments[0];
+		var version = segments[1];
+		var platform = segments[2];
+		var assembly = ((FilePath)segments[3]).GetFilenameWithoutExtension().GetFilenameWithoutExtension();
+		var breaking = segments[3].EndsWith(".breaking.md");
 
 		// using non-breaking spaces
 		var newName = breaking ? "[BREAKING]   " : "";
