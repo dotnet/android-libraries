@@ -5,6 +5,6 @@
   <ItemGroup>
   @foreach (var art in @Model.MavenArtifacts)
   {
-    <AndroidLibrary Include="..\..\externals\@(art.MavenGroupId)\@(art.MavenArtifactId).@(art.MavenArtifactPackaging)" Bind="@(Model.ShouldBindArtifact.ToString())" />
+    <AndroidLibrary Include="..\..\@(Model.Config.ExternalsDir)\@(art.MavenGroupId)\@(art.MavenArtifactId).@(art.MavenArtifactPackaging)" Bind="@(Model.ShouldBindArtifact.ToString())" />
   }
   </ItemGroup>

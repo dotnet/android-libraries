@@ -114,6 +114,15 @@ See `source/GPS.Metadata.Common.xml` (ReflectedParcelable/Parcelable) and
 `source/androidx.health.connect/connect-client/Transforms/Metadata.xml`
 (IntervalRecord/InstantaneousRecord/SeriesRecord → Record) for examples.
 
+### Servicing Old Exact-Pinned Dependencies (NU1703)
+Some old artifacts pin an exact old Maven version (for example `play-services-gass`
+20.0.0 pins `play-services-ads-lite [20.0.0]`). If the published NuGet package for
+that version supports only MonoAndroid, NuGet shows NU1703. Do not remap the pin
+to a newer version. Rebind the old version as a new NuGet revision in
+`servicing/config.json` (customizations in `servicing/source/`, build with
+`dotnet cake --target=nuget-servicing`). See "Servicing Packages" in
+`docs/development-tips.md`.
+
 ### Build File Locking Errors (XARLP7024)
 Transient parallel build issue. Usually resolves on retry. If persistent, may need to reduce build parallelism in `build/cake/build-and-package.cake`.
 

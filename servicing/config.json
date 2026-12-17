@@ -1,0 +1,112 @@
+[
+  {
+    "slnFile": "generated-servicing/Servicing.sln",
+    "generatedDir": "generated-servicing",
+    "externalsDir": "externals-servicing",
+    "customizationsDir": "servicing/source",
+    "strictRuntimeDependencies": true,
+    "artifacts": [
+      {
+        "groupId": "com.google.android.gms",
+        "artifactId": "play-services-ads-base",
+        "version": "20.0.0",
+        "nugetVersion": "120.0.0.1",
+        "nugetId": "Xamarin.GooglePlayServices.Ads.Base",
+        "frozen": true,
+        "type": "xbd",
+        "comments": "Servicing rebuild of 120.0.0 (MonoAndroid only) for 'com.google.android.gms:play-services-gass:20.0.0'"
+      },
+      {
+        "groupId": "com.google.android.gms",
+        "artifactId": "play-services-ads-lite",
+        "version": "20.0.0",
+        "nugetVersion": "120.0.0.1",
+        "nugetId": "Xamarin.GooglePlayServices.Ads.Lite",
+        "frozen": true,
+        "type": "xbd",
+        "comments": "Servicing rebuild of 120.0.0 (MonoAndroid only) for 'com.google.android.gms:play-services-gass:20.0.0'"
+      },
+      {
+        "groupId": "com.google.android.gms",
+        "artifactId": "play-services-measurement-base",
+        "version": "16.3.0",
+        "nugetVersion": "116.3.0.1",
+        "nugetId": "Xamarin.GooglePlayServices.Measurement.Base",
+        "frozen": true,
+        "type": "xbd",
+        "comments": "Servicing rebuild of 116.3.0 (MonoAndroid only) for 'com.google.firebase:firebase-analytics-impl:16.3.0'"
+      },
+      {
+        "groupId": "androidx.work",
+        "artifactId": "work-runtime",
+        "version": "2.12.0",
+        "nugetVersion": "2.12.0",
+        "nugetId": "Xamarin.AndroidX.Work.Runtime",
+        "dependencyOnly": true
+      },
+      {
+        "groupId": "com.google.android.gms",
+        "artifactId": "play-services-basement",
+        "version": "18.12.1",
+        "nugetVersion": "118.12.1",
+        "nugetId": "Xamarin.GooglePlayServices.Basement",
+        "dependencyOnly": true
+      },
+      {
+        "groupId": "com.google.android.gms",
+        "artifactId": "play-services-measurement-sdk-api",
+        "version": "24.0.0",
+        "nugetVersion": "124.0.0.1",
+        "nugetId": "Xamarin.GooglePlayServices.Measurement.Sdk.Api",
+        "dependencyOnly": true
+      },
+      {
+        "groupId": "com.google.android.ump",
+        "artifactId": "user-messaging-platform",
+        "version": "4.0.0",
+        "nugetVersion": "4.0.0.5",
+        "nugetId": "Xamarin.Google.UserMessagingPlatform",
+        "dependencyOnly": true
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Android Software Development Kit License",
+        "file": "templates/licenses/android-sdk.txt",
+        "proprietary": true
+      }
+    ],
+    "templateSets": [
+      {
+        "name": "default",
+        "mavenRepositoryType": "Google",
+        "templates": [
+          {
+            "templateFile": "source/AndroidXTargets.cshtml",
+            "outputFileRule": "{generated}/{groupid}.{artifactid}/{nugetid}.targets"
+          },
+          {
+            "templateFile": "source/XamarinBuildDownloadTargets.cshtml",
+            "outputFileRule": "{generated}/{groupid}.{artifactid}/xdb.targets"
+          },
+          {
+            "templateFile": "source/AndroidXProject.cshtml",
+            "outputFileRule": "{generated}/{groupid}.{artifactid}/{groupid}.{artifactid}.csproj"
+          },
+          {
+            "templateFile": "source/AndroidXPom.cshtml",
+            "outputFileRule": "{generated}/{groupid}.{artifactid}/dependencies.pom"
+          },
+          {
+            "templateFile": "source/AndroidXNuGetReadMe.cshtml",
+            "outputFileRule": "{generated}/{groupid}.{artifactid}/readme.md"
+          },
+          {
+            "templateFile": "source/ThirdPartyNotices.cshtml",
+            "outputFileRule": "{generated}/{groupid}.{artifactid}/External-Dependency-Info.txt"
+          }
+        ]
+      }
+    ]
+  }
+]

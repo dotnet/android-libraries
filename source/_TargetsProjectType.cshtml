@@ -21,17 +21,17 @@
       if (art.MavenArtifactPackaging == "aar")
       {
     <InputJar 
-      Condition="Exists('..\..\externals\@(art.MavenGroupId)\@(art.MavenArtifactId)\classes.jar')"
-      Include="..\..\externals\@(art.MavenGroupId)\@(art.MavenArtifactId)\classes.jar" />
+      Condition="Exists('..\..\@(Model.Config.ExternalsDir)\@(art.MavenGroupId)\@(art.MavenArtifactId)\classes.jar')"
+      Include="..\..\@(Model.Config.ExternalsDir)\@(art.MavenGroupId)\@(art.MavenArtifactId)\classes.jar" />
     <!-- For those artifacts with lib/ folder -->
     <InputJar
-      Condition="Exists('..\..\externals\@(art.MavenGroupId)\@(art.MavenArtifactId)\libs\')"
-      Include="..\..\externals\@(art.MavenGroupId)\@(art.MavenArtifactId)\libs\*.jar"
+      Condition="Exists('..\..\@(Model.Config.ExternalsDir)\@(art.MavenGroupId)\@(art.MavenArtifactId)\libs\')"
+      Include="..\..\@(Model.Config.ExternalsDir)\@(art.MavenGroupId)\@(art.MavenArtifactId)\libs\*.jar"
       />
       }
       else
       {
-    <InputJar Include="..\..\externals\@(art.MavenGroupId)\@(art.MavenArtifactId).jar" />
+    <InputJar Include="..\..\@(Model.Config.ExternalsDir)\@(art.MavenGroupId)\@(art.MavenArtifactId).jar" />
       }
     }
   </ItemGroup>
@@ -45,9 +45,9 @@
       }
       
       if (art.MavenArtifactPackaging == "aar") {
-    <None Include="..\..\externals\@(art.MavenGroupId)\@(art.MavenArtifactId).aar" Pack="True" PackagePath="aar\@(art.MavenGroupId).@(art.MavenArtifactId).aar" />
+    <None Include="..\..\@(Model.Config.ExternalsDir)\@(art.MavenGroupId)\@(art.MavenArtifactId).aar" Pack="True" PackagePath="aar\@(art.MavenGroupId).@(art.MavenArtifactId).aar" />
       } else {
-    <None Include="..\..\externals\@(art.MavenGroupId)\@(art.MavenArtifactId).jar" Pack="True" PackagePath="jar\@(art.MavenGroupId).@(art.MavenArtifactId).jar" />
+    <None Include="..\..\@(Model.Config.ExternalsDir)\@(art.MavenGroupId)\@(art.MavenArtifactId).jar" Pack="True" PackagePath="jar\@(art.MavenGroupId).@(art.MavenArtifactId).jar" />
       }
     }
   </ItemGroup>

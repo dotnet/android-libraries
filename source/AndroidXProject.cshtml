@@ -101,7 +101,7 @@
     <Compile Include="..\..\source\AssemblyInfo.cs" />
     
     <!-- Include any Additions .cs file(s) -->
-    <Compile Include="..\..\source\@(Model.MavenGroupId)\@(Model.Name)\Additions\*.cs">
+    <Compile Include="..\..\@(Model.Config.CustomizationsDir)\@(Model.MavenGroupId)\@(Model.Name)\Additions\*.cs">
       <Link>Additions/%(RecursiveDir)/%(Filename)%(Extension)</Link>
     </Compile>
 
@@ -116,12 +116,12 @@
 }
     
     <!-- Include any transform file(s) that are not TargetFramework specific -->
-    <TransformFile Include="..\..\source\@(Model.MavenGroupId)\@(Model.Name)\Transforms\*.xml" Exclude="$(DefaultTransformExcludes)">
+    <TransformFile Include="..\..\@(Model.Config.CustomizationsDir)\@(Model.MavenGroupId)\@(Model.Name)\Transforms\*.xml" Exclude="$(DefaultTransformExcludes)">
       <Link>Transforms/%(RecursiveDir)/%(Filename)%(Extension)</Link>
     </TransformFile>
     
     <!-- Include any TargetFramework specific transform file(s) for this TF -->
-    <TransformFile Include="..\..\source\@(Model.MavenGroupId)\@(Model.Name)\Transforms\*.$(TargetFramework).xml">
+    <TransformFile Include="..\..\@(Model.Config.CustomizationsDir)\@(Model.MavenGroupId)\@(Model.Name)\Transforms\*.$(TargetFramework).xml">
       <Link>Transforms/%(RecursiveDir)/%(Filename)%(Extension)</Link>
     </TransformFile>
 
@@ -129,11 +129,11 @@
     {
       @if (art.DocumentationType == AndroidBinderator.DocumentationType.JavaDoc)
       {
-    <JavaDocJar Include="..\..\externals\@(art.MavenGroupId)\@(art.MavenArtifactId)-javadoc.jar" />
+    <JavaDocJar Include="..\..\@(Model.Config.ExternalsDir)\@(art.MavenGroupId)\@(art.MavenArtifactId)-javadoc.jar" />
       }
       @if (art.DocumentationType == AndroidBinderator.DocumentationType.JavaSource)
       {
-    <JavaSourceJar Include="..\..\externals\@(art.MavenGroupId)\@(art.MavenArtifactId)-sources.jar" />
+    <JavaSourceJar Include="..\..\@(Model.Config.ExternalsDir)\@(art.MavenGroupId)\@(art.MavenArtifactId)-sources.jar" />
       }
     }
 
@@ -156,7 +156,7 @@
   <ItemGroup>
     @foreach (var dep in @Model.NuGetDependencies) {
       if (dep.IsProjectReference) {
-    <ProjectReference Include="..\..\generated\@(dep.MavenArtifact.MavenGroupId).@(dep.MavenArtifact.MavenArtifactId)\@(dep.MavenArtifact.MavenGroupId).@(dep.MavenArtifact.MavenArtifactId).csproj" PrivateAssets="none" PackageVersion="@dep.GetProjectVersionString()" />
+    <ProjectReference Include="..\..\@(Model.Config.GeneratedDir)\@(dep.MavenArtifact.MavenGroupId).@(dep.MavenArtifact.MavenArtifactId)\@(dep.MavenArtifact.MavenGroupId).@(dep.MavenArtifact.MavenArtifactId).csproj" PrivateAssets="none" PackageVersion="@dep.GetProjectVersionString()" />
       }
     }
   </ItemGroup>
@@ -172,8 +172,8 @@
 
   <!-- Public API files -->
   <PropertyGroup>
-    <PublicAPIShippedFile>..\..\source\@(Model.MavenGroupId)\@(Model.Name)\PublicAPI\PublicAPI.Shipped.txt</PublicAPIShippedFile>
-    <PublicAPIUnshippedFile>..\..\source\@(Model.MavenGroupId)\@(Model.Name)\PublicAPI\PublicAPI.Unshipped.txt</PublicAPIUnshippedFile>
+    <PublicAPIShippedFile>..\..\@(Model.Config.CustomizationsDir)\@(Model.MavenGroupId)\@(Model.Name)\PublicAPI\PublicAPI.Shipped.txt</PublicAPIShippedFile>
+    <PublicAPIUnshippedFile>..\..\@(Model.Config.CustomizationsDir)\@(Model.MavenGroupId)\@(Model.Name)\PublicAPI\PublicAPI.Unshipped.txt</PublicAPIUnshippedFile>
   </PropertyGroup>
   <ItemGroup>
     <PublicAPIFiles Include="$(PublicAPIShippedFile);$(PublicAPIUnshippedFile)" />
