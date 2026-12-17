@@ -13,6 +13,10 @@ Square.OkHttp3.Address.SocketFactory() -> Javax.Net.SocketFactory!
 Square.OkHttp3.Address.SslSocketFactory() -> Javax.Net.Ssl.SSLSocketFactory?
 Square.OkHttp3.Address.Url() -> Square.OkHttp3.HttpUrl!
 Square.OkHttp3.Android.AndroidDns
+Square.OkHttp3.Android.AndroidDns.AndroidDns() -> void
+Square.OkHttp3.Android.AndroidDns.AndroidDns(Android.Net.DnsResolver! dnsResolver) -> void
+Square.OkHttp3.Android.AndroidDns.AndroidDns(Android.Net.DnsResolver! dnsResolver, Android.Net.Network? network) -> void
+Square.OkHttp3.Android.AndroidDns.AndroidDns(Android.Net.DnsResolver! dnsResolver, Android.Net.Network? network, Square.OkHttp3.DnsCache! dnsCache) -> void
 Square.OkHttp3.Android.AndroidDns.AndroidDns(Android.Net.DnsResolver! dnsResolver, Android.Net.Network? network, Square.OkHttp3.DnsCache! dnsCache, bool includeServiceMetadata) -> void
 Square.OkHttp3.Android.AndroidDns.InterfaceConsts
 Square.OkHttp3.Android.AndroidDns.Lookup(string! hostname) -> System.Collections.Generic.IList<Java.Net.InetAddress!>!
@@ -44,11 +48,11 @@ Square.OkHttp3.CacheControl.Builder.Build() -> Square.OkHttp3.CacheControl!
 Square.OkHttp3.CacheControl.Builder.Builder() -> void
 Square.OkHttp3.CacheControl.Builder.Immutable() -> Square.OkHttp3.CacheControl.Builder!
 Square.OkHttp3.CacheControl.Builder.MaxAge(int maxAge, Java.Util.Concurrent.TimeUnit! timeUnit) -> Square.OkHttp3.CacheControl.Builder!
-Square.OkHttp3.CacheControl.Builder.MaxAge_LRDsOJo(long _v_c_kotlin_time_Duration__maxAge_0) -> Square.OkHttp3.CacheControl.Builder!
+Square.OkHttp3.CacheControl.Builder.MaxAge(long _v_c_kotlin_time_Duration__maxAge_0) -> Square.OkHttp3.CacheControl.Builder!
 Square.OkHttp3.CacheControl.Builder.MaxStale(int maxStale, Java.Util.Concurrent.TimeUnit! timeUnit) -> Square.OkHttp3.CacheControl.Builder!
-Square.OkHttp3.CacheControl.Builder.MaxStale_LRDsOJo(long _v_c_kotlin_time_Duration__maxStale_0) -> Square.OkHttp3.CacheControl.Builder!
+Square.OkHttp3.CacheControl.Builder.MaxStale(long _v_c_kotlin_time_Duration__maxStale_0) -> Square.OkHttp3.CacheControl.Builder!
 Square.OkHttp3.CacheControl.Builder.MinFresh(int minFresh, Java.Util.Concurrent.TimeUnit! timeUnit) -> Square.OkHttp3.CacheControl.Builder!
-Square.OkHttp3.CacheControl.Builder.MinFresh_LRDsOJo(long _v_c_kotlin_time_Duration__minFresh_0) -> Square.OkHttp3.CacheControl.Builder!
+Square.OkHttp3.CacheControl.Builder.MinFresh(long _v_c_kotlin_time_Duration__minFresh_0) -> Square.OkHttp3.CacheControl.Builder!
 Square.OkHttp3.CacheControl.Builder.NoCache() -> Square.OkHttp3.CacheControl.Builder!
 Square.OkHttp3.CacheControl.Builder.NoStore() -> Square.OkHttp3.CacheControl.Builder!
 Square.OkHttp3.CacheControl.Builder.NoTransform() -> Square.OkHttp3.CacheControl.Builder!
@@ -189,6 +193,10 @@ Square.OkHttp3.DnsRecord.ServiceMetadata.AlpnIds() -> System.Collections.Generic
 Square.OkHttp3.DnsRecord.ServiceMetadata.EchConfigList() -> Square.OkIO.ByteString?
 Square.OkHttp3.DnsRecord.ServiceMetadata.IpAddressHints() -> System.Collections.Generic.IList<Java.Net.InetAddress!>!
 Square.OkHttp3.DnsRecord.ServiceMetadata.Port() -> int
+Square.OkHttp3.DnsRecord.ServiceMetadata.ServiceMetadata(string! hostname) -> void
+Square.OkHttp3.DnsRecord.ServiceMetadata.ServiceMetadata(string! hostname, System.Collections.Generic.IList<Square.OkHttp3.Protocol!>? alpnIds) -> void
+Square.OkHttp3.DnsRecord.ServiceMetadata.ServiceMetadata(string! hostname, System.Collections.Generic.IList<Square.OkHttp3.Protocol!>? alpnIds, int port) -> void
+Square.OkHttp3.DnsRecord.ServiceMetadata.ServiceMetadata(string! hostname, System.Collections.Generic.IList<Square.OkHttp3.Protocol!>? alpnIds, int port, System.Collections.Generic.IList<Java.Net.InetAddress!>! ipAddressHints) -> void
 Square.OkHttp3.DnsRecord.ServiceMetadata.ServiceMetadata(string! hostname, System.Collections.Generic.IList<Square.OkHttp3.Protocol!>? alpnIds, int port, System.Collections.Generic.IList<Java.Net.InetAddress!>! ipAddressHints, Square.OkIO.ByteString? echConfigList) -> void
 Square.OkHttp3.DnsRequest
 Square.OkHttp3.DnsRequest.DnsRequest(string! hostname) -> void
@@ -238,6 +246,7 @@ Square.OkHttp3.Headers.Builder.RemoveAll(string! name) -> Square.OkHttp3.Headers
 Square.OkHttp3.Headers.Builder.Set(string! name, Java.Time.Instant! value) -> Square.OkHttp3.Headers.Builder!
 Square.OkHttp3.Headers.Builder.Set(string! name, Java.Util.Date! value) -> Square.OkHttp3.Headers.Builder!
 Square.OkHttp3.Headers.Builder.Set(string! name, string! value) -> Square.OkHttp3.Headers.Builder!
+Square.OkHttp3.Headers.Builder.this[string! name].get -> string?
 Square.OkHttp3.Headers.ByteCount() -> long
 Square.OkHttp3.Headers.Get(string! name) -> string?
 Square.OkHttp3.Headers.GetDate(string! name) -> Java.Util.Date?
@@ -250,6 +259,7 @@ Square.OkHttp3.Headers.Size() -> int
 Square.OkHttp3.Headers.ToMultimap() -> System.Collections.Generic.IDictionary<string!, System.Collections.Generic.IList<string!>!>!
 Square.OkHttp3.Headers.Value(int index) -> string!
 Square.OkHttp3.Headers.Values(string! name) -> System.Collections.Generic.IList<string!>!
+Square.OkHttp3.Headers.this[string! name].get -> string?
 Square.OkHttp3.HttpUrl
 Square.OkHttp3.HttpUrl.Builder
 Square.OkHttp3.HttpUrl.Builder.AddEncodedPathSegment(string! encodedPathSegment) -> Square.OkHttp3.HttpUrl.Builder!
@@ -304,9 +314,9 @@ Square.OkHttp3.HttpUrl.QuerySize() -> int
 Square.OkHttp3.HttpUrl.Redact() -> string!
 Square.OkHttp3.HttpUrl.Resolve(string! link) -> Square.OkHttp3.HttpUrl?
 Square.OkHttp3.HttpUrl.Scheme() -> string!
+Square.OkHttp3.HttpUrl.ToUri() -> Java.Net.URI!
+Square.OkHttp3.HttpUrl.ToUrl() -> Java.Net.URL!
 Square.OkHttp3.HttpUrl.TopPrivateDomain() -> string?
-Square.OkHttp3.HttpUrl.Uri() -> Java.Net.URI!
-Square.OkHttp3.HttpUrl.Url() -> Java.Net.URL!
 Square.OkHttp3.HttpUrl.Username() -> string!
 Square.OkHttp3.IAuthenticator
 Square.OkHttp3.IAuthenticator.Authenticate(Square.OkHttp3.Route? route, Square.OkHttp3.Response! response) -> Square.OkHttp3.Request?
@@ -326,6 +336,7 @@ Square.OkHttp3.ICall.Tag(Java.Lang.Class! type, Kotlin.Jvm.Functions.IFunction0!
 Square.OkHttp3.ICall.Tag(Kotlin.Reflect.IKClass! type) -> Java.Lang.Object?
 Square.OkHttp3.ICall.Tag(Kotlin.Reflect.IKClass! type, Kotlin.Jvm.Functions.IFunction0! computeIfAbsent) -> Java.Lang.Object!
 Square.OkHttp3.ICall.Timeout() -> Square.OkIO.Timeout!
+Square.OkHttp3.ICallExtensions
 Square.OkHttp3.ICallFactory
 Square.OkHttp3.ICallFactory.NewCall(Square.OkHttp3.Request! request) -> Square.OkHttp3.ICall!
 Square.OkHttp3.ICallback
@@ -395,6 +406,7 @@ Square.OkHttp3.IInterceptorChain.WithSslSocketFactory(Javax.Net.Ssl.SSLSocketFac
 Square.OkHttp3.IInterceptorChain.WithWriteTimeout(int timeout, Java.Util.Concurrent.TimeUnit! unit) -> Square.OkHttp3.IInterceptorChain!
 Square.OkHttp3.IInterceptorChain.WriteTimeoutMillis() -> int
 Square.OkHttp3.IInterceptorChain.X509TrustManagerOrNull.get -> Javax.Net.Ssl.IX509TrustManager?
+Square.OkHttp3.IInterceptorChainExtensions
 Square.OkHttp3.ITrailersSource
 Square.OkHttp3.ITrailersSource.Empty.get -> Square.OkHttp3.ITrailersSource!
 Square.OkHttp3.ITrailersSource.Get() -> Square.OkHttp3.Headers!
@@ -455,54 +467,55 @@ Square.OkHttp3.OkHttpClient.Builder.AddInterceptor(System.Func<Square.OkHttp3.II
 Square.OkHttp3.OkHttpClient.Builder.AddNetworkInterceptor(Square.OkHttp3.IInterceptor! interceptor) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.AddNetworkInterceptor(System.Func<Square.OkHttp3.IInterceptorChain!, Square.OkHttp3.Response!>! interceptor) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.Authenticator(Square.OkHttp3.IAuthenticator! authenticator) -> Square.OkHttp3.OkHttpClient.Builder!
-Square.OkHttp3.OkHttpClient.Builder.Authenticator(System.Func<Square.OkHttp3.Route!, Square.OkHttp3.Response!, Square.OkHttp3.Request!>! authenticate) -> Square.OkHttp3.OkHttpClient.Builder!
+Square.OkHttp3.OkHttpClient.Builder.Authenticator(System.Func<Square.OkHttp3.Route?, Square.OkHttp3.Response!, Square.OkHttp3.Request?>! authenticator) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.Build() -> Square.OkHttp3.OkHttpClient!
 Square.OkHttp3.OkHttpClient.Builder.Builder() -> void
 Square.OkHttp3.OkHttpClient.Builder.Cache(Square.OkHttp3.Cache? cache) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.CallTimeout(Java.Time.Duration! duration) -> Square.OkHttp3.OkHttpClient.Builder!
+Square.OkHttp3.OkHttpClient.Builder.CallTimeout(long _v_c_kotlin_time_Duration__duration_0) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.CallTimeout(long timeout, Java.Util.Concurrent.TimeUnit! unit) -> Square.OkHttp3.OkHttpClient.Builder!
-Square.OkHttp3.OkHttpClient.Builder.CallTimeout_LRDsOJo(long _v_c_kotlin_time_Duration__duration_0) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.CertificatePinner(Square.OkHttp3.CertificatePinner! certificatePinner) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.ConnectTimeout(Java.Time.Duration! duration) -> Square.OkHttp3.OkHttpClient.Builder!
+Square.OkHttp3.OkHttpClient.Builder.ConnectTimeout(long _v_c_kotlin_time_Duration__duration_0) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.ConnectTimeout(long timeout, Java.Util.Concurrent.TimeUnit! unit) -> Square.OkHttp3.OkHttpClient.Builder!
-Square.OkHttp3.OkHttpClient.Builder.ConnectTimeout_LRDsOJo(long _v_c_kotlin_time_Duration__duration_0) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.ConnectionPool(Square.OkHttp3.ConnectionPool! connectionPool) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.ConnectionSpecs(System.Collections.Generic.IList<Square.OkHttp3.ConnectionSpec!>! connectionSpecs) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.CookieJar(Square.OkHttp3.ICookieJar! cookieJar) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.Dispatcher(Square.OkHttp3.Dispatcher! dispatcher) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.Dns(Square.OkHttp3.IDns! dns) -> Square.OkHttp3.OkHttpClient.Builder!
-Square.OkHttp3.OkHttpClient.Builder.Dns(System.Func<string!, System.Collections.Generic.IList<Java.Net.InetAddress!>!>! lookup) -> Square.OkHttp3.OkHttpClient.Builder!
+Square.OkHttp3.OkHttpClient.Builder.Dns(System.Func<string!, System.Collections.Generic.IList<Java.Net.InetAddress!>!>! dns) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.EventListener(Square.OkHttp3.EventListener! eventListener) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.EventListenerFactory(Square.OkHttp3.EventListener.IFactory! eventListenerFactory) -> Square.OkHttp3.OkHttpClient.Builder!
+Square.OkHttp3.OkHttpClient.Builder.EventListenerFactory(System.Func<Square.OkHttp3.ICall!, Square.OkHttp3.EventListener!>! eventListenerFactory) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.FastFallback(bool fastFallback) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.FollowRedirects(bool followRedirects) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.FollowSslRedirects(bool followProtocolRedirects) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.HostnameVerifier(Javax.Net.Ssl.IHostnameVerifier! hostnameVerifier) -> Square.OkHttp3.OkHttpClient.Builder!
-Square.OkHttp3.OkHttpClient.Builder.HostnameVerifier(System.Func<string!, Javax.Net.Ssl.ISSLSession!, bool>! verify) -> Square.OkHttp3.OkHttpClient.Builder!
+Square.OkHttp3.OkHttpClient.Builder.HostnameVerifier(System.Func<string?, Javax.Net.Ssl.ISSLSession?, bool>! hostnameVerifier) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.Interceptors() -> System.Collections.Generic.IList<Square.OkHttp3.IInterceptor!>!
 Square.OkHttp3.OkHttpClient.Builder.MinWebSocketMessageToCompress(long bytes) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.NetworkInterceptors() -> System.Collections.Generic.IList<Square.OkHttp3.IInterceptor!>!
 Square.OkHttp3.OkHttpClient.Builder.PingInterval(Java.Time.Duration! duration) -> Square.OkHttp3.OkHttpClient.Builder!
+Square.OkHttp3.OkHttpClient.Builder.PingInterval(long _v_c_kotlin_time_Duration__duration_0) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.PingInterval(long interval, Java.Util.Concurrent.TimeUnit! unit) -> Square.OkHttp3.OkHttpClient.Builder!
-Square.OkHttp3.OkHttpClient.Builder.PingInterval_LRDsOJo(long _v_c_kotlin_time_Duration__duration_0) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.Protocols(System.Collections.Generic.IList<Square.OkHttp3.Protocol!>! protocols) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.Proxy(Java.Net.Proxy? proxy) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.ProxyAuthenticator(Square.OkHttp3.IAuthenticator! proxyAuthenticator) -> Square.OkHttp3.OkHttpClient.Builder!
-Square.OkHttp3.OkHttpClient.Builder.ProxyAuthenticator(System.Func<Square.OkHttp3.Route!, Square.OkHttp3.Response!, Square.OkHttp3.Request!>! authenticate) -> Square.OkHttp3.OkHttpClient.Builder!
+Square.OkHttp3.OkHttpClient.Builder.ProxyAuthenticator(System.Func<Square.OkHttp3.Route?, Square.OkHttp3.Response!, Square.OkHttp3.Request?>! proxyAuthenticator) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.ProxySelector(Java.Net.ProxySelector! proxySelector) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.ReadTimeout(Java.Time.Duration! duration) -> Square.OkHttp3.OkHttpClient.Builder!
+Square.OkHttp3.OkHttpClient.Builder.ReadTimeout(long _v_c_kotlin_time_Duration__duration_0) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.ReadTimeout(long timeout, Java.Util.Concurrent.TimeUnit! unit) -> Square.OkHttp3.OkHttpClient.Builder!
-Square.OkHttp3.OkHttpClient.Builder.ReadTimeout_LRDsOJo(long _v_c_kotlin_time_Duration__duration_0) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.RetryOnConnectionFailure(bool retryOnConnectionFailure) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.SocketFactory(Javax.Net.SocketFactory! socketFactory) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.SslSocketFactory(Javax.Net.Ssl.SSLSocketFactory! sslSocketFactory) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.SslSocketFactory(Javax.Net.Ssl.SSLSocketFactory! sslSocketFactory, Javax.Net.Ssl.IX509TrustManager! trustManager) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.WebSocketCloseTimeout(Java.Time.Duration! duration) -> Square.OkHttp3.OkHttpClient.Builder!
+Square.OkHttp3.OkHttpClient.Builder.WebSocketCloseTimeout(long _v_c_kotlin_time_Duration__duration_0) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.WebSocketCloseTimeout(long timeout, Java.Util.Concurrent.TimeUnit! unit) -> Square.OkHttp3.OkHttpClient.Builder!
-Square.OkHttp3.OkHttpClient.Builder.WebSocketCloseTimeout_LRDsOJo(long _v_c_kotlin_time_Duration__duration_0) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.WriteTimeout(Java.Time.Duration! duration) -> Square.OkHttp3.OkHttpClient.Builder!
+Square.OkHttp3.OkHttpClient.Builder.WriteTimeout(long _v_c_kotlin_time_Duration__duration_0) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Builder.WriteTimeout(long timeout, Java.Util.Concurrent.TimeUnit! unit) -> Square.OkHttp3.OkHttpClient.Builder!
-Square.OkHttp3.OkHttpClient.Builder.WriteTimeout_LRDsOJo(long _v_c_kotlin_time_Duration__duration_0) -> Square.OkHttp3.OkHttpClient.Builder!
 Square.OkHttp3.OkHttpClient.Cache() -> Square.OkHttp3.Cache?
 Square.OkHttp3.OkHttpClient.CallTimeoutMillis() -> int
 Square.OkHttp3.OkHttpClient.CertificatePinner() -> Square.OkHttp3.CertificatePinner!
@@ -552,6 +565,9 @@ Square.OkHttp3.Request.Headers(string! name) -> System.Collections.Generic.IList
 Square.OkHttp3.Request.IsHttps.get -> bool
 Square.OkHttp3.Request.Method() -> string!
 Square.OkHttp3.Request.NewBuilder() -> Square.OkHttp3.Request.Builder!
+Square.OkHttp3.Request.Request(Square.OkHttp3.HttpUrl! url) -> void
+Square.OkHttp3.Request.Request(Square.OkHttp3.HttpUrl! url, Square.OkHttp3.Headers! headers) -> void
+Square.OkHttp3.Request.Request(Square.OkHttp3.HttpUrl! url, Square.OkHttp3.Headers! headers, string! method) -> void
 Square.OkHttp3.Request.Request(Square.OkHttp3.HttpUrl! url, Square.OkHttp3.Headers! headers, string! method, Square.OkHttp3.RequestBody? body) -> void
 Square.OkHttp3.Request.Tag() -> Java.Lang.Object?
 Square.OkHttp3.Request.Tag(Java.Lang.Class! type) -> Java.Lang.Object?
@@ -634,8 +650,6 @@ override Square.OkHttp3.CertificatePinner.Pin.JniPeerMembers.get -> Java.Interop
 override Square.OkHttp3.Challenge.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.CipherSuite.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.CompressionInterceptor.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkHttp3.CompressionInterceptor.ThresholdClass.get -> nint
-override Square.OkHttp3.CompressionInterceptor.ThresholdType.get -> System.Type!
 override Square.OkHttp3.ConnectionPool.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.ConnectionSpec.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.ConnectionSpec.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -649,12 +663,8 @@ override Square.OkHttp3.DnsRecord.IpAddress.JniPeerMembers.get -> Java.Interop.J
 override Square.OkHttp3.DnsRecord.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.DnsRecord.ServiceMetadata.InvokeHostname() -> string!
 override Square.OkHttp3.DnsRecord.ServiceMetadata.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkHttp3.DnsRecord.ThresholdClass.get -> nint
-override Square.OkHttp3.DnsRecord.ThresholdType.get -> System.Type!
 override Square.OkHttp3.DnsRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.EventListener.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkHttp3.EventListener.ThresholdClass.get -> nint
-override Square.OkHttp3.EventListener.ThresholdType.get -> System.Type!
 override Square.OkHttp3.FormBody.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.FormBody.ContentType() -> Square.OkHttp3.MediaType!
 override Square.OkHttp3.FormBody.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -676,28 +686,16 @@ override Square.OkHttp3.MultipartReader.Part.JniPeerMembers.get -> Java.Interop.
 override Square.OkHttp3.OkHttp.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.OkHttpClient.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.OkHttpClient.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkHttp3.OkHttpClient.ThresholdClass.get -> nint
-override Square.OkHttp3.OkHttpClient.ThresholdType.get -> System.Type!
 override Square.OkHttp3.Protocol.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.Request.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkHttp3.Request.Builder.ThresholdClass.get -> nint
-override Square.OkHttp3.Request.Builder.ThresholdType.get -> System.Type!
 override Square.OkHttp3.Request.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.RequestBody.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkHttp3.RequestBody.ThresholdClass.get -> nint
-override Square.OkHttp3.RequestBody.ThresholdType.get -> System.Type!
 override Square.OkHttp3.Response.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkHttp3.Response.Builder.ThresholdClass.get -> nint
-override Square.OkHttp3.Response.Builder.ThresholdType.get -> System.Type!
 override Square.OkHttp3.Response.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.ResponseBody.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkHttp3.ResponseBody.ThresholdClass.get -> nint
-override Square.OkHttp3.ResponseBody.ThresholdType.get -> System.Type!
 override Square.OkHttp3.Route.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.TlsVersion.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkHttp3.WebSocketListener.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkHttp3.WebSocketListener.ThresholdClass.get -> nint
-override Square.OkHttp3.WebSocketListener.ThresholdType.get -> System.Type!
 static Square.OkHttp3.Android.AndroidDns.InterfaceConsts.System.get -> Square.OkHttp3.IDns!
 static Square.OkHttp3.Authenticator.JavaNetAuthenticator.get -> Square.OkHttp3.IAuthenticator!
 static Square.OkHttp3.Authenticator.None.get -> Square.OkHttp3.IAuthenticator!
@@ -843,6 +841,7 @@ static Square.OkHttp3.Credentials.Basic(string! username, string! password, Java
 static Square.OkHttp3.Credentials.Instance.get -> Square.OkHttp3.Credentials!
 static Square.OkHttp3.Dns.System.get -> Square.OkHttp3.IDns!
 static Square.OkHttp3.EventListener.None.get -> Square.OkHttp3.EventListener!
+static Square.OkHttp3.EventListener.operator +(Square.OkHttp3.EventListener! left, Square.OkHttp3.EventListener! right) -> Square.OkHttp3.EventListener!
 static Square.OkHttp3.Gzip.Instance.get -> Square.OkHttp3.Gzip!
 static Square.OkHttp3.Handshake.Get(Javax.Net.Ssl.ISSLSession! session) -> Square.OkHttp3.Handshake!
 static Square.OkHttp3.Handshake.Get(Square.OkHttp3.TlsVersion! tlsVersion, Square.OkHttp3.CipherSuite! cipherSuite, System.Collections.Generic.IList<Java.Security.Cert.Certificate!>! peerCertificates, System.Collections.Generic.IList<Java.Security.Cert.Certificate!>! localCertificates) -> Square.OkHttp3.Handshake!
@@ -854,6 +853,12 @@ static Square.OkHttp3.HttpUrl.Get(Java.Net.URI! uri) -> Square.OkHttp3.HttpUrl?
 static Square.OkHttp3.HttpUrl.Get(Java.Net.URL! url) -> Square.OkHttp3.HttpUrl?
 static Square.OkHttp3.HttpUrl.Get(string! url) -> Square.OkHttp3.HttpUrl!
 static Square.OkHttp3.HttpUrl.Parse(string! url) -> Square.OkHttp3.HttpUrl?
+static Square.OkHttp3.ICallExtensions.Tag(this Square.OkHttp3.ICall! self, Java.Lang.Class! type, System.Func<Java.Lang.Object?>! computeIfAbsent) -> Java.Lang.Object!
+static Square.OkHttp3.ICallExtensions.Tag(this Square.OkHttp3.ICall! self, Kotlin.Reflect.IKClass! type, System.Func<Java.Lang.Object?>! computeIfAbsent) -> Java.Lang.Object!
+static Square.OkHttp3.IInterceptorChainExtensions.WithAuthenticator(this Square.OkHttp3.IInterceptorChain! self, System.Func<Square.OkHttp3.Route?, Square.OkHttp3.Response!, Square.OkHttp3.Request?>! authenticator) -> Square.OkHttp3.IInterceptorChain!
+static Square.OkHttp3.IInterceptorChainExtensions.WithDns(this Square.OkHttp3.IInterceptorChain! self, System.Func<string!, System.Collections.Generic.IList<Java.Net.InetAddress!>!>! dns) -> Square.OkHttp3.IInterceptorChain!
+static Square.OkHttp3.IInterceptorChainExtensions.WithHostnameVerifier(this Square.OkHttp3.IInterceptorChain! self, System.Func<string?, Javax.Net.Ssl.ISSLSession?, bool>! hostnameVerifier) -> Square.OkHttp3.IInterceptorChain!
+static Square.OkHttp3.IInterceptorChainExtensions.WithProxyAuthenticator(this Square.OkHttp3.IInterceptorChain! self, System.Func<Square.OkHttp3.Route?, Square.OkHttp3.Response!, Square.OkHttp3.Request?>! proxyAuthenticator) -> Square.OkHttp3.IInterceptorChain!
 static Square.OkHttp3.MediaType.Get(string! string) -> Square.OkHttp3.MediaType!
 static Square.OkHttp3.MediaType.Parse(string! string) -> Square.OkHttp3.MediaType?
 static Square.OkHttp3.MultipartBody.Alternative.get -> Square.OkHttp3.MediaType!
