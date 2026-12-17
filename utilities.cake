@@ -316,7 +316,10 @@ Task ("mappings-artifact-nuget")
                 binderator_json_array = (JArray)JToken.ReadFrom(jtr);
             }
 
-            foreach(JObject jo in binderator_json_array[0]["artifacts"])
+            // Servicing packages (build/cake/servicing.cake) also ship Maven artifacts
+            JArray servicing_json_array = JArray.Parse(System.IO.File.ReadAllText(@"./servicing/config.json"));
+
+            foreach(JObject jo in binderator_json_array[0]["artifacts"].Concat(servicing_json_array[0]["artifacts"]))
             {
                 bool? dependency_only = (bool?) jo["dependencyOnly"];
                 if ( dependency_only == true)

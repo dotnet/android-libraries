@@ -56,7 +56,7 @@
   </ItemGroup>
 
 @{
-  string mergeTargets = Path.Combine(Model.Config.BasePath, "source", Model.MavenGroupId, Model.Name, "merge.targets");
+  string mergeTargets = Path.Combine(Model.Config.BasePath, Model.Config.CustomizationsDir, Model.MavenGroupId, Model.Name, "merge.targets");
   if (File.Exists(mergeTargets)) {
     XDocument xmlTargets = XDocument.Load(mergeTargets);
     XNamespace nsChild = xmlTargets.Root.Name.Namespace;

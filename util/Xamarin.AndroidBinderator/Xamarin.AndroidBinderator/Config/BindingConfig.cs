@@ -47,6 +47,10 @@ public class BindingConfig
 	[JsonProperty ("generatedDir")]
 	public string GeneratedDir { get; set; } = "generated";
 
+	[DefaultValue ("source")]
+	[JsonProperty ("customizationsDir")]
+	public string CustomizationsDir { get; set; } = "source";
+
 	[DefaultValue (true)]
 	[JsonProperty ("downloadExternals")]
 	public bool DownloadExternals { get; set; } = true;

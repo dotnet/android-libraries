@@ -5,6 +5,7 @@ var ROOT_DIR = MakeAbsolute((DirectoryPath)Argument("root", "."));
 var ARTIFACTS_DIR = MakeAbsolute((DirectoryPath)Argument("artifacts", ROOT_DIR.Combine("output").FullPath));
 var CACHE_DIR = MakeAbsolute((DirectoryPath)Argument("cache", ROOT_DIR.Combine("externals/api-diff").FullPath));
 var OUTPUT_DIR = MakeAbsolute((DirectoryPath)Argument("output", ROOT_DIR.Combine("output/api-diff").FullPath));
+const string SERVICING_SUBDIRECTORY = "servicing";
 var NUGET_SOURCE = XmlPeek(
 	ROOT_DIR.CombineWithFilePath("NuGet.config"),
 	"/configuration/packageSources/add[@key='dotnet-public']/@value");
@@ -36,9 +37,12 @@ if (!nupkgs.Any()) {
 		if (nupkg.FullPath.Contains ("Xamarin.AndroidX.Car.App.App") || nupkg.FullPath.Contains ("Xamarin.AndroidX.Fragment") || nupkg.FullPath.Contains ("Xamarin.AndroidX.Lifecycle.LiveData.Core"))
 		  return;
 		var version = "--latest";
+		var output = OUTPUT_DIR;
 		var versionFile = nupkg.FullPath + ".baseversion";
 		if (FileExists(versionFile)) {
 			version = "--version=" + System.IO.File.ReadAllText(versionFile).Trim();
+			// Servicing packages (see build/cake/servicing.cake) have the same ID as a current package
+			output = OUTPUT_DIR.Combine(SERVICING_SUBDIRECTORY);
 		}
 		var exitCode = StartProcess("dotnet", new ProcessSettings {
 			Arguments = new ProcessArgumentBuilder()
@@ -53,7 +57,7 @@ if (!nupkgs.Any()) {
 				.Append("--ignore-unchanged")
 				.Append("--compare-nuget-structure")
 				.AppendSwitch("--source", "=", NUGET_SOURCE)
-				.AppendSwitchQuoted("--output", OUTPUT_DIR.FullPath)
+				.AppendSwitchQuoted("--output", output.FullPath)
 				.AppendSwitchQuoted("--cache", CACHE_DIR.Combine("package-cache").FullPath)
 		});
 		if (exitCode != 0)
@@ -105,17 +109,22 @@ if (!diffs.Any()) {
 
 		var segments = System.IO.Path.GetRelativePath (OUTPUT_DIR.FullPath, diff.FullPath)
 			.Split (System.IO.Path.DirectorySeparatorChar, System.IO.Path.AltDirectorySeparatorChar);
-		if (segments.Length < 4)
+		var servicing = segments.Length == 5 && segments[0] == SERVICING_SUBDIRECTORY;
+		var packageIndex = servicing ? 1 : 0;
+		if (segments.Length != packageIndex + 4)
 			throw new InvalidOperationException ($"Unexpected API diff path: {diff.FullPath}");
 
-		var nugetId = segments[0];
-		var version = segments[1];
-		var platform = segments[2];
-		var assembly = ((FilePath)segments[3]).GetFilenameWithoutExtension().GetFilenameWithoutExtension();
-		var breaking = segments[3].EndsWith(".breaking.md");
+		var nugetId = segments[packageIndex];
+		var version = segments[packageIndex + 1];
+		var platform = segments[packageIndex + 2];
+		var fileName = segments[packageIndex + 3];
+		var assembly = ((FilePath)fileName).GetFilenameWithoutExtension().GetFilenameWithoutExtension();
+		var breaking = fileName.EndsWith(".breaking.md");
 
 		// using non-breaking spaces
 		var newName = breaking ? "[BREAKING]   " : "";
+		if (servicing)
+			newName += "[SERVICING]   ";
 		newName += $"{nugetId} {version}    {assembly} ({platform}).md";
 		var newPath = temp.CombineWithFilePath(newName);
 

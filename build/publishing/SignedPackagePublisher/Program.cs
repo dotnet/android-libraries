@@ -20,7 +20,8 @@ public static class Program
 				options.ManifestPath,
 				options.ManifestIdentity,
 				packages,
-				options.ListenableFutureMajorVersion);
+				options.ListenableFutureMajorVersion,
+				options.RegisterServicingPackages);
 			Console.WriteLine($"Inspected and prepared {packages.Count} signed packages.");
 			return 0;
 		}
@@ -38,7 +39,8 @@ public sealed record Options(
 	string InventoryPath,
 	string ManifestPath,
 	ManifestIdentity ManifestIdentity,
-	int ListenableFutureMajorVersion)
+	int ListenableFutureMajorVersion,
+	bool RegisterServicingPackages)
 {
 	public static Options Parse(string[] args)
 	{
@@ -58,6 +60,10 @@ public sealed record Options(
 			=> int.TryParse(Required(name), out int value)
 				? value
 				: throw new ArgumentException($"Argument '--{name}' must be an integer.");
+		bool RequiredBool(string name)
+			=> bool.TryParse(Required(name), out bool value)
+				? value
+				: throw new ArgumentException($"Argument '--{name}' must be 'true' or 'false'.");
 
 		return new Options(
 			Required("packages"),
@@ -74,6 +80,7 @@ public sealed record Options(
 				RequiredInt("azure-build-id"),
 				RequiredInt("azure-definition-id"),
 				Required("azure-repository-uri")),
-			RequiredInt("listenablefuture-major-version"));
+			RequiredInt("listenablefuture-major-version"),
+			RequiredBool("register-servicing-packages"));
 	}
 }
