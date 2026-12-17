@@ -5,6 +5,7 @@ var ROOT_DIR = MakeAbsolute((DirectoryPath)Argument("root", "."));
 var ARTIFACTS_DIR = MakeAbsolute((DirectoryPath)Argument("artifacts", ROOT_DIR.Combine("output").FullPath));
 var CACHE_DIR = MakeAbsolute((DirectoryPath)Argument("cache", ROOT_DIR.Combine("externals/api-diff").FullPath));
 var OUTPUT_DIR = MakeAbsolute((DirectoryPath)Argument("output", ROOT_DIR.Combine("output/api-diff").FullPath));
+const string SERVICING_SUBDIRECTORY = "servicing";
 var NUGET_SOURCE = XmlPeek(
 	ROOT_DIR.CombineWithFilePath("NuGet.config"),
 	"/configuration/packageSources/add[@key='dotnet-public']/@value");
@@ -41,7 +42,7 @@ if (!nupkgs.Any()) {
 		if (FileExists(versionFile)) {
 			version = "--version=" + System.IO.File.ReadAllText(versionFile).Trim();
 			// Servicing packages (see build/cake/servicing.cake) have the same ID as a current package
-			output = OUTPUT_DIR.Combine("servicing");
+			output = OUTPUT_DIR.Combine(SERVICING_SUBDIRECTORY);
 		}
 		var exitCode = StartProcess("dotnet", new ProcessSettings {
 			Arguments = new ProcessArgumentBuilder()
@@ -52,6 +53,7 @@ if (!nupkgs.Any()) {
 				.Append("--prerelease")
 				.Append("--prefer-release")
 				.Append("--group-ids")
+				.Append("--group-versions")
 				.Append("--ignore-unchanged")
 				.Append("--compare-nuget-structure")
 				.AppendSwitch("--source", "=", NUGET_SOURCE)
@@ -66,9 +68,10 @@ if (!nupkgs.Any()) {
 // SECTION: Create combined nuget-diff.md
 
 var nu_diffs = GetFiles($"{OUTPUT_DIR.FullPath}/**/nuget-diff.md");
+var combinedDiff = OUTPUT_DIR.CombineWithFilePath("all-nuget-diffs.md");
 
 if (nu_diffs.Any()) {
-  using (var output = System.IO.File.Create(System.IO.Path.Combine(OUTPUT_DIR.FullPath, "all-nuget-diffs.md"))) {
+  using (var output = System.IO.File.Create(combinedDiff.FullPath)) {
     foreach (var file in nu_diffs) {
       using (var input = System.IO.File.OpenRead(file.FullPath)) {
           input.CopyTo(output);
@@ -96,17 +99,33 @@ if (!diffs.Any()) {
 	EnsureDirectoryExists(temp);
 
 	foreach (var diff in diffs) {
-		var segments = diff.Segments.Reverse().ToArray();
-		var nugetId = segments[2];
-		var platform = segments[1];
-		var assembly = ((FilePath)segments[0]).GetFilenameWithoutExtension().GetFilenameWithoutExtension();
-		var breaking = segments[0].EndsWith(".breaking.md");
+		if (string.Equals (
+			System.IO.Path.GetFullPath (diff.FullPath),
+			System.IO.Path.GetFullPath (combinedDiff.FullPath),
+			StringComparison.OrdinalIgnoreCase)) {
+			CopyFile(diff, temp.CombineWithFilePath(diff.GetFilename()));
+			continue;
+		}
+
+		var segments = System.IO.Path.GetRelativePath (OUTPUT_DIR.FullPath, diff.FullPath)
+			.Split (System.IO.Path.DirectorySeparatorChar, System.IO.Path.AltDirectorySeparatorChar);
+		var servicing = segments.Length == 5 && segments[0] == SERVICING_SUBDIRECTORY;
+		var packageIndex = servicing ? 1 : 0;
+		if (segments.Length != packageIndex + 4)
+			throw new InvalidOperationException ($"Unexpected API diff path: {diff.FullPath}");
+
+		var nugetId = segments[packageIndex];
+		var version = segments[packageIndex + 1];
+		var platform = segments[packageIndex + 2];
+		var fileName = segments[packageIndex + 3];
+		var assembly = ((FilePath)fileName).GetFilenameWithoutExtension().GetFilenameWithoutExtension();
+		var breaking = fileName.EndsWith(".breaking.md");
 
 		// using non-breaking spaces
 		var newName = breaking ? "[BREAKING]   " : "";
-		if (segments.Length > 3 && segments[3] == "servicing")
+		if (servicing)
 			newName += "[SERVICING]   ";
-		newName += $"{nugetId}    {assembly} ({platform}).md";
+		newName += $"{nugetId} {version}    {assembly} ({platform}).md";
 		var newPath = temp.CombineWithFilePath(newName);
 
 		CopyFile(diff, newPath);

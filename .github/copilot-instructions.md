@@ -59,6 +59,25 @@ dotnet cake --target=bump-config   # Increment NuGet revision (4th component)
 
 Reference: https://github.com/dotnet/java-interop/wiki/Troubleshooting-Android-Bindings-Issues
 
+### Internal Java Packages
+
+Do not bind newly encountered implementation packages with an `internal`
+segment in the Java package name. Confirm upstream intent from the package or
+type declarations (for example, `@RestrictTo`). Exclude the package and its
+subpackages in the artifact's `Transforms/Metadata.xml`, not in a global
+transform. For example:
+
+```xml
+<remove-node path="/api/package[@name='androidx.example.internal' or starts-with(@name, 'androidx.example.internal.')]" />
+```
+
+Check whether supported API signatures, base types, or interfaces depend on
+the filtered types. Do not remove previously shipped APIs or break supported
+signatures just to eliminate an `Internal` namespace; flag those cases for
+compatibility review. Rebuild and review the generated `PublicAPI.Unshipped.txt`
+and namespace changes. Do not delete entries from `published-namespaces.txt`
+while the build still emits those namespaces.
+
 ## Common Issues and Fixes
 
 ### Maven Feed Availability for Update PRs

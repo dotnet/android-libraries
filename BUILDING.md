@@ -154,6 +154,8 @@ dotnet cake -t=clean && dotnet cake -t=ci && dotnet cake nuget-diff.cake && dotn
 
 #### Nuget API diff (`nuget-diff.cake`)
 
+Reports are grouped by NuGet package ID and version so that different versions of the same package have separate reports. Servicing packages use a separate output directory and are marked `[SERVICING]` in the CI summary.
+
 #### Utilities (`utilities.cake`)
 
 *   `generate-component-governance`
