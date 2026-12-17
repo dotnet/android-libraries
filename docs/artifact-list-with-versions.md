@@ -309,7 +309,7 @@
 | 302|androidx.wear:wear                                                    |1.4.0               |Xamarin.AndroidX.Wear                                                 |1.4.0.2             |
 | 303|androidx.wear:wear-core                                               |1.1.0               |Xamarin.AndroidX.Wear.Core                                            |1.1.0.1             |
 | 304|androidx.wear:wear-input                                              |1.2.0               |Xamarin.AndroidX.Wear.Input                                           |1.2.0.3             |
-| 305|androidx.wear:wear-ongoing                                            |1.1.0               |Xamarin.AndroidX.Wear.Ongoing                                         |1.1.0.3             |
+| 305|androidx.wear:wear-ongoing                                            |1.1.1               |Xamarin.AndroidX.Wear.Ongoing                                         |1.1.1               |
 | 306|androidx.wear:wear-phone-interactions                                 |1.1.1               |Xamarin.AndroidX.Wear.PhoneInteractions                               |1.1.1               |
 | 307|androidx.wear:wear-remote-interactions                                |1.2.0               |Xamarin.AndroidX.Wear.RemoteInteractions                              |1.2.0.4             |
 | 308|androidx.wear.compose:compose-foundation                              |1.7.2               |Xamarin.AndroidX.Wear.Compose.Foundation                              |1.7.2               |
