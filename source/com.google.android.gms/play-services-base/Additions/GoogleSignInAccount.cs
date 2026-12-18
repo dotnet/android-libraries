@@ -7,20 +7,12 @@ namespace Android.Gms.Auth.Api.SignIn
 {
     public partial class GoogleSignInAccount 
     {
-        static IntPtr id_describeContents;
         // Metadata.xml XPath method reference: path="/api/package[@name='com.google.android.gms.auth.api.signin']/class[@name='GoogleSignInAccount']/method[@name='describeContents' and count(parameter)=0]"
         [Register("describeContents", "()I", "")]
         public unsafe int DescribeContents()
         {
-            if (id_describeContents == IntPtr.Zero)
-                id_describeContents = JNIEnv.GetMethodID(class_ref, "describeContents", "()I");
-            try
-            {
-                return JNIEnv.CallIntMethod(((global::Java.Lang.Object)this).Handle, id_describeContents);
-            }
-            finally
-            {
-            }
+            const string __id = "describeContents.()I";
+            return _members.InstanceMethods.InvokeVirtualInt32Method(__id, this, null);
         }
     }
 }
