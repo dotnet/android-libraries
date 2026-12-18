@@ -41,13 +41,19 @@ Task ("nuget-servicing")
     .IsDependentOn ("binderate-servicing")
     .Does (() =>
 {
+    // The 'nuget' task can put a published package (for example Xamarin.AndroidX.Work.Runtime 2.12.0) into the
+    // global packages folder, and NuGet uses that copy before it looks at ./output. The package in ./output can
+    // have the same version but newer dependencies, which causes NU1107. Thus use a separate packages folder.
+    var packages_path = MakeAbsolute ((DirectoryPath)"./externals-servicing/.nuget/packages/").FullPath;
+
     var build_settings = new DotNetMSBuildSettings ()
         .SetConfiguration (CONFIGURATION)
         .EnableBinaryLogger ($"./output/libs-servicing.{CONFIGURATION}.binlog")
         .WithProperty ("Verbosity", VERBOSITY.ToString ())
         // Some dependencies (for example Xamarin.AndroidX.Room.Runtime.Android) are not on dotnet-public.
         // The 'nuget' task packs them into ./output, so run it first.
-        .WithProperty ("RestoreAdditionalProjectSources", MakeAbsolute ((DirectoryPath)"./output/").FullPath);
+        .WithProperty ("RestoreAdditionalProjectSources", MakeAbsolute ((DirectoryPath)"./output/").FullPath)
+        .WithProperty ("RestorePackagesPath", packages_path);
     // Serialize Windows project builds because dependent bindings access shared .aar files, the same as 'libs'.
     if (IsRunningOnWindows ())
         build_settings.SetMaxCpuCount (1);
@@ -59,6 +65,8 @@ Task ("nuget-servicing")
         .SetConfiguration (CONFIGURATION)
         .EnableBinaryLogger ($"./output/nuget-servicing.{CONFIGURATION}.binlog")
         .WithProperty ("NoBuild", "true")
+        .WithProperty ("RestoreAdditionalProjectSources", MakeAbsolute ((DirectoryPath)"./output/").FullPath)
+        .WithProperty ("RestorePackagesPath", packages_path)
         .WithProperty ("PackageOutputPath", MakeAbsolute ((DirectoryPath)"./output/").FullPath)
         .WithTarget ("Pack");
     pack_settings.NodeReuse = false;
