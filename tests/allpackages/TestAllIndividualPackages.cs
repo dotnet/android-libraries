@@ -16,7 +16,7 @@ public class TestAllIndividualPackages
 	static string test_dir = Path.Combine ("output", "tests" , "allpackages");
 	static string configuration = "Release";
 	static string platform_version = "29";
-	static string net_version = "net10.0";
+	static string net_version = "net12.0";
 
 	// These packages are ignored because they contain the same Java code as
 	// other packages, which causes a conflict when building the project.
@@ -130,17 +130,11 @@ public class TestAllIndividualPackages
 			File.WriteAllText (directory_props, props_content);
 
 		// Set up a NuGet.config file that allows us to use the locally built NuGet packages.
-		var nuget_config_src = Path.Combine (base_dir, "tests", "common", "NuGet.config");
-		var nuget_config_dst = Path.Combine (base_dir, test_dir, "NuGet.config");
-
-		if (!File.Exists (nuget_config_dst)) {
-			var contents = File.ReadAllText (nuget_config_src);
-			contents = contents.Replace ("../output", "../..");
-			File.WriteAllText (nuget_config_dst, contents);
-		}
+		AndroidLibraries.Tests.TestNuGetConfig.Write (base_dir, test_dir);
 	}
 
 	[Test]
+	[Category ("Android")]
 	public void ListenableFuture9999 ()
 	{
 		var package = Directory.GetFiles (Path.Combine (base_dir, "output"), "Xamarin.Google.Guava.ListenableFuture.9999.*.nupkg").Single ();
@@ -165,13 +159,18 @@ public class TestAllIndividualPackages
 	[Test]
 	public void PaletteKtxForwardsPaletteKt ()
 	{
-		var assembly_dir = Path.Combine (base_dir, "generated", "androidx.palette.palette-ktx", "bin", configuration);
-		var assemblies = Directory.GetFiles (assembly_dir, "Xamarin.AndroidX.Palette.Palette.Ktx.dll", SearchOption.AllDirectories);
+		var package = Directory.GetFiles (Path.Combine (base_dir, "output"), "Xamarin.AndroidX.Palette.Palette.Ktx.*.nupkg").Single ();
+		using var archive = ZipFile.OpenRead (package);
+		var assemblies = archive.Entries.Where (e => e.Name == "Xamarin.AndroidX.Palette.Palette.Ktx.dll"
+			&& e.FullName.StartsWith ("lib/", StringComparison.Ordinal)).ToArray ();
 
-		Assert.That (assemblies, Is.Not.Empty, "Build the Palette Ktx binding before checking compatibility.");
+		Assert.That (assemblies, Is.Not.Empty, "The Palette Ktx package must contain a library assembly.");
 
 		foreach (var assembly in assemblies) {
-			using var stream = File.OpenRead (assembly);
+			using var stream = new MemoryStream ();
+			using (var entry = assembly.Open ())
+				entry.CopyTo (stream);
+			stream.Position = 0;
 			using var reader = new PEReader (stream);
 			var metadata = reader.GetMetadataReader ();
 			var forwarders = metadata.ExportedTypes
@@ -180,12 +179,12 @@ public class TestAllIndividualPackages
 					&& metadata.GetString (type.Name) == "PaletteKt")
 				.ToArray ();
 
-			Assert.That (forwarders, Has.Length.EqualTo (1), assembly);
-			Assert.That (forwarders [0].IsForwarder, Is.True, assembly);
-			Assert.That (forwarders [0].Implementation.Kind, Is.EqualTo (HandleKind.AssemblyReference), assembly);
+			Assert.That (forwarders, Has.Length.EqualTo (1), assembly.FullName);
+			Assert.That (forwarders [0].IsForwarder, Is.True, assembly.FullName);
+			Assert.That (forwarders [0].Implementation.Kind, Is.EqualTo (HandleKind.AssemblyReference), assembly.FullName);
 
 			var target = metadata.GetAssemblyReference ((AssemblyReferenceHandle) forwarders [0].Implementation);
-			Assert.That (metadata.GetString (target.Name), Is.EqualTo ("Xamarin.AndroidX.Palette"), assembly);
+			Assert.That (metadata.GetString (target.Name), Is.EqualTo ("Xamarin.AndroidX.Palette"), assembly.FullName);
 		}
 	}
 
@@ -244,10 +243,10 @@ public class TestAllIndividualPackages
 				node.InnerText = $"{net_version}-android";
 			}
 		}
+		foreach (XmlNode node in xd.GetElementsByTagName ("SupportedOSPlatformVersion"))
+			node.InnerText = platform_version;
 		xd.Save(proj_file);
 
-    	ReplaceInFile (proj_file, ">21</SupportedOSPlatformVersion>", $">{platform_version}</SupportedOSPlatformVersion>");
-		ReplaceInFile (proj_file, ">21.0</SupportedOSPlatformVersion>", $">{platform_version}</SupportedOSPlatformVersion>");
 		ReplaceInFile (proj_file, $";{net_version}-ios", "");
 		ReplaceInFile (proj_file, $";{net_version}-maccatalyst", "");
 		ReplaceInFile (proj_file, $";{net_version}-windows10.0.19041.0", "");

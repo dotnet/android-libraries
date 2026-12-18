@@ -1,4 +1,11 @@
 <Project>
+  <Import Project="eng/Versions.props" />
+  <ItemGroup Condition=" '$(TargetPlatformIdentifier)' == 'android' and $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) ">
+    <PackageReference Include="Microsoft.Android" Version="$(MicrosoftAndroidVersion)" PrivateAssets="all"
+                      Condition=" '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.Android'))' == '' " />
+    <PackageReference Update="Microsoft.Android" Version="$(MicrosoftAndroidVersion)" PrivateAssets="all" />
+  </ItemGroup>
+
   <!-- Enables "ExactVersion" attribute on "ProjectReference" to allow an exact NuGet reference version to be used.
       https://github.com/NuGet/Home/issues/5556#issuecomment-1179526189  -->
   <Target Name="UseExplicitPackageVersions" BeforeTargets="GenerateNuspec">

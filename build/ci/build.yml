@@ -35,6 +35,10 @@ jobs:
         targetPath: ${{ parameters.artifactsPath }}
         artifactName: output-${{ parameters.name }}
         condition: always()
+      - output: pipelineArtifact
+        targetPath: $(Build.ArtifactStagingDirectory)/public-api
+        artifactName: public-api-${{ parameters.name }}
+        condition: succeeded()
       
   steps:
     - template: setup-environment.yml
@@ -45,6 +49,13 @@ jobs:
     - template: build-and-test.yml
       parameters:
         artifactsPath: ${{ parameters.artifactsPath }}
+
+    - task: CopyFiles@2
+      displayName: Stage Public API baselines
+      inputs:
+        SourceFolder: $(Build.SourcesDirectory)
+        Contents: 'source/**/PublicAPI.*.txt'
+        TargetFolder: $(Build.ArtifactStagingDirectory)/public-api
 
     - ${{ if eq(parameters.runAPIScan, true) }}:
       - template: api-scan.yml
@@ -73,3 +84,9 @@ jobs:
         inputs:
           artifactName: output-${{ parameters.name }}
           targetPath: ${{ parameters.artifactsPath }}
+
+      - task: PublishPipelineArtifact@1
+        displayName: Publish Public API baselines
+        inputs:
+          artifactName: public-api-${{ parameters.name }}
+          targetPath: $(Build.ArtifactStagingDirectory)/public-api

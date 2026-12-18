@@ -6,10 +6,11 @@
     <RepositoryCommit>$(BUILD_SOURCEVERSION)</RepositoryCommit>
 
     <!-- Default TFM's we build for -->
-    <_DefaultNetTargetFramework>net10.0</_DefaultNetTargetFramework>
+    <_DefaultNetTargetFramework>net12.0</_DefaultNetTargetFramework>
+    <PackageVersionSuffix>-net12.0-preview</PackageVersionSuffix>
     <!-- base -->
-    <_DefaultPlatformVersionBase>36</_DefaultPlatformVersionBase>
-    <_DefaultTargetFrameworkVersionBase>10.0</_DefaultTargetFrameworkVersionBase>
+    <_DefaultPlatformVersionBase>37.2</_DefaultPlatformVersionBase>
+    <_DefaultTargetFrameworkVersionBase>12.0</_DefaultTargetFrameworkVersionBase>
     <_DefaultPlatformVersion>$(_DefaultPlatformVersionBase)</_DefaultPlatformVersion>
     <_DefaultPlatformVersion Condition="!$(_DefaultPlatformVersionBase.Contains('.'))">$(_DefaultPlatformVersionBase).0</_DefaultPlatformVersion>
     <_DefaultTargetFrameworkBase>net$(_DefaultTargetFrameworkVersionBase)-android$(_DefaultPlatformVersion)</_DefaultTargetFrameworkBase>
@@ -27,8 +28,8 @@
     <!-- .NET 6+ generates Resource.designer.cs files for bindings projects which we do not want -->
     <AndroidGenerateResourceDesigner>false</AndroidGenerateResourceDesigner>
 
-    <!-- .NET 6+ packages support back to API-21 -->
-    <SupportedOSPlatformVersion>21</SupportedOSPlatformVersion>
+    <!-- .NET 12 Android supports API 24 and newer. -->
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
 
     <!-- Assemblies should be deterministic -->
     <Deterministic>true</Deterministic>
