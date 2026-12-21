@@ -34,9 +34,6 @@ Firebase.RemoteConfig.FirebaseRemoteConfigFetchThrottledException
 Firebase.RemoteConfig.FirebaseRemoteConfigFetchThrottledException.FirebaseRemoteConfigFetchThrottledException(long throttleEndTimeMillis) -> void
 Firebase.RemoteConfig.FirebaseRemoteConfigFetchThrottledException.FirebaseRemoteConfigFetchThrottledException(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.RemoteConfig.FirebaseRemoteConfigFetchThrottledException.FirebaseRemoteConfigFetchThrottledException(string? message, long throttledEndTimeInMillis) -> void
-Firebase.RemoteConfig.FirebaseRemoteConfigKtxRegistrar
-Firebase.RemoteConfig.FirebaseRemoteConfigKtxRegistrar.Components.get -> System.Collections.Generic.IList<Firebase.Components.Component!>!
-Firebase.RemoteConfig.FirebaseRemoteConfigKtxRegistrar.FirebaseRemoteConfigKtxRegistrar() -> void
 Firebase.RemoteConfig.FirebaseRemoteConfigServerException
 Firebase.RemoteConfig.FirebaseRemoteConfigServerException.FirebaseRemoteConfigServerException(int httpStatusCode, string! detailMessage) -> void
 Firebase.RemoteConfig.FirebaseRemoteConfigServerException.FirebaseRemoteConfigServerException(int httpStatusCode, string! detailMessage, Firebase.RemoteConfig.FirebaseRemoteConfigException.Code! code) -> void
@@ -103,6 +100,7 @@ Firebase.RemoteConfig.Internal.ConfigRealtimeHandler.ConfigUpdateListenerRegistr
 Firebase.RemoteConfig.Internal.ConfigRealtimeHandler.ConfigUpdateListenerRegistrationInternal.ConfigUpdateListenerRegistrationInternal(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.RemoteConfig.Internal.ConfigRealtimeHttpClient
 Firebase.RemoteConfig.Internal.ConfigRealtimeHttpClient.ConfigRealtimeHttpClient(Firebase.FirebaseApp? firebaseApp, Firebase.Installations.IFirebaseInstallationsApi? firebaseInstallations, Firebase.RemoteConfig.Internal.ConfigFetchHandler? configFetchHandler, Firebase.RemoteConfig.Internal.ConfigCacheClient? activatedCache, Android.Content.Context? context, string? namespace, System.Collections.Generic.ICollection<Firebase.RemoteConfig.IConfigUpdateListener!>? listeners, Firebase.RemoteConfig.Internal.ConfigSharedPrefsClient? sharedPrefsClient, Java.Util.Concurrent.IScheduledExecutorService? scheduledExecutorService) -> void
+Firebase.RemoteConfig.Internal.ConfigRealtimeHttpClient.ConfigRealtimeHttpClient(Firebase.FirebaseApp? firebaseApp, Firebase.Installations.IFirebaseInstallationsApi? firebaseInstallations, Firebase.RemoteConfig.Internal.ConfigFetchHandler? configFetchHandler, Firebase.RemoteConfig.Internal.ConfigCacheClient? activatedCache, Android.Content.Context? context, string? namespace, System.Collections.Generic.ICollection<Firebase.RemoteConfig.IConfigUpdateListener!>? listeners, Firebase.RemoteConfig.Internal.ConfigSharedPrefsClient? sharedPrefsClient, Java.Util.Concurrent.IScheduledExecutorService? scheduledExecutorService, Android.Gms.Common.Util.IClock? clock) -> void
 Firebase.RemoteConfig.Internal.ConfigRealtimeHttpClient.ConfigRealtimeHttpClient(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.RemoteConfig.Internal.ConfigSharedPrefsClient
 Firebase.RemoteConfig.Internal.ConfigSharedPrefsClient.ConfigSharedPrefsClient(Android.Content.ISharedPreferences? frcSharedPrefs) -> void
@@ -154,7 +152,7 @@ abstract Firebase.RemoteConfig.ConfigUpdate.UpdatedKeys.get -> System.Collection
 const Firebase.RemoteConfig.BuildConfig.BuildType = "release" -> string!
 const Firebase.RemoteConfig.BuildConfig.Debug = false -> bool
 const Firebase.RemoteConfig.BuildConfig.LibraryPackageName = "com.google.firebase.remoteconfig" -> string!
-const Firebase.RemoteConfig.BuildConfig.VersionName = "24.0.1" -> string!
+const Firebase.RemoteConfig.BuildConfig.VersionName = "24.0.2" -> string!
 const Firebase.RemoteConfig.FirebaseRemoteConfig.DefaultValueForBoolean = false -> bool
 const Firebase.RemoteConfig.FirebaseRemoteConfig.DefaultValueForDouble = 0 -> double
 const Firebase.RemoteConfig.FirebaseRemoteConfig.DefaultValueForLong = 0 -> long
@@ -257,7 +255,6 @@ override Firebase.RemoteConfig.FirebaseRemoteConfigException.ThresholdType.get -
 override Firebase.RemoteConfig.FirebaseRemoteConfigFetchThrottledException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.RemoteConfig.FirebaseRemoteConfigFetchThrottledException.ThresholdClass.get -> nint
 override Firebase.RemoteConfig.FirebaseRemoteConfigFetchThrottledException.ThresholdType.get -> System.Type!
-override Firebase.RemoteConfig.FirebaseRemoteConfigKtxRegistrar.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.RemoteConfig.FirebaseRemoteConfigServerException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.RemoteConfig.FirebaseRemoteConfigServerException.ThresholdClass.get -> nint
 override Firebase.RemoteConfig.FirebaseRemoteConfigServerException.ThresholdType.get -> System.Type!
@@ -471,6 +468,7 @@ virtual Firebase.RemoteConfig.Internal.ConfigSharedPrefsClient.MinimumFetchInter
 virtual Firebase.RemoteConfig.Internal.ConfigSharedPrefsClient.SetConfigSettings(Firebase.RemoteConfig.FirebaseRemoteConfigSettings? settings) -> void
 virtual Firebase.RemoteConfig.Internal.ConfigSharedPrefsClient.SetConfigSettingsWithoutWaitingOnDiskWrite(Firebase.RemoteConfig.FirebaseRemoteConfigSettings? settings) -> void
 virtual Firebase.RemoteConfig.Internal.ConfigSharedPrefsClient.SetRealtimeBackoffEndTime(Java.Util.Date? backoffEndTime) -> void
+virtual Firebase.RemoteConfig.Internal.ConfigSharedPrefsClient.SetRealtimeBackoffMetadata(int numFailedStreams, Java.Util.Date? backoffEndTime) -> void
 virtual Firebase.RemoteConfig.Internal.ConfigStorageClient.Clear() -> Java.Lang.Void?
 virtual Firebase.RemoteConfig.Internal.ConfigStorageClient.Read() -> Firebase.RemoteConfig.Internal.ConfigContainer?
 virtual Firebase.RemoteConfig.Internal.ConfigStorageClient.Write(Firebase.RemoteConfig.Internal.ConfigContainer? container) -> Java.Lang.Void?

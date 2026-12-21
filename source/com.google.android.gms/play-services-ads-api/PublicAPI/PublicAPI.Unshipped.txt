@@ -440,6 +440,9 @@ Google.Android.Gms.Ads.Mediation.IMediationRewardedAdCallback.OnUserEarnedReward
 Google.Android.Gms.Ads.Mediation.IMediationRewardedAdCallback.OnUserEarnedReward(Google.Android.Gms.Ads.Rewarded.IRewardItem! p0) -> void
 Google.Android.Gms.Ads.Mediation.IMediationRewardedAdCallback.OnVideoComplete() -> void
 Google.Android.Gms.Ads.Mediation.IMediationRewardedAdCallback.OnVideoStart() -> void
+Google.Android.Gms.Ads.Mediation.IMediationSwipeableInterstitialAd
+Google.Android.Gms.Ads.Mediation.IMediationSwipeableInterstitialAd.View.get -> Android.Views.View!
+Google.Android.Gms.Ads.Mediation.IMediationSwipeableInterstitialAdCallback
 Google.Android.Gms.Ads.Mediation.INativeMediationAdRequest
 Google.Android.Gms.Ads.Mediation.INativeMediationAdRequest.AdVolume.get -> float
 Google.Android.Gms.Ads.Mediation.INativeMediationAdRequest.IsAdMuted.get -> bool
@@ -479,6 +482,9 @@ Google.Android.Gms.Ads.Mediation.MediationNativeAdConfiguration.MediationNativeA
 Google.Android.Gms.Ads.Mediation.MediationRewardedAdConfiguration
 Google.Android.Gms.Ads.Mediation.MediationRewardedAdConfiguration.MediationRewardedAdConfiguration(Android.Content.Context! p0, string! p1, Android.OS.Bundle! p2, Android.OS.Bundle! p3, bool p4, Android.Locations.Location? p5, int p6, int p7, string? p8, string! p9) -> void
 Google.Android.Gms.Ads.Mediation.MediationRewardedAdConfiguration.MediationRewardedAdConfiguration(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
+Google.Android.Gms.Ads.Mediation.MediationSwipeableInterstitialAdConfiguration
+Google.Android.Gms.Ads.Mediation.MediationSwipeableInterstitialAdConfiguration.MediationSwipeableInterstitialAdConfiguration(Android.Content.Context! context, string! bidResponse, Android.OS.Bundle! serverParameters, Android.OS.Bundle! mediationExtras, bool isTesting, Android.Locations.Location? location, int taggedForChildDirectedTreatment, int taggedForUnderAgeTreatment, string? maxAdContentRating, string! watermark, Google.Android.Gms.Ads.AdSize! adSize) -> void
+Google.Android.Gms.Ads.Mediation.MediationSwipeableInterstitialAdConfiguration.MediationSwipeableInterstitialAdConfiguration(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Google.Android.Gms.Ads.Mediation.NativeAdMapper
 Google.Android.Gms.Ads.Mediation.NativeAdMapper.Advertiser.get -> string!
 Google.Android.Gms.Ads.Mediation.NativeAdMapper.Advertiser.set -> void
@@ -1120,6 +1126,9 @@ override Google.Android.Gms.Ads.Mediation.MediationNativeAdConfiguration.Thresho
 override Google.Android.Gms.Ads.Mediation.MediationRewardedAdConfiguration.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Google.Android.Gms.Ads.Mediation.MediationRewardedAdConfiguration.ThresholdClass.get -> nint
 override Google.Android.Gms.Ads.Mediation.MediationRewardedAdConfiguration.ThresholdType.get -> System.Type!
+override Google.Android.Gms.Ads.Mediation.MediationSwipeableInterstitialAdConfiguration.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
+override Google.Android.Gms.Ads.Mediation.MediationSwipeableInterstitialAdConfiguration.ThresholdClass.get -> nint
+override Google.Android.Gms.Ads.Mediation.MediationSwipeableInterstitialAdConfiguration.ThresholdType.get -> System.Type!
 override Google.Android.Gms.Ads.Mediation.NativeAdMapper.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Google.Android.Gms.Ads.Mediation.NativeAdMapper.ThresholdClass.get -> nint
 override Google.Android.Gms.Ads.Mediation.NativeAdMapper.ThresholdType.get -> System.Type!
@@ -1242,6 +1251,7 @@ static Google.Android.Gms.Ads.AdFormat.Interstitial.get -> Google.Android.Gms.Ad
 static Google.Android.Gms.Ads.AdFormat.Native.get -> Google.Android.Gms.Ads.AdFormat!
 static Google.Android.Gms.Ads.AdFormat.Rewarded.get -> Google.Android.Gms.Ads.AdFormat!
 static Google.Android.Gms.Ads.AdFormat.RewardedInterstitial.get -> Google.Android.Gms.Ads.AdFormat!
+static Google.Android.Gms.Ads.AdFormat.SwipeableInterstitial.get -> Google.Android.Gms.Ads.AdFormat!
 static Google.Android.Gms.Ads.AdFormat.ValueOf(string! name) -> Google.Android.Gms.Ads.AdFormat!
 static Google.Android.Gms.Ads.AdFormat.Values() -> Google.Android.Gms.Ads.AdFormat![]!
 static Google.Android.Gms.Ads.AdManager.AdManagerInterstitialAd.Load(Android.Content.Context! context, string! adUnitId, Google.Android.Gms.Ads.AdManager.AdManagerAdRequest! adManagerAdRequest, Google.Android.Gms.Ads.AdManager.AdManagerInterstitialAdLoadCallback! loadCallback) -> void
@@ -1447,6 +1457,7 @@ virtual Google.Android.Gms.Ads.Mediation.MediationBannerAdConfiguration.AdSize.g
 virtual Google.Android.Gms.Ads.Mediation.MediationConfiguration.Format.get -> Google.Android.Gms.Ads.AdFormat!
 virtual Google.Android.Gms.Ads.Mediation.MediationConfiguration.ServerParameters.get -> Android.OS.Bundle!
 virtual Google.Android.Gms.Ads.Mediation.MediationNativeAdConfiguration.NativeAdOptions.get -> Google.Android.Gms.Ads.NativeAd.NativeAdOptions!
+virtual Google.Android.Gms.Ads.Mediation.MediationSwipeableInterstitialAdConfiguration.AdSize.get -> Google.Android.Gms.Ads.AdSize!
 virtual Google.Android.Gms.Ads.Mediation.NativeAdMapper.AdChoicesContent.get -> Android.Views.View!
 virtual Google.Android.Gms.Ads.Mediation.NativeAdMapper.AdChoicesContent.set -> void
 virtual Google.Android.Gms.Ads.Mediation.NativeAdMapper.CurrentTime.get -> float
@@ -1468,6 +1479,7 @@ virtual Google.Android.Gms.Ads.Mediation.Rtb.RtbAdapter.LoadRtbNativeAd(Google.A
 virtual Google.Android.Gms.Ads.Mediation.Rtb.RtbAdapter.LoadRtbNativeAdMapper(Google.Android.Gms.Ads.Mediation.MediationNativeAdConfiguration! adConfiguration, Google.Android.Gms.Ads.Mediation.IMediationAdLoadCallback! callback) -> void
 virtual Google.Android.Gms.Ads.Mediation.Rtb.RtbAdapter.LoadRtbRewardedAd(Google.Android.Gms.Ads.Mediation.MediationRewardedAdConfiguration! adConfiguration, Google.Android.Gms.Ads.Mediation.IMediationAdLoadCallback! callback) -> void
 virtual Google.Android.Gms.Ads.Mediation.Rtb.RtbAdapter.LoadRtbRewardedInterstitialAd(Google.Android.Gms.Ads.Mediation.MediationRewardedAdConfiguration! adConfiguration, Google.Android.Gms.Ads.Mediation.IMediationAdLoadCallback! callback) -> void
+virtual Google.Android.Gms.Ads.Mediation.Rtb.RtbAdapter.LoadRtbSwipeableInterstitialAd(Google.Android.Gms.Ads.Mediation.MediationSwipeableInterstitialAdConfiguration! p0, Google.Android.Gms.Ads.Mediation.IMediationAdLoadCallback! callback) -> void
 virtual Google.Android.Gms.Ads.Mediation.Rtb.RtbSignalData.AdSize.get -> Google.Android.Gms.Ads.AdSize?
 virtual Google.Android.Gms.Ads.Mediation.Rtb.RtbSignalData.Configurations.get -> System.Collections.Generic.IList<Google.Android.Gms.Ads.Mediation.MediationConfiguration!>!
 virtual Google.Android.Gms.Ads.Mediation.Rtb.RtbSignalData.Context.get -> Android.Content.Context!

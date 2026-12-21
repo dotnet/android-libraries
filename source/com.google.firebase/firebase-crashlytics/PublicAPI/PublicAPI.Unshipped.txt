@@ -169,6 +169,16 @@ Firebase.Crashlytics.Internal.INativeSessionFileProvider.SessionFile.get -> Java
 Firebase.Crashlytics.Internal.Logger
 Firebase.Crashlytics.Internal.Logger.Logger(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.Crashlytics.Internal.Logger.Logger(string? tag) -> void
+Firebase.Crashlytics.Internal.Metadata.EventMetadata
+Firebase.Crashlytics.Internal.Metadata.EventMetadata.AdditionalCustomKeys.get -> System.Collections.Generic.IDictionary<string!, string!>!
+Firebase.Crashlytics.Internal.Metadata.EventMetadata.Component1() -> string!
+Firebase.Crashlytics.Internal.Metadata.EventMetadata.Component2() -> long
+Firebase.Crashlytics.Internal.Metadata.EventMetadata.Component3() -> System.Collections.Generic.IDictionary<string!, string!>!
+Firebase.Crashlytics.Internal.Metadata.EventMetadata.Copy(string! sessionId, long timestamp, System.Collections.Generic.IDictionary<string!, string!>! additionalCustomKeys) -> Firebase.Crashlytics.Internal.Metadata.EventMetadata!
+Firebase.Crashlytics.Internal.Metadata.EventMetadata.EventMetadata(string! sessionId, long timestamp) -> void
+Firebase.Crashlytics.Internal.Metadata.EventMetadata.EventMetadata(string! sessionId, long timestamp, System.Collections.Generic.IDictionary<string!, string!>! additionalCustomKeys) -> void
+Firebase.Crashlytics.Internal.Metadata.EventMetadata.SessionId.get -> string!
+Firebase.Crashlytics.Internal.Metadata.EventMetadata.Timestamp.get -> long
 Firebase.Crashlytics.Internal.Metadata.LogFileManager
 Firebase.Crashlytics.Internal.Metadata.LogFileManager.LogFileManager(Firebase.Crashlytics.Internal.Persistence.FileStore? fileStore) -> void
 Firebase.Crashlytics.Internal.Metadata.LogFileManager.LogFileManager(Firebase.Crashlytics.Internal.Persistence.FileStore? fileStore, string? currentSessionId) -> void
@@ -405,6 +415,13 @@ Firebase.Crashlytics.Internal.Persistence.ResumableUploadMetadataStore.InProgres
 Firebase.Crashlytics.Internal.Persistence.ResumableUploadMetadataStore.InProgressUploadMetadata.Type.set -> void
 Firebase.Crashlytics.Internal.Persistence.ResumableUploadMetadataStore.ResumableUploadMetadataStore(Android.Content.Context? context, Firebase.Crashlytics.Internal.Persistence.FileStore? fileStore) -> void
 Firebase.Crashlytics.Internal.Persistence.ResumableUploadMetadataStore.ResumableUploadMetadataStore(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
+Firebase.Crashlytics.Internal.ProcessDetailsProvider
+Firebase.Crashlytics.Internal.ProcessDetailsProvider.BuildProcessDetails(string! processName) -> Firebase.Crashlytics.Internal.Model.CrashlyticsReport.Session.Event.Application.ProcessDetails!
+Firebase.Crashlytics.Internal.ProcessDetailsProvider.BuildProcessDetails(string! processName, int pid) -> Firebase.Crashlytics.Internal.Model.CrashlyticsReport.Session.Event.Application.ProcessDetails!
+Firebase.Crashlytics.Internal.ProcessDetailsProvider.BuildProcessDetails(string! processName, int pid, int importance) -> Firebase.Crashlytics.Internal.Model.CrashlyticsReport.Session.Event.Application.ProcessDetails!
+Firebase.Crashlytics.Internal.ProcessDetailsProvider.BuildProcessDetails(string! processName, int pid, int importance, bool isDefaultProcess) -> Firebase.Crashlytics.Internal.Model.CrashlyticsReport.Session.Event.Application.ProcessDetails!
+Firebase.Crashlytics.Internal.ProcessDetailsProvider.GetAppProcessDetails(Android.Content.Context! context) -> System.Collections.Generic.IList<Firebase.Crashlytics.Internal.Model.CrashlyticsReport.Session.Event.Application.ProcessDetails!>!
+Firebase.Crashlytics.Internal.ProcessDetailsProvider.GetCurrentProcessDetails(Android.Content.Context! context) -> Firebase.Crashlytics.Internal.Model.CrashlyticsReport.Session.Event.Application.ProcessDetails!
 Firebase.Crashlytics.Internal.RemoteConfigDeferredProxy
 Firebase.Crashlytics.Internal.RemoteConfigDeferredProxy.RemoteConfigDeferredProxy(Firebase.Inject.IDeferred? remoteConfigInteropDeferred) -> void
 Firebase.Crashlytics.Internal.RemoteConfigDeferredProxy.RemoteConfigDeferredProxy(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
@@ -885,7 +902,7 @@ abstract Firebase.Crashlytics.Internal.Model.StaticSessionData.OsData.OsRelease(
 const Firebase.Crashlytics.BuildConfig.BuildType = "release" -> string!
 const Firebase.Crashlytics.BuildConfig.Debug = false -> bool
 const Firebase.Crashlytics.BuildConfig.LibraryPackageName = "com.google.firebase.crashlytics" -> string!
-const Firebase.Crashlytics.BuildConfig.VersionName = "21.1.0" -> string!
+const Firebase.Crashlytics.BuildConfig.VersionName = "21.1.1" -> string!
 const Firebase.Crashlytics.Internal.Common.CommonUtils.DeviceStateBetaos = 8 -> int
 const Firebase.Crashlytics.Internal.Common.CommonUtils.DeviceStateCompromisedlibraries = 32 -> int
 const Firebase.Crashlytics.Internal.Common.CommonUtils.DeviceStateDebuggerattached = 4 -> int
@@ -1019,6 +1036,7 @@ override Firebase.Crashlytics.Internal.DevelopmentPlatformProvider.ThresholdType
 override Firebase.Crashlytics.Internal.Logger.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Crashlytics.Internal.Logger.ThresholdClass.get -> nint
 override Firebase.Crashlytics.Internal.Logger.ThresholdType.get -> System.Type!
+override Firebase.Crashlytics.Internal.Metadata.EventMetadata.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Crashlytics.Internal.Metadata.LogFileManager.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Crashlytics.Internal.Metadata.LogFileManager.ThresholdClass.get -> nint
 override Firebase.Crashlytics.Internal.Metadata.LogFileManager.ThresholdType.get -> System.Type!
@@ -1242,6 +1260,7 @@ override Firebase.Crashlytics.Internal.Persistence.ResumableUploadMetadataStore.
 override Firebase.Crashlytics.Internal.Persistence.ResumableUploadMetadataStore.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Crashlytics.Internal.Persistence.ResumableUploadMetadataStore.ThresholdClass.get -> nint
 override Firebase.Crashlytics.Internal.Persistence.ResumableUploadMetadataStore.ThresholdType.get -> System.Type!
+override Firebase.Crashlytics.Internal.ProcessDetailsProvider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Crashlytics.Internal.RemoteConfigDeferredProxy.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Crashlytics.Internal.RemoteConfigDeferredProxy.ThresholdClass.get -> nint
 override Firebase.Crashlytics.Internal.RemoteConfigDeferredProxy.ThresholdType.get -> System.Type!
@@ -1445,6 +1464,7 @@ static Firebase.Crashlytics.Internal.Model.StaticSessionData.DeviceData.Create(i
 static Firebase.Crashlytics.Internal.Model.StaticSessionData.OsData.Create(string? osRelease, string? osCodeName, bool isRooted) -> Firebase.Crashlytics.Internal.Model.StaticSessionData.OsData?
 static Firebase.Crashlytics.Internal.Network.ScottyUploader.Listener.IsRecoverable(Google.Uploader.Client.HttpResponse? response) -> bool
 static Firebase.Crashlytics.Internal.Network.ScottyUploader.Listener.IsSuccess(Google.Uploader.Client.HttpResponse? response) -> bool
+static Firebase.Crashlytics.Internal.ProcessDetailsProvider.Instance.get -> Firebase.Crashlytics.Internal.ProcessDetailsProvider!
 static Firebase.Crashlytics.Internal.Send.DataTransportCrashlyticsReportSender.Create(Android.Content.Context? context, Firebase.Crashlytics.Internal.Settings.ISettingsProvider? settingsProvider, Firebase.Crashlytics.Internal.Common.OnDemandCounter? onDemandCounter) -> Firebase.Crashlytics.Internal.Send.DataTransportCrashlyticsReportSender?
 static Firebase.Crashlytics.Internal.Settings.SettingsController.Create(Android.Content.Context? context, string? googleAppId, Firebase.Crashlytics.Internal.Common.IdManager? idManager, Firebase.Crashlytics.Internal.Network.HttpRequestFactory? httpRequestFactory, string? versionCode, string? versionName, Firebase.Crashlytics.Internal.Persistence.FileStore? fileStore, Firebase.Crashlytics.Internal.Common.DataCollectionArbiter? dataCollectionArbiter) -> Firebase.Crashlytics.Internal.Settings.SettingsController?
 static Firebase.Crashlytics.Internal.Stacktrace.TrimmedThrowableData.MakeTrimmedThrowableData(Java.Lang.Throwable? ex, Firebase.Crashlytics.Internal.Stacktrace.IStackTraceTrimmingStrategy? trimmingStrategy) -> Firebase.Crashlytics.Internal.Stacktrace.TrimmedThrowableData?
@@ -1541,7 +1561,8 @@ virtual Firebase.Crashlytics.Internal.Common.SessionReportingCoordinator.HasRepo
 virtual Firebase.Crashlytics.Internal.Common.SessionReportingCoordinator.ListSortedOpenSessionIds() -> Java.Util.ISortedSet?
 virtual Firebase.Crashlytics.Internal.Common.SessionReportingCoordinator.OnBeginSession(string! sessionId, long timestampSeconds) -> void
 virtual Firebase.Crashlytics.Internal.Common.SessionReportingCoordinator.PersistFatalEvent(Java.Lang.Throwable! e, Java.Lang.Thread! thread, string! sessionId, long timestamp) -> void
-virtual Firebase.Crashlytics.Internal.Common.SessionReportingCoordinator.PersistNonFatalEvent(Java.Lang.Throwable! e, Java.Lang.Thread! thread, Java.Lang.Object! eventMetadata) -> void
+virtual Firebase.Crashlytics.Internal.Common.SessionReportingCoordinator.PersistNonFatalEvent(Java.Lang.Throwable! e, Java.Lang.Thread! thread, Firebase.Crashlytics.Internal.Metadata.EventMetadata! eventMetadata) -> void
+virtual Firebase.Crashlytics.Internal.Common.SessionReportingCoordinator.PersistOomMarker(string! sessionId) -> void
 virtual Firebase.Crashlytics.Internal.Common.SessionReportingCoordinator.PersistProfilingManagerInfo(Java.IO.File? filesDir, string? sessionId, Firebase.Crashlytics.Internal.Metadata.LogFileManager? logFileManagerForSession, Firebase.Crashlytics.Internal.Metadata.UserMetadata? userMetadataForSession, System.Collections.Generic.IList<Android.App.ApplicationExitInfo!>? applicationExitInfoList, bool isHeapDumpCollectionEnabled) -> void
 virtual Firebase.Crashlytics.Internal.Common.SessionReportingCoordinator.PersistRelevantAppExitInfoEvent(string? sessionId, System.Collections.Generic.IList<Android.App.ApplicationExitInfo!>? applicationExitInfoList, Firebase.Crashlytics.Internal.Metadata.LogFileManager? logFileManagerForSession, Firebase.Crashlytics.Internal.Metadata.UserMetadata? userMetadataForSession) -> void
 virtual Firebase.Crashlytics.Internal.Common.SessionReportingCoordinator.RemoveAllReports() -> void
@@ -1627,10 +1648,12 @@ virtual Firebase.Crashlytics.Internal.Persistence.CrashlyticsReportPersistence.F
 virtual Firebase.Crashlytics.Internal.Persistence.CrashlyticsReportPersistence.FinalizeSessionWithNativeEvent(string? previousSessionId, Firebase.Crashlytics.Internal.Model.CrashlyticsReport.FilesPayload? ndkPayload, Firebase.Crashlytics.Internal.Model.CrashlyticsReport.ApplicationExitInfo? applicationExitInfo) -> void
 virtual Firebase.Crashlytics.Internal.Persistence.CrashlyticsReportPersistence.GetStartTimestampMillis(string? sessionId) -> long
 virtual Firebase.Crashlytics.Internal.Persistence.CrashlyticsReportPersistence.HasFinalizedReports.get -> bool
+virtual Firebase.Crashlytics.Internal.Persistence.CrashlyticsReportPersistence.HasOomMarker(string! sessionId) -> bool
 virtual Firebase.Crashlytics.Internal.Persistence.CrashlyticsReportPersistence.LoadFinalizedReports() -> System.Collections.Generic.IList<Firebase.Crashlytics.Internal.Common.CrashlyticsReportWithSessionId!>!
 virtual Firebase.Crashlytics.Internal.Persistence.CrashlyticsReportPersistence.OpenSessionIds.get -> Java.Util.ISortedSet?
 virtual Firebase.Crashlytics.Internal.Persistence.CrashlyticsReportPersistence.PersistEvent(Firebase.Crashlytics.Internal.Model.CrashlyticsReport.Session.Event! e, string! sessionId) -> void
 virtual Firebase.Crashlytics.Internal.Persistence.CrashlyticsReportPersistence.PersistEvent(Firebase.Crashlytics.Internal.Model.CrashlyticsReport.Session.Event! e, string! sessionId, bool isHighPriority) -> void
+virtual Firebase.Crashlytics.Internal.Persistence.CrashlyticsReportPersistence.PersistOomMarker(string! sessionId) -> void
 virtual Firebase.Crashlytics.Internal.Persistence.CrashlyticsReportPersistence.PersistProfilingManagerInfo(Firebase.Crashlytics.Internal.Model.CrashlyticsReport.ProfilingManagerInfo! profilingManagerInfo, string! sessionId) -> void
 virtual Firebase.Crashlytics.Internal.Persistence.CrashlyticsReportPersistence.PersistReport(Firebase.Crashlytics.Internal.Model.CrashlyticsReport! report) -> void
 virtual Firebase.Crashlytics.Internal.Persistence.FileStore.AllOpenSessionIds.get -> System.Collections.Generic.IList<string!>?
@@ -1657,11 +1680,16 @@ virtual Firebase.Crashlytics.Internal.Persistence.ResumableUploadMetadataStore.U
 virtual Firebase.Crashlytics.Internal.Persistence.ResumableUploadMetadataStore.Upload.get -> Java.Util.Optional?
 virtual Firebase.Crashlytics.Internal.RemoteConfigDeferredProxy.SetupListener(Firebase.Crashlytics.Internal.Metadata.UserMetadata? metadata) -> void
 virtual Firebase.Crashlytics.Internal.Send.DataTransportCrashlyticsReportSender.EnqueueReport(Firebase.Crashlytics.Internal.Common.CrashlyticsReportWithSessionId! reportWithSessionId, bool isOnDemand) -> Android.Gms.Tasks.Task!
+virtual Firebase.Crashlytics.Internal.Settings.CachedSettingsIo.CreateApplyingMarker() -> void
+virtual Firebase.Crashlytics.Internal.Settings.CachedSettingsIo.DeleteCachedSettings() -> void
+virtual Firebase.Crashlytics.Internal.Settings.CachedSettingsIo.IsApplyingMarkerPresent.get -> bool
 virtual Firebase.Crashlytics.Internal.Settings.CachedSettingsIo.ReadCachedSettings() -> Org.Json.JSONObject?
+virtual Firebase.Crashlytics.Internal.Settings.CachedSettingsIo.RemoveApplyingMarker() -> void
 virtual Firebase.Crashlytics.Internal.Settings.CachedSettingsIo.WriteCachedSettings(long expiresAtMillis, Org.Json.JSONObject? settingsJson) -> void
 virtual Firebase.Crashlytics.Internal.Settings.Settings.IsExpired(long currentTimeMillis) -> bool
 virtual Firebase.Crashlytics.Internal.Settings.SettingsController.GetSettingsAsync() -> Android.Gms.Tasks.Task?
 virtual Firebase.Crashlytics.Internal.Settings.SettingsController.LoadSettingsData(Firebase.Crashlytics.Internal.Concurrency.CrashlyticsWorkers? crashlyticsWorkers) -> Android.Gms.Tasks.Task?
+virtual Firebase.Crashlytics.Internal.Settings.SettingsController.OnSynchronousInitializationComplete() -> void
 virtual Firebase.Crashlytics.Internal.Settings.SettingsController.SettingsSync.get -> Firebase.Crashlytics.Internal.Settings.Settings?
 virtual Firebase.Crashlytics.Internal.Settings.SettingsJsonParser.ParseSettingsJson(Org.Json.JSONObject? settingsJson) -> Firebase.Crashlytics.Internal.Settings.Settings?
 virtual Firebase.Crashlytics.Internal.Stacktrace.MiddleOutFallbackStrategy.GetTrimmedStackTrace(Java.Lang.StackTraceElement![]? stacktrace) -> Java.Lang.StackTraceElement![]?

@@ -2,8 +2,10 @@
 Google.ZXing.Aztec.AztecDetectorResult
 Google.ZXing.Aztec.AztecDetectorResult.AztecDetectorResult(Google.ZXing.Common.BitMatrix? bits, Google.ZXing.ResultPoint![]? points, bool compact, int nbDatablocks, int nbLayers) -> void
 Google.ZXing.Aztec.AztecDetectorResult.AztecDetectorResult(Google.ZXing.Common.BitMatrix? bits, Google.ZXing.ResultPoint![]? points, bool compact, int nbDatablocks, int nbLayers, int errorsCorrected) -> void
+Google.ZXing.Aztec.AztecDetectorResult.AztecDetectorResult(Google.ZXing.Common.BitMatrix? bits, Google.ZXing.ResultPoint![]? points, bool compact, int nbDatablocks, int nbLayers, int errorsCorrected, bool readerInit) -> void
 Google.ZXing.Aztec.AztecDetectorResult.ErrorsCorrected.get -> int
 Google.ZXing.Aztec.AztecDetectorResult.IsCompact.get -> bool
+Google.ZXing.Aztec.AztecDetectorResult.IsReaderInit.get -> bool
 Google.ZXing.Aztec.AztecDetectorResult.NbDatablocks.get -> int
 Google.ZXing.Aztec.AztecDetectorResult.NbLayers.get -> int
 Google.ZXing.Aztec.AztecReader
@@ -264,6 +266,8 @@ Google.ZXing.Common.BitMatrix.Flip(int x, int y) -> void
 Google.ZXing.Common.BitMatrix.Get(int x, int y) -> bool
 Google.ZXing.Common.BitMatrix.GetBottomRightOnBit() -> int[]?
 Google.ZXing.Common.BitMatrix.GetEnclosingRectangle() -> int[]?
+Google.ZXing.Common.BitMatrix.GetNextSet(int fromX, int y) -> int
+Google.ZXing.Common.BitMatrix.GetNextUnset(int fromX, int y) -> int
 Google.ZXing.Common.BitMatrix.GetRow(int y, Google.ZXing.Common.BitArray? row) -> Google.ZXing.Common.BitArray?
 Google.ZXing.Common.BitMatrix.GetTopLeftOnBit() -> int[]?
 Google.ZXing.Common.BitMatrix.Height.get -> int
@@ -305,6 +309,8 @@ Google.ZXing.Common.DecoderResult.NumBits.get -> int
 Google.ZXing.Common.DecoderResult.NumBits.set -> void
 Google.ZXing.Common.DecoderResult.Other.get -> Java.Lang.Object?
 Google.ZXing.Common.DecoderResult.Other.set -> void
+Google.ZXing.Common.DecoderResult.ReaderInit.get -> Java.Lang.Boolean?
+Google.ZXing.Common.DecoderResult.ReaderInit.set -> void
 Google.ZXing.Common.DecoderResult.StructuredAppendParity.get -> int
 Google.ZXing.Common.DecoderResult.StructuredAppendSequenceNumber.get -> int
 Google.ZXing.Common.DecoderResult.SymbologyModifier.get -> int
@@ -325,7 +331,9 @@ Google.ZXing.Common.DetectorResult.DetectorResult(Google.ZXing.Common.BitMatrix?
 Google.ZXing.Common.DetectorResult.DetectorResult(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Google.ZXing.Common.DetectorResult.GetPoints() -> Google.ZXing.ResultPoint![]?
 Google.ZXing.Common.ECIEncoderSet
+Google.ZXing.Common.ECIEncoderSet.CanEncode(Java.Lang.ICharSequence? cs, int encoderIndex) -> bool
 Google.ZXing.Common.ECIEncoderSet.CanEncode(char c, int encoderIndex) -> bool
+Google.ZXing.Common.ECIEncoderSet.CanEncode(string? cs, int encoderIndex) -> bool
 Google.ZXing.Common.ECIEncoderSet.ECIEncoderSet(string? stringToEncode, Java.Nio.Charset.Charset? priorityCharset, int fnc1) -> void
 Google.ZXing.Common.ECIEncoderSet.Encode(char c, int encoderIndex) -> byte[]?
 Google.ZXing.Common.ECIEncoderSet.Encode(string? s, int encoderIndex) -> byte[]?
@@ -397,7 +405,9 @@ Google.ZXing.DataMatrix.Decoder.DataBlock
 Google.ZXing.DataMatrix.Decoder.DecodedBitStreamParser
 Google.ZXing.DataMatrix.Decoder.Decoder
 Google.ZXing.DataMatrix.Decoder.Decoder.Decode(Google.ZXing.Common.BitMatrix? bits) -> Google.ZXing.Common.DecoderResult?
+Google.ZXing.DataMatrix.Decoder.Decoder.Decode(Google.ZXing.Common.BitMatrix? bits, System.Collections.Generic.IDictionary<Google.ZXing.DecodeHintType!, object!>? hints) -> Google.ZXing.Common.DecoderResult?
 Google.ZXing.DataMatrix.Decoder.Decoder.Decode(bool[]![]? image) -> Google.ZXing.Common.DecoderResult?
+Google.ZXing.DataMatrix.Decoder.Decoder.Decode(bool[]![]? image, System.Collections.Generic.IDictionary<Google.ZXing.DecodeHintType!, object!>? hints) -> Google.ZXing.Common.DecoderResult?
 Google.ZXing.DataMatrix.Decoder.Decoder.Decoder() -> void
 Google.ZXing.DataMatrix.Decoder.Version
 Google.ZXing.DataMatrix.Decoder.Version.DataRegionSizeColumns.get -> int
@@ -1416,6 +1426,7 @@ static Google.ZXing.DataMatrix.Encoder.HighLevelEncoder.DetermineConsecutiveDigi
 static Google.ZXing.DataMatrix.Encoder.HighLevelEncoder.EncodeHighLevel(string? msg) -> string?
 static Google.ZXing.DataMatrix.Encoder.HighLevelEncoder.EncodeHighLevel(string? msg, Google.ZXing.DataMatrix.Encoder.SymbolShapeHint? shape, Google.ZXing.Dimension? minSize, Google.ZXing.Dimension? maxSize) -> string?
 static Google.ZXing.DataMatrix.Encoder.HighLevelEncoder.EncodeHighLevel(string? msg, Google.ZXing.DataMatrix.Encoder.SymbolShapeHint? shape, Google.ZXing.Dimension? minSize, Google.ZXing.Dimension? maxSize, bool forceC40) -> string?
+static Google.ZXing.DataMatrix.Encoder.HighLevelEncoder.EncodeHighLevel(string? msg, Google.ZXing.DataMatrix.Encoder.SymbolShapeHint? shape, Google.ZXing.Dimension? minSize, Google.ZXing.Dimension? maxSize, bool forceC40, bool gs1) -> string?
 static Google.ZXing.DataMatrix.Encoder.MinimalEncoder.EncodeHighLevel(string? msg) -> string?
 static Google.ZXing.DataMatrix.Encoder.MinimalEncoder.EncodeHighLevel(string? msg, Java.Nio.Charset.Charset? priorityCharset, int fnc1, Google.ZXing.DataMatrix.Encoder.SymbolShapeHint? shape) -> string?
 static Google.ZXing.DataMatrix.Encoder.MinimalEncoder.Mode.Ascii.get -> Google.ZXing.DataMatrix.Encoder.MinimalEncoder.Mode?
@@ -1556,6 +1567,7 @@ static Google.ZXing.ResultMetadataType.Orientation.get -> Google.ZXing.ResultMet
 static Google.ZXing.ResultMetadataType.Other.get -> Google.ZXing.ResultMetadataType?
 static Google.ZXing.ResultMetadataType.Pdf417ExtraMetadata.get -> Google.ZXing.ResultMetadataType?
 static Google.ZXing.ResultMetadataType.PossibleCountry.get -> Google.ZXing.ResultMetadataType?
+static Google.ZXing.ResultMetadataType.ReaderInit.get -> Google.ZXing.ResultMetadataType?
 static Google.ZXing.ResultMetadataType.StructuredAppendParity.get -> Google.ZXing.ResultMetadataType?
 static Google.ZXing.ResultMetadataType.StructuredAppendSequence.get -> Google.ZXing.ResultMetadataType?
 static Google.ZXing.ResultMetadataType.SuggestedPrice.get -> Google.ZXing.ResultMetadataType?

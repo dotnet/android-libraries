@@ -173,10 +173,10 @@ AndroidX.Work.ExperimentalEventsApiAttribute.ExperimentalEventsApiAttribute() ->
 AndroidX.Work.ExperimentalWorkRequestBuilderApiAttribute
 AndroidX.Work.ExperimentalWorkRequestBuilderApiAttribute.ExperimentalWorkRequestBuilderApiAttribute() -> void
 AndroidX.Work.ForegroundInfo
-AndroidX.Work.ForegroundInfo.ForegroundInfo(int notificationId, Android.App.Notification? notification) -> void
-AndroidX.Work.ForegroundInfo.ForegroundInfo(int notificationId, Android.App.Notification? notification, int foregroundServiceType) -> void
+AndroidX.Work.ForegroundInfo.ForegroundInfo(int notificationId, Android.App.Notification! notification) -> void
+AndroidX.Work.ForegroundInfo.ForegroundInfo(int notificationId, Android.App.Notification! notification, int foregroundServiceType) -> void
 AndroidX.Work.ForegroundInfo.ForegroundServiceType.get -> int
-AndroidX.Work.ForegroundInfo.Notification.get -> Android.App.Notification?
+AndroidX.Work.ForegroundInfo.Notification.get -> Android.App.Notification!
 AndroidX.Work.ForegroundInfo.NotificationId.get -> int
 AndroidX.Work.IClock
 AndroidX.Work.IClock.CurrentTimeMillis() -> long
@@ -189,17 +189,17 @@ AndroidX.Work.IExperimentalConfigurationApi
 AndroidX.Work.IExperimentalEventsApi
 AndroidX.Work.IExperimentalWorkRequestBuilderApi
 AndroidX.Work.IForegroundUpdater
-AndroidX.Work.IForegroundUpdater.SetForegroundAsync(Android.Content.Context? context, Java.Util.UUID? id, AndroidX.Work.ForegroundInfo? foregroundInfo) -> Google.Common.Util.Concurrent.IListenableFuture?
+AndroidX.Work.IForegroundUpdater.SetForegroundAsync(Android.Content.Context! context, Java.Util.UUID! id, AndroidX.Work.ForegroundInfo! foregroundInfo) -> Google.Common.Util.Concurrent.IListenableFuture!
 AndroidX.Work.IOperation
 AndroidX.Work.IOperation.InProgress.get -> AndroidX.Work.OperationState.IN_PROGRESS?
-AndroidX.Work.IOperation.Result.get -> Google.Common.Util.Concurrent.IListenableFuture?
-AndroidX.Work.IOperation.State.get -> AndroidX.Lifecycle.LiveData?
+AndroidX.Work.IOperation.Result.get -> Google.Common.Util.Concurrent.IListenableFuture!
+AndroidX.Work.IOperation.State.get -> AndroidX.Lifecycle.LiveData!
 AndroidX.Work.IOperation.Success.get -> AndroidX.Work.OperationState.SUCCESS?
 AndroidX.Work.IProgressUpdater
-AndroidX.Work.IProgressUpdater.UpdateProgress(Android.Content.Context? context, Java.Util.UUID? id, AndroidX.Work.Data? data) -> Google.Common.Util.Concurrent.IListenableFuture?
+AndroidX.Work.IProgressUpdater.UpdateProgress(Android.Content.Context! context, Java.Util.UUID! id, AndroidX.Work.Data! data) -> Google.Common.Util.Concurrent.IListenableFuture!
 AndroidX.Work.IRunnableScheduler
-AndroidX.Work.IRunnableScheduler.Cancel(Java.Lang.IRunnable? runnable) -> void
-AndroidX.Work.IRunnableScheduler.ScheduleWithDelay(long delayInMillis, Java.Lang.IRunnable? runnable) -> void
+AndroidX.Work.IRunnableScheduler.Cancel(Java.Lang.IRunnable! runnable) -> void
+AndroidX.Work.IRunnableScheduler.ScheduleWithDelay(long delayInMillis, Java.Lang.IRunnable! runnable) -> void
 AndroidX.Work.IScheduleEventListener
 AndroidX.Work.IScheduleEventListener.OnCancelled(AndroidX.Work.WorkInfo! workInfo, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
 AndroidX.Work.IScheduleEventListener.OnEnqueued(AndroidX.Work.WorkInfo! workInfo, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
@@ -325,7 +325,7 @@ AndroidX.Work.Impl.Diagnostics.DiagnosticsReceiver
 AndroidX.Work.Impl.Diagnostics.DiagnosticsReceiver.DiagnosticsReceiver() -> void
 AndroidX.Work.Impl.Diagnostics.DiagnosticsReceiver.DiagnosticsReceiver(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.Impl.Foreground.IForegroundProcessor
-AndroidX.Work.Impl.Foreground.IForegroundProcessor.StartForeground(string? workSpecId, AndroidX.Work.ForegroundInfo? foregroundInfo) -> void
+AndroidX.Work.Impl.Foreground.IForegroundProcessor.StartForeground(string! workSpecId, AndroidX.Work.ForegroundInfo! foregroundInfo) -> void
 AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher
 AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.SystemForegroundDispatcher(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.Impl.Foreground.SystemForegroundService
@@ -759,7 +759,7 @@ AndroidX.Work.Impl.Utils.ProcessUtils
 AndroidX.Work.Impl.Utils.PruneWorkRunnableKt
 AndroidX.Work.Impl.Utils.RawQueries
 AndroidX.Work.Impl.Utils.SerialExecutorImpl
-AndroidX.Work.Impl.Utils.SerialExecutorImpl.SerialExecutorImpl(Java.Util.Concurrent.IExecutor? executor) -> void
+AndroidX.Work.Impl.Utils.SerialExecutorImpl.SerialExecutorImpl(Java.Util.Concurrent.IExecutor! executor) -> void
 AndroidX.Work.Impl.Utils.SerialExecutorImpl.SerialExecutorImpl(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.Impl.Utils.StatusRunnable
 AndroidX.Work.Impl.Utils.StopWorkRunnable
@@ -770,14 +770,14 @@ AndroidX.Work.Impl.Utils.SynchronousExecutor.SynchronousExecutor(nint javaRefere
 AndroidX.Work.Impl.Utils.TaskExecutor.ISerialExecutor
 AndroidX.Work.Impl.Utils.TaskExecutor.ISerialExecutor.HasPendingTasks.get -> bool
 AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor
-AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor.CoroutineScope.get -> Xamarin.KotlinX.Coroutines.ICoroutineScope?
-AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor.EventListenerDispatcher.get -> Xamarin.KotlinX.Coroutines.CoroutineDispatcher?
-AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor.ExecuteOnTaskThread(Java.Lang.IRunnable? runnable) -> void
-AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor.MainThreadExecutor.get -> Java.Util.Concurrent.IExecutor?
-AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor.SerialTaskExecutor.get -> AndroidX.Work.Impl.Utils.TaskExecutor.ISerialExecutor?
-AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor.TaskCoroutineDispatcher.get -> Xamarin.KotlinX.Coroutines.CoroutineDispatcher?
+AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor.CoroutineScope.get -> Xamarin.KotlinX.Coroutines.ICoroutineScope!
+AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor.EventListenerDispatcher.get -> Xamarin.KotlinX.Coroutines.CoroutineDispatcher!
+AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor.ExecuteOnTaskThread(Java.Lang.IRunnable! runnable) -> void
+AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor.MainThreadExecutor.get -> Java.Util.Concurrent.IExecutor!
+AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor.SerialTaskExecutor.get -> AndroidX.Work.Impl.Utils.TaskExecutor.ISerialExecutor!
+AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor.TaskCoroutineDispatcher.get -> Xamarin.KotlinX.Coroutines.CoroutineDispatcher!
 AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor
-AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.WorkManagerTaskExecutor(Java.Util.Concurrent.IExecutor? backgroundExecutor) -> void
+AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.WorkManagerTaskExecutor(Java.Util.Concurrent.IExecutor! backgroundExecutor) -> void
 AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.WorkManagerTaskExecutor(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.Impl.Utils.WakeLocks
 AndroidX.Work.Impl.Utils.WorkForegroundKt
@@ -787,11 +787,11 @@ AndroidX.Work.Impl.Utils.WorkProgressUpdater
 AndroidX.Work.Impl.Utils.WorkProgressUpdater.WorkProgressUpdater(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.Impl.Utils.WorkTimer
 AndroidX.Work.Impl.Utils.WorkTimer.ITimeLimitExceededListener
-AndroidX.Work.Impl.Utils.WorkTimer.ITimeLimitExceededListener.OnTimeLimitExceeded(AndroidX.Work.Impl.Model.WorkGenerationalId? id) -> void
+AndroidX.Work.Impl.Utils.WorkTimer.ITimeLimitExceededListener.OnTimeLimitExceeded(AndroidX.Work.Impl.Model.WorkGenerationalId! id) -> void
 AndroidX.Work.Impl.Utils.WorkTimer.TimeLimitExceededEventArgs
-AndroidX.Work.Impl.Utils.WorkTimer.TimeLimitExceededEventArgs.Id.get -> AndroidX.Work.Impl.Model.WorkGenerationalId?
-AndroidX.Work.Impl.Utils.WorkTimer.TimeLimitExceededEventArgs.TimeLimitExceededEventArgs(AndroidX.Work.Impl.Model.WorkGenerationalId? id) -> void
-AndroidX.Work.Impl.Utils.WorkTimer.WorkTimer(AndroidX.Work.IRunnableScheduler? scheduler) -> void
+AndroidX.Work.Impl.Utils.WorkTimer.TimeLimitExceededEventArgs.Id.get -> AndroidX.Work.Impl.Model.WorkGenerationalId!
+AndroidX.Work.Impl.Utils.WorkTimer.TimeLimitExceededEventArgs.TimeLimitExceededEventArgs(AndroidX.Work.Impl.Model.WorkGenerationalId! id) -> void
+AndroidX.Work.Impl.Utils.WorkTimer.WorkTimer(AndroidX.Work.IRunnableScheduler! scheduler) -> void
 AndroidX.Work.Impl.Utils.WorkTimer.WorkTimer(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.Impl.Utils.WorkTimer.WorkTimerRunnable
 AndroidX.Work.Impl.Utils.WorkTimer.WorkTimerRunnable.WorkTimerRunnable(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
@@ -810,32 +810,32 @@ AndroidX.Work.InputMergerFactory.InputMergerFactory(nint javaReference, Android.
 AndroidX.Work.InputMergerKt
 AndroidX.Work.ListenableFutureKt
 AndroidX.Work.ListenableWorker
-AndroidX.Work.ListenableWorker.ApplicationContext.get -> Android.Content.Context?
-AndroidX.Work.ListenableWorker.Id.get -> Java.Util.UUID?
-AndroidX.Work.ListenableWorker.InputData.get -> AndroidX.Work.Data?
+AndroidX.Work.ListenableWorker.ApplicationContext.get -> Android.Content.Context!
+AndroidX.Work.ListenableWorker.Id.get -> Java.Util.UUID!
+AndroidX.Work.ListenableWorker.InputData.get -> AndroidX.Work.Data!
 AndroidX.Work.ListenableWorker.IsStopped.get -> bool
 AndroidX.Work.ListenableWorker.IsUsed.get -> bool
-AndroidX.Work.ListenableWorker.ListenableWorker(Android.Content.Context? appContext, AndroidX.Work.WorkerParameters? workerParams) -> void
+AndroidX.Work.ListenableWorker.ListenableWorker(Android.Content.Context! appContext, AndroidX.Work.WorkerParameters! workerParams) -> void
 AndroidX.Work.ListenableWorker.ListenableWorker(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.ListenableWorker.Network.get -> Android.Net.Network?
 AndroidX.Work.ListenableWorker.Result
 AndroidX.Work.ListenableWorker.Result.Failure
 AndroidX.Work.ListenableWorker.Result.Failure.Failure() -> void
-AndroidX.Work.ListenableWorker.Result.Failure.Failure(AndroidX.Work.Data? outputData) -> void
+AndroidX.Work.ListenableWorker.Result.Failure.Failure(AndroidX.Work.Data! outputData) -> void
 AndroidX.Work.ListenableWorker.Result.Result(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.ListenableWorker.Result.Retry
 AndroidX.Work.ListenableWorker.Result.Retry.Retry() -> void
 AndroidX.Work.ListenableWorker.Result.Success
 AndroidX.Work.ListenableWorker.Result.Success.Success() -> void
-AndroidX.Work.ListenableWorker.Result.Success.Success(AndroidX.Work.Data? outputData) -> void
+AndroidX.Work.ListenableWorker.Result.Success.Success(AndroidX.Work.Data! outputData) -> void
 AndroidX.Work.ListenableWorker.RunAttemptCount.get -> int
-AndroidX.Work.ListenableWorker.SetForegroundAsync(AndroidX.Work.ForegroundInfo? foregroundInfo) -> Google.Common.Util.Concurrent.IListenableFuture?
+AndroidX.Work.ListenableWorker.SetForegroundAsync(AndroidX.Work.ForegroundInfo! foregroundInfo) -> Google.Common.Util.Concurrent.IListenableFuture!
 AndroidX.Work.ListenableWorker.SetUsed() -> void
 AndroidX.Work.ListenableWorker.Stop(int reason) -> void
 AndroidX.Work.ListenableWorker.StopReason.get -> int
-AndroidX.Work.ListenableWorker.Tags.get -> System.Collections.Generic.ICollection<string!>?
-AndroidX.Work.ListenableWorker.TriggeredContentAuthorities.get -> System.Collections.Generic.IList<string!>?
-AndroidX.Work.ListenableWorker.TriggeredContentUris.get -> System.Collections.Generic.IList<Android.Net.Uri!>?
+AndroidX.Work.ListenableWorker.Tags.get -> System.Collections.Generic.ICollection<string!>!
+AndroidX.Work.ListenableWorker.TriggeredContentAuthorities.get -> System.Collections.Generic.IList<string!>!
+AndroidX.Work.ListenableWorker.TriggeredContentUris.get -> System.Collections.Generic.IList<Android.Net.Uri!>!
 AndroidX.Work.Logger
 AndroidX.Work.Logger.LogcatLogger
 AndroidX.Work.Logger.LogcatLogger.LogcatLogger(int loggingLevel) -> void
@@ -880,11 +880,11 @@ AndroidX.Work.MultiProcess.ListenableWorkerImplStub.ListenableWorkerImplStub(nin
 AndroidX.Work.MultiProcess.RemoteWorkContinuation
 AndroidX.Work.MultiProcess.RemoteWorkContinuation.RemoteWorkContinuation() -> void
 AndroidX.Work.MultiProcess.RemoteWorkContinuation.RemoteWorkContinuation(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
-AndroidX.Work.MultiProcess.RemoteWorkContinuation.Then(AndroidX.Work.OneTimeWorkRequest? work) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation?
+AndroidX.Work.MultiProcess.RemoteWorkContinuation.Then(AndroidX.Work.OneTimeWorkRequest! work) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation!
 AndroidX.Work.MultiProcess.RemoteWorkManager
-AndroidX.Work.MultiProcess.RemoteWorkManager.BeginUniqueWork(string? uniqueWorkName, AndroidX.Work.ExistingWorkPolicy? existingWorkPolicy, AndroidX.Work.OneTimeWorkRequest? work) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation?
-AndroidX.Work.MultiProcess.RemoteWorkManager.BeginWith(AndroidX.Work.OneTimeWorkRequest? work) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation?
-AndroidX.Work.MultiProcess.RemoteWorkManager.EnqueueUniqueWork(string? uniqueWorkName, AndroidX.Work.ExistingWorkPolicy? existingWorkPolicy, AndroidX.Work.OneTimeWorkRequest? work) -> Google.Common.Util.Concurrent.IListenableFuture?
+AndroidX.Work.MultiProcess.RemoteWorkManager.BeginUniqueWork(string! uniqueWorkName, AndroidX.Work.ExistingWorkPolicy! existingWorkPolicy, AndroidX.Work.OneTimeWorkRequest! work) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation!
+AndroidX.Work.MultiProcess.RemoteWorkManager.BeginWith(AndroidX.Work.OneTimeWorkRequest! work) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation!
+AndroidX.Work.MultiProcess.RemoteWorkManager.EnqueueUniqueWork(string! uniqueWorkName, AndroidX.Work.ExistingWorkPolicy! existingWorkPolicy, AndroidX.Work.OneTimeWorkRequest! work) -> Google.Common.Util.Concurrent.IListenableFuture!
 AndroidX.Work.MultiProcess.RemoteWorkManager.RemoteWorkManager() -> void
 AndroidX.Work.MultiProcess.RemoteWorkManager.RemoteWorkManager(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.MultiProcess.WorkManagerImpl
@@ -934,8 +934,8 @@ AndroidX.Work.OperationConsts
 AndroidX.Work.OperationKt
 AndroidX.Work.OperationState
 AndroidX.Work.OperationState.FAILURE
-AndroidX.Work.OperationState.FAILURE.FAILURE(Java.Lang.Throwable? exception) -> void
-AndroidX.Work.OperationState.FAILURE.Throwable.get -> Java.Lang.Throwable?
+AndroidX.Work.OperationState.FAILURE.FAILURE(Java.Lang.Throwable! exception) -> void
+AndroidX.Work.OperationState.FAILURE.Throwable.get -> Java.Lang.Throwable!
 AndroidX.Work.OperationState.IN_PROGRESS
 AndroidX.Work.OperationState.OperationState(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.OperationState.SUCCESS
@@ -980,7 +980,7 @@ AndroidX.Work.SystemClock.SystemClock() -> void
 AndroidX.Work.SystemClock.SystemClock(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.TracerKt
 AndroidX.Work.WorkContinuation
-AndroidX.Work.WorkContinuation.Then(AndroidX.Work.OneTimeWorkRequest? work) -> AndroidX.Work.WorkContinuation?
+AndroidX.Work.WorkContinuation.Then(AndroidX.Work.OneTimeWorkRequest! work) -> AndroidX.Work.WorkContinuation!
 AndroidX.Work.WorkContinuation.WorkContinuation() -> void
 AndroidX.Work.WorkContinuation.WorkContinuation(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.WorkInfo
@@ -1027,8 +1027,8 @@ AndroidX.Work.WorkManager.Enqueue(AndroidX.Work.WorkRequest! request) -> Android
 AndroidX.Work.WorkManager.UpdateResult
 AndroidX.Work.WorkManager.WorkManager(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Work.WorkManagerInitializer
-AndroidX.Work.WorkManagerInitializer.Create(Android.Content.Context? context) -> Java.Lang.Object?
-AndroidX.Work.WorkManagerInitializer.Dependencies() -> System.Collections.Generic.IList<Java.Lang.Class!>?
+AndroidX.Work.WorkManagerInitializer.Create(Android.Content.Context! context) -> Java.Lang.Object!
+AndroidX.Work.WorkManagerInitializer.Dependencies() -> System.Collections.Generic.IList<Java.Lang.Class!>!
 AndroidX.Work.WorkManagerInitializer.WorkManagerInitializer() -> void
 AndroidX.Work.WorkQuery
 AndroidX.Work.WorkQuery.Builder
@@ -1090,31 +1090,31 @@ AndroidX.Work.WorkerFactory.WorkerFactory(nint javaReference, Android.Runtime.Jn
 AndroidX.Work.WorkerFactoryKt
 AndroidX.Work.WorkerKt
 AndroidX.Work.WorkerParameters
-AndroidX.Work.WorkerParameters.BackgroundExecutor.get -> Java.Util.Concurrent.IExecutor?
-AndroidX.Work.WorkerParameters.ForegroundUpdater.get -> AndroidX.Work.IForegroundUpdater?
+AndroidX.Work.WorkerParameters.BackgroundExecutor.get -> Java.Util.Concurrent.IExecutor!
+AndroidX.Work.WorkerParameters.ForegroundUpdater.get -> AndroidX.Work.IForegroundUpdater!
 AndroidX.Work.WorkerParameters.Generation.get -> int
-AndroidX.Work.WorkerParameters.GetRuntimeExtras() -> AndroidX.Work.WorkerParameters.RuntimeExtras?
-AndroidX.Work.WorkerParameters.Id.get -> Java.Util.UUID?
-AndroidX.Work.WorkerParameters.InputData.get -> AndroidX.Work.Data?
+AndroidX.Work.WorkerParameters.GetRuntimeExtras() -> AndroidX.Work.WorkerParameters.RuntimeExtras!
+AndroidX.Work.WorkerParameters.Id.get -> Java.Util.UUID!
+AndroidX.Work.WorkerParameters.InputData.get -> AndroidX.Work.Data!
 AndroidX.Work.WorkerParameters.Network.get -> Android.Net.Network?
-AndroidX.Work.WorkerParameters.ProgressUpdater.get -> AndroidX.Work.IProgressUpdater?
+AndroidX.Work.WorkerParameters.ProgressUpdater.get -> AndroidX.Work.IProgressUpdater!
 AndroidX.Work.WorkerParameters.RunAttemptCount.get -> int
 AndroidX.Work.WorkerParameters.RuntimeExtras
 AndroidX.Work.WorkerParameters.RuntimeExtras.Network.get -> Android.Net.Network?
 AndroidX.Work.WorkerParameters.RuntimeExtras.Network.set -> void
 AndroidX.Work.WorkerParameters.RuntimeExtras.RuntimeExtras() -> void
 AndroidX.Work.WorkerParameters.RuntimeExtras.RuntimeExtras(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
-AndroidX.Work.WorkerParameters.RuntimeExtras.TriggeredContentAuthorities.get -> System.Collections.IList?
+AndroidX.Work.WorkerParameters.RuntimeExtras.TriggeredContentAuthorities.get -> System.Collections.IList!
 AndroidX.Work.WorkerParameters.RuntimeExtras.TriggeredContentAuthorities.set -> void
-AndroidX.Work.WorkerParameters.RuntimeExtras.TriggeredContentUris.get -> System.Collections.IList?
+AndroidX.Work.WorkerParameters.RuntimeExtras.TriggeredContentUris.get -> System.Collections.IList!
 AndroidX.Work.WorkerParameters.RuntimeExtras.TriggeredContentUris.set -> void
-AndroidX.Work.WorkerParameters.Tags.get -> System.Collections.Generic.ICollection<string!>?
-AndroidX.Work.WorkerParameters.TaskExecutor.get -> AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor?
-AndroidX.Work.WorkerParameters.TriggeredContentAuthorities.get -> System.Collections.Generic.IList<string!>?
-AndroidX.Work.WorkerParameters.TriggeredContentUris.get -> System.Collections.Generic.IList<Android.Net.Uri!>?
-AndroidX.Work.WorkerParameters.WorkerContext.get -> Kotlin.Coroutines.ICoroutineContext?
-AndroidX.Work.WorkerParameters.WorkerFactory.get -> AndroidX.Work.WorkerFactory?
-AndroidX.Work.WorkerParameters.WorkerParameters(Java.Util.UUID? id, AndroidX.Work.Data? inputData, System.Collections.Generic.ICollection<string!>? tags, AndroidX.Work.WorkerParameters.RuntimeExtras? runtimeExtras, int runAttemptCount, int generation, Java.Util.Concurrent.IExecutor? backgroundExecutor, Kotlin.Coroutines.ICoroutineContext? workerContext, AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor? workTaskExecutor, AndroidX.Work.WorkerFactory? workerFactory, AndroidX.Work.IProgressUpdater? progressUpdater, AndroidX.Work.IForegroundUpdater? foregroundUpdater) -> void
+AndroidX.Work.WorkerParameters.Tags.get -> System.Collections.Generic.ICollection<string!>!
+AndroidX.Work.WorkerParameters.TaskExecutor.get -> AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor!
+AndroidX.Work.WorkerParameters.TriggeredContentAuthorities.get -> System.Collections.Generic.IList<string!>!
+AndroidX.Work.WorkerParameters.TriggeredContentUris.get -> System.Collections.Generic.IList<Android.Net.Uri!>!
+AndroidX.Work.WorkerParameters.WorkerContext.get -> Kotlin.Coroutines.ICoroutineContext!
+AndroidX.Work.WorkerParameters.WorkerFactory.get -> AndroidX.Work.WorkerFactory!
+AndroidX.Work.WorkerParameters.WorkerParameters(Java.Util.UUID! id, AndroidX.Work.Data! inputData, System.Collections.Generic.ICollection<string!>! tags, AndroidX.Work.WorkerParameters.RuntimeExtras! runtimeExtras, int runAttemptCount, int generation, Java.Util.Concurrent.IExecutor! backgroundExecutor, Kotlin.Coroutines.ICoroutineContext! workerContext, AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor! workTaskExecutor, AndroidX.Work.WorkerFactory! workerFactory, AndroidX.Work.IProgressUpdater! progressUpdater, AndroidX.Work.IForegroundUpdater! foregroundUpdater) -> void
 AndroidX.Work.WorkerParametersExtensions
 abstract AndroidX.Work.CoroutineWorker.DoWork(Kotlin.Coroutines.IContinuation! p0) -> Java.Lang.Object?
 abstract AndroidX.Work.Impl.Constraints.Controllers.BaseConstraintController.HasConstraint(AndroidX.Work.Impl.Model.WorkSpec! workSpec) -> bool
@@ -1126,39 +1126,39 @@ abstract AndroidX.Work.Impl.Constraints.Trackers.ConstraintTracker.StartTracking
 abstract AndroidX.Work.Impl.Constraints.Trackers.ConstraintTracker.StopTracking() -> void
 abstract AndroidX.Work.InputMerger.Merge(System.Collections.Generic.IList<AndroidX.Work.Data!>! inputs) -> AndroidX.Work.Data!
 abstract AndroidX.Work.InputMergerFactory.CreateInputMerger(string! className) -> AndroidX.Work.InputMerger?
-abstract AndroidX.Work.ListenableWorker.Result.OutputData.get -> AndroidX.Work.Data?
-abstract AndroidX.Work.ListenableWorker.StartWork() -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.Logger.Debug(string? tag, string? message) -> void
-abstract AndroidX.Work.Logger.Debug(string? tag, string? message, Java.Lang.Throwable? throwable) -> void
-abstract AndroidX.Work.Logger.Error(string? tag, string? message) -> void
-abstract AndroidX.Work.Logger.Error(string? tag, string? message, Java.Lang.Throwable? throwable) -> void
-abstract AndroidX.Work.Logger.Info(string? tag, string? message) -> void
-abstract AndroidX.Work.Logger.Info(string? tag, string? message, Java.Lang.Throwable? throwable) -> void
-abstract AndroidX.Work.Logger.Verbose(string? tag, string? message) -> void
-abstract AndroidX.Work.Logger.Verbose(string? tag, string? message, Java.Lang.Throwable? throwable) -> void
-abstract AndroidX.Work.Logger.Warning(string? tag, string? message) -> void
-abstract AndroidX.Work.Logger.Warning(string? tag, string? message, Java.Lang.Throwable? throwable) -> void
+abstract AndroidX.Work.ListenableWorker.Result.OutputData.get -> AndroidX.Work.Data!
+abstract AndroidX.Work.ListenableWorker.StartWork() -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.Logger.Debug(string! tag, string! message) -> void
+abstract AndroidX.Work.Logger.Debug(string! tag, string! message, Java.Lang.Throwable! throwable) -> void
+abstract AndroidX.Work.Logger.Error(string! tag, string! message) -> void
+abstract AndroidX.Work.Logger.Error(string! tag, string! message, Java.Lang.Throwable! throwable) -> void
+abstract AndroidX.Work.Logger.Info(string! tag, string! message) -> void
+abstract AndroidX.Work.Logger.Info(string! tag, string! message, Java.Lang.Throwable! throwable) -> void
+abstract AndroidX.Work.Logger.Verbose(string! tag, string! message) -> void
+abstract AndroidX.Work.Logger.Verbose(string! tag, string! message, Java.Lang.Throwable! throwable) -> void
+abstract AndroidX.Work.Logger.Warning(string! tag, string! message) -> void
+abstract AndroidX.Work.Logger.Warning(string! tag, string! message, Java.Lang.Throwable! throwable) -> void
 abstract AndroidX.Work.MultiProcess.ListenableWorkerImplStub.GetForegroundInfoAsync(byte[]? request, AndroidX.Work.MultiProcess.IWorkManagerImplCallback? callback) -> void
 abstract AndroidX.Work.MultiProcess.ListenableWorkerImplStub.InterfaceVersion.get -> int
 abstract AndroidX.Work.MultiProcess.ListenableWorkerImplStub.Interrupt(byte[]? request, AndroidX.Work.MultiProcess.IWorkManagerImplCallback? callback) -> void
 abstract AndroidX.Work.MultiProcess.ListenableWorkerImplStub.StartWork(byte[]? request, AndroidX.Work.MultiProcess.IWorkManagerImplCallback? callback) -> void
-abstract AndroidX.Work.MultiProcess.RemoteWorkContinuation.CombineInternal(System.Collections.Generic.IList<AndroidX.Work.MultiProcess.RemoteWorkContinuation!>? continuations) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation?
-abstract AndroidX.Work.MultiProcess.RemoteWorkContinuation.Enqueue() -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.MultiProcess.RemoteWorkContinuation.Then(System.Collections.Generic.IList<AndroidX.Work.OneTimeWorkRequest!>? work) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.BeginUniqueWork(string? uniqueWorkName, AndroidX.Work.ExistingWorkPolicy? existingWorkPolicy, System.Collections.Generic.IList<AndroidX.Work.OneTimeWorkRequest!>? work) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.BeginWith(System.Collections.Generic.IList<AndroidX.Work.OneTimeWorkRequest!>? work) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.CancelAllWork() -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.CancelAllWorkByTag(string? tag) -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.CancelUniqueWork(string? uniqueWorkName) -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.CancelWorkById(Java.Util.UUID? id) -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.Enqueue(AndroidX.Work.WorkContinuation? continuation) -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.Enqueue(AndroidX.Work.WorkRequest? request) -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.Enqueue(System.Collections.Generic.IList<AndroidX.Work.WorkRequest!>? requests) -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.EnqueueUniquePeriodicWork(string? uniqueWorkName, AndroidX.Work.ExistingPeriodicWorkPolicy? existingPeriodicWorkPolicy, AndroidX.Work.PeriodicWorkRequest? periodicWork) -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.EnqueueUniqueWork(string? uniqueWorkName, AndroidX.Work.ExistingWorkPolicy? existingWorkPolicy, System.Collections.Generic.IList<AndroidX.Work.OneTimeWorkRequest!>? work) -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.GetWorkInfos(AndroidX.Work.WorkQuery? workQuery) -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.SetForegroundAsync(string? id, AndroidX.Work.ForegroundInfo? foregroundInfo) -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.MultiProcess.RemoteWorkManager.SetProgress(Java.Util.UUID? id, AndroidX.Work.Data? data) -> Google.Common.Util.Concurrent.IListenableFuture?
+abstract AndroidX.Work.MultiProcess.RemoteWorkContinuation.CombineInternal(System.Collections.Generic.IList<AndroidX.Work.MultiProcess.RemoteWorkContinuation!>! continuations) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation!
+abstract AndroidX.Work.MultiProcess.RemoteWorkContinuation.Enqueue() -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.MultiProcess.RemoteWorkContinuation.Then(System.Collections.Generic.IList<AndroidX.Work.OneTimeWorkRequest!>! work) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.BeginUniqueWork(string! uniqueWorkName, AndroidX.Work.ExistingWorkPolicy! existingWorkPolicy, System.Collections.Generic.IList<AndroidX.Work.OneTimeWorkRequest!>! work) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.BeginWith(System.Collections.Generic.IList<AndroidX.Work.OneTimeWorkRequest!>! work) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.CancelAllWork() -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.CancelAllWorkByTag(string! tag) -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.CancelUniqueWork(string! uniqueWorkName) -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.CancelWorkById(Java.Util.UUID! id) -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.Enqueue(AndroidX.Work.WorkContinuation! continuation) -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.Enqueue(AndroidX.Work.WorkRequest! request) -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.Enqueue(System.Collections.Generic.IList<AndroidX.Work.WorkRequest!>! requests) -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.EnqueueUniquePeriodicWork(string! uniqueWorkName, AndroidX.Work.ExistingPeriodicWorkPolicy! existingPeriodicWorkPolicy, AndroidX.Work.PeriodicWorkRequest! periodicWork) -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.EnqueueUniqueWork(string! uniqueWorkName, AndroidX.Work.ExistingWorkPolicy! existingWorkPolicy, System.Collections.Generic.IList<AndroidX.Work.OneTimeWorkRequest!>! work) -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.GetWorkInfos(AndroidX.Work.WorkQuery! workQuery) -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.SetForegroundAsync(string! id, AndroidX.Work.ForegroundInfo! foregroundInfo) -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.MultiProcess.RemoteWorkManager.SetProgress(Java.Util.UUID! id, AndroidX.Work.Data! data) -> Google.Common.Util.Concurrent.IListenableFuture!
 abstract AndroidX.Work.MultiProcess.WorkManagerImplCallbackStub.InterfaceVersion.get -> int
 abstract AndroidX.Work.MultiProcess.WorkManagerImplCallbackStub.OnFailure(string? error) -> void
 abstract AndroidX.Work.MultiProcess.WorkManagerImplCallbackStub.OnSuccess(byte[]? response) -> void
@@ -1173,11 +1173,11 @@ abstract AndroidX.Work.MultiProcess.WorkManagerImplStub.QueryWorkInfo(byte[]? re
 abstract AndroidX.Work.MultiProcess.WorkManagerImplStub.SetForegroundAsync(byte[]? request, AndroidX.Work.MultiProcess.IWorkManagerImplCallback? callback) -> void
 abstract AndroidX.Work.MultiProcess.WorkManagerImplStub.SetProgress(byte[]? request, AndroidX.Work.MultiProcess.IWorkManagerImplCallback? callback) -> void
 abstract AndroidX.Work.MultiProcess.WorkManagerImplStub.UpdateUniquePeriodicWorkRequest(string? name, byte[]? request, AndroidX.Work.MultiProcess.IWorkManagerImplCallback? callback) -> void
-abstract AndroidX.Work.WorkContinuation.CombineInternal(System.Collections.Generic.IList<AndroidX.Work.WorkContinuation!>? continuations) -> AndroidX.Work.WorkContinuation?
-abstract AndroidX.Work.WorkContinuation.Enqueue() -> AndroidX.Work.IOperation?
-abstract AndroidX.Work.WorkContinuation.Then(System.Collections.Generic.IList<AndroidX.Work.OneTimeWorkRequest!>? work) -> AndroidX.Work.WorkContinuation?
-abstract AndroidX.Work.WorkContinuation.WorkInfos.get -> Google.Common.Util.Concurrent.IListenableFuture?
-abstract AndroidX.Work.WorkContinuation.WorkInfosLiveData.get -> AndroidX.Lifecycle.LiveData?
+abstract AndroidX.Work.WorkContinuation.CombineInternal(System.Collections.Generic.IList<AndroidX.Work.WorkContinuation!>! continuations) -> AndroidX.Work.WorkContinuation!
+abstract AndroidX.Work.WorkContinuation.Enqueue() -> AndroidX.Work.IOperation!
+abstract AndroidX.Work.WorkContinuation.Then(System.Collections.Generic.IList<AndroidX.Work.OneTimeWorkRequest!>! work) -> AndroidX.Work.WorkContinuation!
+abstract AndroidX.Work.WorkContinuation.WorkInfos.get -> Google.Common.Util.Concurrent.IListenableFuture!
+abstract AndroidX.Work.WorkContinuation.WorkInfosLiveData.get -> AndroidX.Lifecycle.LiveData!
 abstract AndroidX.Work.WorkManager.BeginUniqueWork(string! uniqueWorkName, AndroidX.Work.ExistingWorkPolicy! existingWorkPolicy, System.Collections.Generic.IList<AndroidX.Work.OneTimeWorkRequest!>! requests) -> AndroidX.Work.WorkContinuation!
 abstract AndroidX.Work.WorkManager.BeginWith(System.Collections.Generic.IList<AndroidX.Work.OneTimeWorkRequest!>! requests) -> AndroidX.Work.WorkContinuation!
 abstract AndroidX.Work.WorkManager.CancelAllWork() -> AndroidX.Work.IOperation!
@@ -1303,8 +1303,8 @@ override AndroidX.Work.Impl.Background.SystemJob.SystemJobScheduler.JniPeerMembe
 override AndroidX.Work.Impl.Background.SystemJob.SystemJobScheduler.ThresholdClass.get -> nint
 override AndroidX.Work.Impl.Background.SystemJob.SystemJobScheduler.ThresholdType.get -> System.Type!
 override AndroidX.Work.Impl.Background.SystemJob.SystemJobService.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Work.Impl.Background.SystemJob.SystemJobService.OnStartJob(Android.App.Job.JobParameters? params) -> bool
-override AndroidX.Work.Impl.Background.SystemJob.SystemJobService.OnStopJob(Android.App.Job.JobParameters? params) -> bool
+override AndroidX.Work.Impl.Background.SystemJob.SystemJobService.OnStartJob(Android.App.Job.JobParameters! params) -> bool
+override AndroidX.Work.Impl.Background.SystemJob.SystemJobService.OnStopJob(Android.App.Job.JobParameters! params) -> bool
 override AndroidX.Work.Impl.Background.SystemJob.SystemJobService.ThresholdClass.get -> nint
 override AndroidX.Work.Impl.Background.SystemJob.SystemJobService.ThresholdType.get -> System.Type!
 override AndroidX.Work.Impl.Constraints.ConstraintsState.ConstraintsMet.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -1361,7 +1361,7 @@ override AndroidX.Work.Impl.Constraints.Trackers.Trackers.JniPeerMembers.get -> 
 override AndroidX.Work.Impl.Constraints.WorkConstraintsTracker.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Work.Impl.Constraints.WorkConstraintsTrackerKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Work.Impl.Diagnostics.DiagnosticsReceiver.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Work.Impl.Diagnostics.DiagnosticsReceiver.OnReceive(Android.Content.Context? context, Android.Content.Intent? intent) -> void
+override AndroidX.Work.Impl.Diagnostics.DiagnosticsReceiver.OnReceive(Android.Content.Context! context, Android.Content.Intent? intent) -> void
 override AndroidX.Work.Impl.Diagnostics.DiagnosticsReceiver.ThresholdClass.get -> nint
 override AndroidX.Work.Impl.Diagnostics.DiagnosticsReceiver.ThresholdType.get -> System.Type!
 override AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -1412,7 +1412,7 @@ override AndroidX.Work.Impl.Utils.EnqueueRunnable.JniPeerMembers.get -> Java.Int
 override AndroidX.Work.Impl.Utils.EnqueueRunnable.WhenMappings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Work.Impl.Utils.EnqueueUtilsKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Work.Impl.Utils.ForceStopRunnable.BroadcastReceiver.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Work.Impl.Utils.ForceStopRunnable.BroadcastReceiver.OnReceive(Android.Content.Context? context, Android.Content.Intent? intent) -> void
+override AndroidX.Work.Impl.Utils.ForceStopRunnable.BroadcastReceiver.OnReceive(Android.Content.Context! context, Android.Content.Intent? intent) -> void
 override AndroidX.Work.Impl.Utils.ForceStopRunnable.BroadcastReceiver.ThresholdClass.get -> nint
 override AndroidX.Work.Impl.Utils.ForceStopRunnable.BroadcastReceiver.ThresholdType.get -> System.Type!
 override AndroidX.Work.Impl.Utils.ForceStopRunnable.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -1479,30 +1479,30 @@ override AndroidX.Work.InputMergerKt.JniPeerMembers.get -> Java.Interop.JniPeerM
 override AndroidX.Work.ListenableFutureKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Work.ListenableWorker.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Work.ListenableWorker.Result.Failure.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Work.ListenableWorker.Result.Failure.OutputData.get -> AndroidX.Work.Data?
+override AndroidX.Work.ListenableWorker.Result.Failure.OutputData.get -> AndroidX.Work.Data!
 override AndroidX.Work.ListenableWorker.Result.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Work.ListenableWorker.Result.Retry.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Work.ListenableWorker.Result.Retry.OutputData.get -> AndroidX.Work.Data?
+override AndroidX.Work.ListenableWorker.Result.Retry.OutputData.get -> AndroidX.Work.Data!
 override AndroidX.Work.ListenableWorker.Result.Success.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Work.ListenableWorker.Result.Success.OutputData.get -> AndroidX.Work.Data?
+override AndroidX.Work.ListenableWorker.Result.Success.OutputData.get -> AndroidX.Work.Data!
 override AndroidX.Work.ListenableWorker.Result.ThresholdClass.get -> nint
 override AndroidX.Work.ListenableWorker.Result.ThresholdType.get -> System.Type!
 override AndroidX.Work.ListenableWorker.ThresholdClass.get -> nint
 override AndroidX.Work.ListenableWorker.ThresholdType.get -> System.Type!
 override AndroidX.Work.Logger.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Work.Logger.LogcatLogger.Debug(string? tag, string? message) -> void
-override AndroidX.Work.Logger.LogcatLogger.Debug(string? tag, string? message, Java.Lang.Throwable? throwable) -> void
-override AndroidX.Work.Logger.LogcatLogger.Error(string? tag, string? message) -> void
-override AndroidX.Work.Logger.LogcatLogger.Error(string? tag, string? message, Java.Lang.Throwable? throwable) -> void
-override AndroidX.Work.Logger.LogcatLogger.Info(string? tag, string? message) -> void
-override AndroidX.Work.Logger.LogcatLogger.Info(string? tag, string? message, Java.Lang.Throwable? throwable) -> void
+override AndroidX.Work.Logger.LogcatLogger.Debug(string! tag, string! message) -> void
+override AndroidX.Work.Logger.LogcatLogger.Debug(string! tag, string! message, Java.Lang.Throwable! throwable) -> void
+override AndroidX.Work.Logger.LogcatLogger.Error(string! tag, string! message) -> void
+override AndroidX.Work.Logger.LogcatLogger.Error(string! tag, string! message, Java.Lang.Throwable! throwable) -> void
+override AndroidX.Work.Logger.LogcatLogger.Info(string! tag, string! message) -> void
+override AndroidX.Work.Logger.LogcatLogger.Info(string! tag, string! message, Java.Lang.Throwable! throwable) -> void
 override AndroidX.Work.Logger.LogcatLogger.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Work.Logger.LogcatLogger.ThresholdClass.get -> nint
 override AndroidX.Work.Logger.LogcatLogger.ThresholdType.get -> System.Type!
-override AndroidX.Work.Logger.LogcatLogger.Verbose(string? tag, string? message) -> void
-override AndroidX.Work.Logger.LogcatLogger.Verbose(string? tag, string? message, Java.Lang.Throwable? throwable) -> void
-override AndroidX.Work.Logger.LogcatLogger.Warning(string? tag, string? message) -> void
-override AndroidX.Work.Logger.LogcatLogger.Warning(string? tag, string? message, Java.Lang.Throwable? throwable) -> void
+override AndroidX.Work.Logger.LogcatLogger.Verbose(string! tag, string! message) -> void
+override AndroidX.Work.Logger.LogcatLogger.Verbose(string! tag, string! message, Java.Lang.Throwable! throwable) -> void
+override AndroidX.Work.Logger.LogcatLogger.Warning(string! tag, string! message) -> void
+override AndroidX.Work.Logger.LogcatLogger.Warning(string! tag, string! message, Java.Lang.Throwable! throwable) -> void
 override AndroidX.Work.Logger.ThresholdClass.get -> nint
 override AndroidX.Work.Logger.ThresholdType.get -> System.Type!
 override AndroidX.Work.LoggerExtKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -1629,16 +1629,16 @@ static AndroidX.Work.ExistingWorkPolicy.Values() -> AndroidX.Work.ExistingWorkPo
 static AndroidX.Work.Impl.Background.SystemJob.JobSchedulerExtKt.GetSafePendingJobs(Android.App.Job.JobScheduler! obj) -> System.Collections.Generic.IList<Android.App.Job.JobInfo!>?
 static AndroidX.Work.Impl.Background.SystemJob.JobSchedulerExtKt.GetWmJobScheduler(Android.Content.Context! obj) -> Android.App.Job.JobScheduler!
 static AndroidX.Work.Impl.Background.SystemJob.SystemJobInfoConverterExtKt.SetRequiredNetworkRequest(Android.App.Job.JobInfo.Builder! builder, Android.Net.NetworkRequest? networkRequest) -> void
-static AndroidX.Work.Impl.Background.SystemJob.SystemJobScheduler.CancelAllInAllNamespaces(Android.Content.Context? context) -> void
+static AndroidX.Work.Impl.Background.SystemJob.SystemJobScheduler.CancelAllInAllNamespaces(Android.Content.Context! context) -> void
 static AndroidX.Work.Impl.Constraints.ConstraintsState.ConstraintsMet.Instance.get -> AndroidX.Work.Impl.Constraints.ConstraintsState.ConstraintsMet!
 static AndroidX.Work.Impl.Constraints.Trackers.NetworkStateTrackerKt.IsActiveNetworkValidated(Android.Net.ConnectivityManager! obj) -> bool
 static AndroidX.Work.Impl.Constraints.Trackers.NetworkStateTrackerKt.NetworkStateTracker(Android.Content.Context! context, AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor! taskExecutor) -> AndroidX.Work.Impl.Constraints.Trackers.ConstraintTracker!
 static AndroidX.Work.Impl.Constraints.WorkConstraintsTrackerKt.Listen(AndroidX.Work.Impl.Constraints.WorkConstraintsTracker! obj, AndroidX.Work.Impl.Model.WorkSpec! spec, Xamarin.KotlinX.Coroutines.CoroutineDispatcher! dispatcher, AndroidX.Work.Impl.Constraints.IOnConstraintsStateChangedListener! listener) -> Xamarin.KotlinX.Coroutines.IJob!
 static AndroidX.Work.Impl.Constraints.WorkConstraintsTrackerKt.NetworkRequestConstraintController(Android.Content.Context! context) -> AndroidX.Work.Impl.Constraints.NetworkRequestConstraintController!
-static AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.CreateCancelWorkIntent(Android.Content.Context? context, string? workSpecId) -> Android.Content.Intent?
-static AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.CreateNotifyIntent(Android.Content.Context? context, AndroidX.Work.Impl.Model.WorkGenerationalId? id, AndroidX.Work.ForegroundInfo? info) -> Android.Content.Intent?
-static AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.CreateStartForegroundIntent(Android.Content.Context? context, AndroidX.Work.Impl.Model.WorkGenerationalId? id, AndroidX.Work.ForegroundInfo? info) -> Android.Content.Intent?
-static AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.CreateStopForegroundIntent(Android.Content.Context? context) -> Android.Content.Intent?
+static AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.CreateCancelWorkIntent(Android.Content.Context! context, string! workSpecId) -> Android.Content.Intent!
+static AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.CreateNotifyIntent(Android.Content.Context! context, AndroidX.Work.Impl.Model.WorkGenerationalId! id, AndroidX.Work.ForegroundInfo! info) -> Android.Content.Intent!
+static AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.CreateStartForegroundIntent(Android.Content.Context! context, AndroidX.Work.Impl.Model.WorkGenerationalId! id, AndroidX.Work.ForegroundInfo! info) -> Android.Content.Intent!
+static AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.CreateStopForegroundIntent(Android.Content.Context! context) -> Android.Content.Intent!
 static AndroidX.Work.Impl.Foreground.SystemForegroundService.Instance.get -> AndroidX.Work.Impl.Foreground.SystemForegroundService?
 static AndroidX.Work.Impl.Model.DependencyDaoKt.GetAllDependentWork(AndroidX.Work.Impl.Model.IDependencyDao! obj, string! id) -> System.Collections.Generic.IList<string!>!
 static AndroidX.Work.Impl.Model.RawWorkInfoDaoKt.GetWorkInfoPojosFlow(AndroidX.Work.Impl.Model.IRawWorkInfoDao! obj, Xamarin.KotlinX.Coroutines.CoroutineDispatcher! dispatcher, AndroidX.Sqlite.Db.ISupportSQLiteQuery! query) -> Xamarin.KotlinX.Coroutines.Flow.IFlow!
@@ -1667,7 +1667,7 @@ static AndroidX.Work.Impl.Model.WorkTypeConverters.StateToInt(AndroidX.Work.Work
 static AndroidX.Work.Impl.Utils.EnqueueRunnable.Instance.get -> AndroidX.Work.Impl.Utils.EnqueueRunnable!
 static AndroidX.Work.Impl.Utils.EnqueueUtilsKt.TryDelegateRemoteListenableWorker(AndroidX.Work.Impl.Model.WorkSpec! workSpec) -> AndroidX.Work.Impl.Model.WorkSpec!
 static AndroidX.Work.Impl.Utils.Futures.SettableFuture.Create() -> AndroidX.Work.Impl.Utils.Futures.SettableFuture?
-static AndroidX.Work.Impl.Utils.LiveDataUtils.DedupedMappedLiveDataFor(AndroidX.Lifecycle.LiveData? inputLiveData, AndroidX.Arch.Core.Util.IFunction? mappingMethod, AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor? workTaskExecutor) -> AndroidX.Lifecycle.LiveData?
+static AndroidX.Work.Impl.Utils.LiveDataUtils.DedupedMappedLiveDataFor(AndroidX.Lifecycle.LiveData! inputLiveData, AndroidX.Arch.Core.Util.IFunction! mappingMethod, AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor! workTaskExecutor) -> AndroidX.Lifecycle.LiveData!
 static AndroidX.Work.Impl.Utils.NetworkRequest28.CreateNetworkRequest(int[]! capabilities, int[]! transports) -> Android.Net.NetworkRequest!
 static AndroidX.Work.Impl.Utils.NetworkRequest28.Instance.get -> AndroidX.Work.Impl.Utils.NetworkRequest28!
 static AndroidX.Work.Impl.Utils.NetworkRequestCompatKt.GetCapabilitiesCompat(Android.Net.NetworkRequest! obj) -> int[]!
@@ -1675,26 +1675,26 @@ static AndroidX.Work.Impl.Utils.NetworkRequestCompatKt.GetTransportTypesCompat(A
 static AndroidX.Work.Impl.Utils.NetworkTypeCompatKt.ToNetworkRequest(AndroidX.Work.NetworkType! obj) -> Android.Net.NetworkRequest?
 static AndroidX.Work.Impl.Utils.PackageManagerHelper.SetReceiverEnabled(Android.Content.Context! context, Java.Lang.Class! klazz, bool enabled) -> void
 static AndroidX.Work.Impl.Utils.PackageManagerHelper.SetServiceEnabled(Android.Content.Context! context, Java.Lang.Class! klazz, bool enabled) -> void
-static AndroidX.Work.Impl.Utils.PreferenceUtils.MigrateLegacyPreferences(Android.Content.Context? context, AndroidX.Sqlite.Db.ISupportSQLiteDatabase? sqLiteDatabase) -> void
+static AndroidX.Work.Impl.Utils.PreferenceUtils.MigrateLegacyPreferences(Android.Content.Context! context, AndroidX.Sqlite.Db.ISupportSQLiteDatabase! sqLiteDatabase) -> void
 static AndroidX.Work.Impl.Utils.ProcessUtils.IsDefaultProcess(Android.Content.Context! context, AndroidX.Work.Configuration! configuration) -> bool
 static AndroidX.Work.Impl.Utils.RawQueries.ToRawQuery(AndroidX.Work.WorkQuery! obj) -> AndroidX.Sqlite.Db.ISupportSQLiteQuery!
 static AndroidX.Work.Impl.Utils.WakeLocks.CheckWakeLocks() -> void
 static AndroidX.Work.Impl.Utils.WorkForegroundKt.WorkForeground(Android.Content.Context! context, AndroidX.Work.Impl.Model.WorkSpec! spec, AndroidX.Work.ListenableWorker! worker, AndroidX.Work.IForegroundUpdater! foregroundUpdater, AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor! taskExecutor, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
 static AndroidX.Work.Impl.Utils.WorkerExceptionUtilsKt.SafeAccept(AndroidX.Core.Util.IConsumer! obj, AndroidX.Work.WorkerExceptionInfo! info, string! tag) -> void
-static AndroidX.Work.ListenableWorker.Result.InvokeFailure() -> AndroidX.Work.ListenableWorker.Result?
-static AndroidX.Work.ListenableWorker.Result.InvokeFailure(AndroidX.Work.Data? outputData) -> AndroidX.Work.ListenableWorker.Result?
-static AndroidX.Work.ListenableWorker.Result.InvokeRetry() -> AndroidX.Work.ListenableWorker.Result?
-static AndroidX.Work.ListenableWorker.Result.InvokeSuccess() -> AndroidX.Work.ListenableWorker.Result?
-static AndroidX.Work.ListenableWorker.Result.InvokeSuccess(AndroidX.Work.Data? outputData) -> AndroidX.Work.ListenableWorker.Result?
-static AndroidX.Work.Logger.Get() -> AndroidX.Work.Logger?
-static AndroidX.Work.Logger.SetLogger(AndroidX.Work.Logger? logger) -> void
-static AndroidX.Work.Logger.TagWithPrefix(string? tag) -> string?
+static AndroidX.Work.ListenableWorker.Result.InvokeFailure() -> AndroidX.Work.ListenableWorker.Result!
+static AndroidX.Work.ListenableWorker.Result.InvokeFailure(AndroidX.Work.Data! outputData) -> AndroidX.Work.ListenableWorker.Result!
+static AndroidX.Work.ListenableWorker.Result.InvokeRetry() -> AndroidX.Work.ListenableWorker.Result!
+static AndroidX.Work.ListenableWorker.Result.InvokeSuccess() -> AndroidX.Work.ListenableWorker.Result!
+static AndroidX.Work.ListenableWorker.Result.InvokeSuccess(AndroidX.Work.Data! outputData) -> AndroidX.Work.ListenableWorker.Result!
+static AndroidX.Work.Logger.Get() -> AndroidX.Work.Logger!
+static AndroidX.Work.Logger.SetLogger(AndroidX.Work.Logger! logger) -> void
+static AndroidX.Work.Logger.TagWithPrefix(string! tag) -> string!
 static AndroidX.Work.MultiProcess.ListenableWorkerImpl.Descriptor.get -> string?
 static AndroidX.Work.MultiProcess.ListenableWorkerImplDefault.InterfaceConsts.Descriptor.get -> string?
 static AndroidX.Work.MultiProcess.ListenableWorkerImplStub.AsInterface(Android.OS.IBinder? obj) -> AndroidX.Work.MultiProcess.IListenableWorkerImpl?
 static AndroidX.Work.MultiProcess.ListenableWorkerImplStub.InterfaceConsts.Descriptor.get -> string?
-static AndroidX.Work.MultiProcess.RemoteWorkContinuation.Combine(System.Collections.Generic.IList<AndroidX.Work.MultiProcess.RemoteWorkContinuation!>? continuations) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation?
-static AndroidX.Work.MultiProcess.RemoteWorkManager.GetInstance(Android.Content.Context? context) -> AndroidX.Work.MultiProcess.RemoteWorkManager?
+static AndroidX.Work.MultiProcess.RemoteWorkContinuation.Combine(System.Collections.Generic.IList<AndroidX.Work.MultiProcess.RemoteWorkContinuation!>! continuations) -> AndroidX.Work.MultiProcess.RemoteWorkContinuation!
+static AndroidX.Work.MultiProcess.RemoteWorkManager.GetInstance(Android.Content.Context! context) -> AndroidX.Work.MultiProcess.RemoteWorkManager!
 static AndroidX.Work.MultiProcess.WorkManagerImpl.Descriptor.get -> string?
 static AndroidX.Work.MultiProcess.WorkManagerImplCallback.Descriptor.get -> string?
 static AndroidX.Work.MultiProcess.WorkManagerImplCallbackDefault.InterfaceConsts.Descriptor.get -> string?
@@ -1730,7 +1730,7 @@ static AndroidX.Work.PeriodicWorkRequest.Builder.From<TWorker>(System.TimeSpan r
 static AndroidX.Work.PeriodicWorkRequest.Builder.From<TWorker>(System.TimeSpan repeatInterval, System.TimeSpan flexInterval) -> AndroidX.Work.PeriodicWorkRequest.Builder!
 static AndroidX.Work.PeriodicWorkRequest.Builder.From<TWorker>(long repeatInterval, Java.Util.Concurrent.TimeUnit! repeatIntervalTimeUnit) -> AndroidX.Work.PeriodicWorkRequest.Builder!
 static AndroidX.Work.PeriodicWorkRequest.Builder.From<TWorker>(long repeatInterval, Java.Util.Concurrent.TimeUnit! repeatIntervalTimeUnit, long flexInterval, Java.Util.Concurrent.TimeUnit! flexIntervalTimeUnit) -> AndroidX.Work.PeriodicWorkRequest.Builder!
-static AndroidX.Work.WorkContinuation.Combine(System.Collections.Generic.IList<AndroidX.Work.WorkContinuation!>? continuations) -> AndroidX.Work.WorkContinuation?
+static AndroidX.Work.WorkContinuation.Combine(System.Collections.Generic.IList<AndroidX.Work.WorkContinuation!>! continuations) -> AndroidX.Work.WorkContinuation!
 static AndroidX.Work.WorkInfo.State.Blocked.get -> AndroidX.Work.WorkInfo.State?
 static AndroidX.Work.WorkInfo.State.Cancelled.get -> AndroidX.Work.WorkInfo.State?
 static AndroidX.Work.WorkInfo.State.Enqueued.get -> AndroidX.Work.WorkInfo.State?
@@ -1772,27 +1772,27 @@ virtual AndroidX.Work.ExecutionEventOnExceptionHandler.Invoke(Java.Lang.Throwabl
 virtual AndroidX.Work.ExecutionEventOnFinishedHandler.Invoke(AndroidX.Work.ListenableWorker.Result! result, AndroidX.Work.WorkInfo! workInfo, Kotlin.Coroutines.IContinuation! p2) -> Java.Lang.Object?
 virtual AndroidX.Work.ExecutionEventOnStartedHandler.Invoke(AndroidX.Work.WorkInfo! workInfo, Kotlin.Coroutines.IContinuation! p1) -> Java.Lang.Object?
 virtual AndroidX.Work.ExecutionEventOnStoppedHandler.Invoke(int stopReason, AndroidX.Work.WorkInfo! workInfo, Kotlin.Coroutines.IContinuation! p2) -> Java.Lang.Object?
-virtual AndroidX.Work.Impl.Background.Greedy.DelayedWorkTracker.Schedule(AndroidX.Work.Impl.Model.WorkSpec? workSpec, long nextRunTime) -> void
-virtual AndroidX.Work.Impl.Background.Greedy.DelayedWorkTracker.Unschedule(string? workSpecId) -> void
-virtual AndroidX.Work.Impl.Background.Greedy.GreedyScheduler.Cancel(string? workSpecId) -> void
+virtual AndroidX.Work.Impl.Background.Greedy.DelayedWorkTracker.Schedule(AndroidX.Work.Impl.Model.WorkSpec! workSpec, long nextRunTime) -> void
+virtual AndroidX.Work.Impl.Background.Greedy.DelayedWorkTracker.Unschedule(string! workSpecId) -> void
+virtual AndroidX.Work.Impl.Background.Greedy.GreedyScheduler.Cancel(string! workSpecId) -> void
 virtual AndroidX.Work.Impl.Background.Greedy.GreedyScheduler.HasLimitedSchedulingSlots.get -> bool
-virtual AndroidX.Work.Impl.Background.Greedy.GreedyScheduler.OnConstraintsStateChanged(AndroidX.Work.Impl.Model.WorkSpec? workSpec, AndroidX.Work.Impl.Constraints.ConstraintsState? state) -> void
-virtual AndroidX.Work.Impl.Background.Greedy.GreedyScheduler.OnExecuted(AndroidX.Work.Impl.Model.WorkGenerationalId? id, bool needsReschedule) -> void
-virtual AndroidX.Work.Impl.Background.Greedy.GreedyScheduler.Schedule(params AndroidX.Work.Impl.Model.WorkSpec![]? workSpecs) -> void
-virtual AndroidX.Work.Impl.Background.Greedy.GreedyScheduler.SetDelayedWorkTracker(AndroidX.Work.Impl.Background.Greedy.DelayedWorkTracker? delayedWorkTracker) -> void
-virtual AndroidX.Work.Impl.Background.SystemJob.SystemJobScheduler.Cancel(string? workSpecId) -> void
+virtual AndroidX.Work.Impl.Background.Greedy.GreedyScheduler.OnConstraintsStateChanged(AndroidX.Work.Impl.Model.WorkSpec! workSpec, AndroidX.Work.Impl.Constraints.ConstraintsState! state) -> void
+virtual AndroidX.Work.Impl.Background.Greedy.GreedyScheduler.OnExecuted(AndroidX.Work.Impl.Model.WorkGenerationalId! id, bool needsReschedule) -> void
+virtual AndroidX.Work.Impl.Background.Greedy.GreedyScheduler.Schedule(params AndroidX.Work.Impl.Model.WorkSpec![]! workSpecs) -> void
+virtual AndroidX.Work.Impl.Background.Greedy.GreedyScheduler.SetDelayedWorkTracker(AndroidX.Work.Impl.Background.Greedy.DelayedWorkTracker! delayedWorkTracker) -> void
+virtual AndroidX.Work.Impl.Background.SystemJob.SystemJobScheduler.Cancel(string! workSpecId) -> void
 virtual AndroidX.Work.Impl.Background.SystemJob.SystemJobScheduler.HasLimitedSchedulingSlots.get -> bool
-virtual AndroidX.Work.Impl.Background.SystemJob.SystemJobScheduler.Schedule(params AndroidX.Work.Impl.Model.WorkSpec![]? workSpecs) -> void
-virtual AndroidX.Work.Impl.Background.SystemJob.SystemJobScheduler.ScheduleInternal(AndroidX.Work.Impl.Model.WorkSpec? workSpec, int jobId) -> void
-virtual AndroidX.Work.Impl.Background.SystemJob.SystemJobService.OnExecuted(AndroidX.Work.Impl.Model.WorkGenerationalId? id, bool needsReschedule) -> void
+virtual AndroidX.Work.Impl.Background.SystemJob.SystemJobScheduler.Schedule(params AndroidX.Work.Impl.Model.WorkSpec![]! workSpecs) -> void
+virtual AndroidX.Work.Impl.Background.SystemJob.SystemJobScheduler.ScheduleInternal(AndroidX.Work.Impl.Model.WorkSpec! workSpec, int jobId) -> void
+virtual AndroidX.Work.Impl.Background.SystemJob.SystemJobService.OnExecuted(AndroidX.Work.Impl.Model.WorkGenerationalId! id, bool needsReschedule) -> void
 virtual AndroidX.Work.Impl.Constraints.Controllers.BaseConstraintController.IsConstrained(Java.Lang.Object? value) -> bool
 virtual AndroidX.Work.Impl.Constraints.Controllers.BaseConstraintController.IsCurrentlyConstrained(AndroidX.Work.Impl.Model.WorkSpec! workSpec) -> bool
 virtual AndroidX.Work.Impl.Constraints.Controllers.BaseConstraintController.Track(AndroidX.Work.Constraints! constraints) -> Xamarin.KotlinX.Coroutines.Flow.IFlow!
-virtual AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.OnConstraintsStateChanged(AndroidX.Work.Impl.Model.WorkSpec? workSpec, AndroidX.Work.Impl.Constraints.ConstraintsState? state) -> void
-virtual AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.OnExecuted(AndroidX.Work.Impl.Model.WorkGenerationalId? id, bool needsReschedule) -> void
+virtual AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.OnConstraintsStateChanged(AndroidX.Work.Impl.Model.WorkSpec! workSpec, AndroidX.Work.Impl.Constraints.ConstraintsState! state) -> void
+virtual AndroidX.Work.Impl.Foreground.SystemForegroundDispatcher.OnExecuted(AndroidX.Work.Impl.Model.WorkGenerationalId! id, bool needsReschedule) -> void
 virtual AndroidX.Work.Impl.Foreground.SystemForegroundService.CancelNotification(int notificationId) -> void
-virtual AndroidX.Work.Impl.Foreground.SystemForegroundService.Notify(int notificationId, Android.App.Notification? notification) -> void
-virtual AndroidX.Work.Impl.Foreground.SystemForegroundService.StartForeground(int notificationId, int notificationType, Android.App.Notification? notification) -> void
+virtual AndroidX.Work.Impl.Foreground.SystemForegroundService.Notify(int notificationId, Android.App.Notification! notification) -> void
+virtual AndroidX.Work.Impl.Foreground.SystemForegroundService.StartForeground(int notificationId, int notificationType, Android.App.Notification! notification) -> void
 virtual AndroidX.Work.Impl.Foreground.SystemForegroundService.Stop(int startId) -> void
 virtual AndroidX.Work.Impl.Utils.ForceStopRunnable.CleanUp() -> bool
 virtual AndroidX.Work.Impl.Utils.ForceStopRunnable.InvokeForceStopRunnable() -> void
@@ -1809,33 +1809,33 @@ virtual AndroidX.Work.Impl.Utils.Futures.AbstractFuture.SetException(Java.Lang.T
 virtual AndroidX.Work.Impl.Utils.Futures.AbstractFuture.SetFuture(Google.Common.Util.Concurrent.IListenableFuture? future) -> bool
 virtual AndroidX.Work.Impl.Utils.PreferenceUtils.LastCancelAllTimeMillis.get -> long
 virtual AndroidX.Work.Impl.Utils.PreferenceUtils.LastCancelAllTimeMillis.set -> void
-virtual AndroidX.Work.Impl.Utils.PreferenceUtils.LastCancelAllTimeMillisLiveData.get -> AndroidX.Lifecycle.LiveData?
+virtual AndroidX.Work.Impl.Utils.PreferenceUtils.LastCancelAllTimeMillisLiveData.get -> AndroidX.Lifecycle.LiveData!
 virtual AndroidX.Work.Impl.Utils.PreferenceUtils.LastForceStopEventMillis.get -> long
 virtual AndroidX.Work.Impl.Utils.PreferenceUtils.LastForceStopEventMillis.set -> void
 virtual AndroidX.Work.Impl.Utils.PreferenceUtils.NeedsReschedule.get -> bool
 virtual AndroidX.Work.Impl.Utils.PreferenceUtils.NeedsReschedule.set -> void
-virtual AndroidX.Work.Impl.Utils.SerialExecutorImpl.DelegatedExecutor.get -> Java.Util.Concurrent.IExecutor?
-virtual AndroidX.Work.Impl.Utils.SerialExecutorImpl.Execute(Java.Lang.IRunnable? command) -> void
+virtual AndroidX.Work.Impl.Utils.SerialExecutorImpl.DelegatedExecutor.get -> Java.Util.Concurrent.IExecutor!
+virtual AndroidX.Work.Impl.Utils.SerialExecutorImpl.Execute(Java.Lang.IRunnable! command) -> void
 virtual AndroidX.Work.Impl.Utils.SerialExecutorImpl.HasPendingTasks.get -> bool
-virtual AndroidX.Work.Impl.Utils.SynchronousExecutor.Execute(Java.Lang.IRunnable? command) -> void
-virtual AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.CoroutineScope.get -> Xamarin.KotlinX.Coroutines.ICoroutineScope?
-virtual AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.EventListenerDispatcher.get -> Xamarin.KotlinX.Coroutines.CoroutineDispatcher?
-virtual AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.MainThreadExecutor.get -> Java.Util.Concurrent.IExecutor?
-virtual AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.SerialTaskExecutor.get -> AndroidX.Work.Impl.Utils.TaskExecutor.ISerialExecutor?
-virtual AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.TaskCoroutineDispatcher.get -> Xamarin.KotlinX.Coroutines.CoroutineDispatcher?
-virtual AndroidX.Work.Impl.Utils.WorkForegroundUpdater.SetForegroundAsync(Android.Content.Context? context, Java.Util.UUID? id, AndroidX.Work.ForegroundInfo? foregroundInfo) -> Google.Common.Util.Concurrent.IListenableFuture?
-virtual AndroidX.Work.Impl.Utils.WorkProgressUpdater.UpdateProgress(Android.Content.Context? context, Java.Util.UUID? id, AndroidX.Work.Data? data) -> Google.Common.Util.Concurrent.IListenableFuture?
-virtual AndroidX.Work.Impl.Utils.WorkTimer.Listeners.get -> System.Collections.Generic.IDictionary<AndroidX.Work.Impl.Model.WorkGenerationalId!, AndroidX.Work.Impl.Utils.WorkTimer.ITimeLimitExceededListener!>?
-virtual AndroidX.Work.Impl.Utils.WorkTimer.StartTimer(AndroidX.Work.Impl.Model.WorkGenerationalId? id, long processingTimeMillis, AndroidX.Work.Impl.Utils.WorkTimer.ITimeLimitExceededListener? listener) -> void
-virtual AndroidX.Work.Impl.Utils.WorkTimer.StopTimer(AndroidX.Work.Impl.Model.WorkGenerationalId? id) -> void
-virtual AndroidX.Work.Impl.Utils.WorkTimer.TimerMap.get -> System.Collections.Generic.IDictionary<AndroidX.Work.Impl.Model.WorkGenerationalId!, AndroidX.Work.Impl.Utils.WorkTimer.WorkTimerRunnable!>?
+virtual AndroidX.Work.Impl.Utils.SynchronousExecutor.Execute(Java.Lang.IRunnable! command) -> void
+virtual AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.CoroutineScope.get -> Xamarin.KotlinX.Coroutines.ICoroutineScope!
+virtual AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.EventListenerDispatcher.get -> Xamarin.KotlinX.Coroutines.CoroutineDispatcher!
+virtual AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.MainThreadExecutor.get -> Java.Util.Concurrent.IExecutor!
+virtual AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.SerialTaskExecutor.get -> AndroidX.Work.Impl.Utils.TaskExecutor.ISerialExecutor!
+virtual AndroidX.Work.Impl.Utils.TaskExecutor.WorkManagerTaskExecutor.TaskCoroutineDispatcher.get -> Xamarin.KotlinX.Coroutines.CoroutineDispatcher!
+virtual AndroidX.Work.Impl.Utils.WorkForegroundUpdater.SetForegroundAsync(Android.Content.Context! context, Java.Util.UUID! id, AndroidX.Work.ForegroundInfo! foregroundInfo) -> Google.Common.Util.Concurrent.IListenableFuture!
+virtual AndroidX.Work.Impl.Utils.WorkProgressUpdater.UpdateProgress(Android.Content.Context! context, Java.Util.UUID! id, AndroidX.Work.Data! data) -> Google.Common.Util.Concurrent.IListenableFuture!
+virtual AndroidX.Work.Impl.Utils.WorkTimer.Listeners.get -> System.Collections.Generic.IDictionary<AndroidX.Work.Impl.Model.WorkGenerationalId!, AndroidX.Work.Impl.Utils.WorkTimer.ITimeLimitExceededListener!>!
+virtual AndroidX.Work.Impl.Utils.WorkTimer.StartTimer(AndroidX.Work.Impl.Model.WorkGenerationalId! id, long processingTimeMillis, AndroidX.Work.Impl.Utils.WorkTimer.ITimeLimitExceededListener! listener) -> void
+virtual AndroidX.Work.Impl.Utils.WorkTimer.StopTimer(AndroidX.Work.Impl.Model.WorkGenerationalId! id) -> void
+virtual AndroidX.Work.Impl.Utils.WorkTimer.TimerMap.get -> System.Collections.Generic.IDictionary<AndroidX.Work.Impl.Model.WorkGenerationalId!, AndroidX.Work.Impl.Utils.WorkTimer.WorkTimerRunnable!>!
 virtual AndroidX.Work.Impl.Utils.WorkTimer.WorkTimerRunnable.Run() -> void
-virtual AndroidX.Work.ListenableWorker.BackgroundExecutor.get -> Java.Util.Concurrent.IExecutor?
-virtual AndroidX.Work.ListenableWorker.ForegroundInfoAsync.get -> Google.Common.Util.Concurrent.IListenableFuture?
+virtual AndroidX.Work.ListenableWorker.BackgroundExecutor.get -> Java.Util.Concurrent.IExecutor!
+virtual AndroidX.Work.ListenableWorker.ForegroundInfoAsync.get -> Google.Common.Util.Concurrent.IListenableFuture!
 virtual AndroidX.Work.ListenableWorker.OnStopped() -> void
-virtual AndroidX.Work.ListenableWorker.SetProgressAsync(AndroidX.Work.Data? data) -> Google.Common.Util.Concurrent.IListenableFuture?
-virtual AndroidX.Work.ListenableWorker.TaskExecutor.get -> AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor?
-virtual AndroidX.Work.ListenableWorker.WorkerFactory.get -> AndroidX.Work.WorkerFactory?
+virtual AndroidX.Work.ListenableWorker.SetProgressAsync(AndroidX.Work.Data! data) -> Google.Common.Util.Concurrent.IListenableFuture!
+virtual AndroidX.Work.ListenableWorker.TaskExecutor.get -> AndroidX.Work.Impl.Utils.TaskExecutor.ITaskExecutor!
+virtual AndroidX.Work.ListenableWorker.WorkerFactory.get -> AndroidX.Work.WorkerFactory!
 virtual AndroidX.Work.MultiProcess.ListenableWorkerImplDefault.AsBinder() -> Android.OS.IBinder?
 virtual AndroidX.Work.MultiProcess.ListenableWorkerImplDefault.GetForegroundInfoAsync(byte[]? request, AndroidX.Work.MultiProcess.IWorkManagerImplCallback? callback) -> void
 virtual AndroidX.Work.MultiProcess.ListenableWorkerImplDefault.InterfaceVersion.get -> int
