@@ -7,6 +7,7 @@ Square.OkIO.AsyncTimeout.Exit() -> bool
 Square.OkIO.AsyncTimeout.Sink(Square.OkIO.ISink! sink) -> Square.OkIO.ISink!
 Square.OkIO.AsyncTimeout.Source(Square.OkIO.ISource! source) -> Square.OkIO.ISource!
 Square.OkIO.AsyncTimeout.WithTimeout(Kotlin.Jvm.Functions.IFunction0! block) -> Java.Lang.Object?
+Square.OkIO.AsyncTimeout.WithTimeout(System.Func<Java.Lang.Object?>! block) -> Java.Lang.Object?
 Square.OkIO.ByteString
 Square.OkIO.ByteString.Base64() -> string!
 Square.OkIO.ByteString.Base64Url() -> string!
@@ -15,16 +16,16 @@ Square.OkIO.ByteString.CompanionStatic
 Square.OkIO.ByteString.CompanionStatic.DecodeBase64(string! base64) -> Square.OkIO.ByteString?
 Square.OkIO.ByteString.CompanionStatic.DecodeHex(string! _this_decodeHex, bool ignoreWhitespace) -> Square.OkIO.ByteString!
 Square.OkIO.ByteString.CompanionStatic.DecodeHex(string! hex) -> Square.OkIO.ByteString!
-Square.OkIO.ByteString.CompanionStatic.EncodeString(string! s, Java.Nio.Charset.Charset! charset) -> Square.OkIO.ByteString!
+Square.OkIO.ByteString.CompanionStatic.Encode(string! s, Java.Nio.Charset.Charset! charset) -> Square.OkIO.ByteString!
 Square.OkIO.ByteString.CompanionStatic.EncodeUtf8(string! s) -> Square.OkIO.ByteString!
-Square.OkIO.ByteString.CompanionStatic.Of(Java.Nio.ByteBuffer! data) -> Square.OkIO.ByteString!
-Square.OkIO.ByteString.CompanionStatic.Of(byte[]! data, int offset, int byteCount) -> Square.OkIO.ByteString!
 Square.OkIO.ByteString.CompanionStatic.Of(params byte[]! data) -> Square.OkIO.ByteString!
-Square.OkIO.ByteString.CompanionStatic.Read(System.IO.Stream! in, int byteCount) -> Square.OkIO.ByteString!
+Square.OkIO.ByteString.CompanionStatic.ReadByteString(System.IO.Stream! in, int byteCount) -> Square.OkIO.ByteString!
+Square.OkIO.ByteString.CompanionStatic.ToByteString(Java.Nio.ByteBuffer! data) -> Square.OkIO.ByteString!
+Square.OkIO.ByteString.CompanionStatic.ToByteString(byte[]! data, int offset, int byteCount) -> Square.OkIO.ByteString!
 Square.OkIO.ByteString.EndsWith(Square.OkIO.ByteString! suffix) -> bool
 Square.OkIO.ByteString.EndsWith(byte[]! suffix) -> bool
 Square.OkIO.ByteString.Equals(Square.OkIO.ByteString! other, bool constantTime) -> bool
-Square.OkIO.ByteString.GetByte(int index) -> sbyte
+Square.OkIO.ByteString.Get(int index) -> sbyte
 Square.OkIO.ByteString.IndexOf(Square.OkIO.ByteString! other) -> int
 Square.OkIO.ByteString.IndexOf(Square.OkIO.ByteString! other, int fromIndex) -> int
 Square.OkIO.ByteString.IndexOf(byte[]! other) -> int
@@ -40,6 +41,7 @@ Square.OkIO.ByteString.StartsWith(Square.OkIO.ByteString! prefix) -> bool
 Square.OkIO.ByteString.StartsWith(byte[]! prefix) -> bool
 Square.OkIO.ByteString.Substring() -> Square.OkIO.ByteString!
 Square.OkIO.ByteString.Substring(int beginIndex) -> Square.OkIO.ByteString!
+Square.OkIO.ByteString.this[int index].get -> sbyte
 Square.OkIO.CipherSink
 Square.OkIO.CipherSink.Cipher.get -> Javax.Crypto.Cipher!
 Square.OkIO.CipherSink.CipherSink(Square.OkIO.IBufferedSink! sink, Javax.Crypto.Cipher! cipher) -> void
@@ -76,12 +78,22 @@ Square.OkIO.FileHandle.ReadWrite.get -> bool
 Square.OkIO.FileHandle.Reposition(Square.OkIO.ISink! sink, long position) -> void
 Square.OkIO.FileHandle.Reposition(Square.OkIO.ISource! source, long position) -> void
 Square.OkIO.FileHandle.Resize(long size) -> void
+Square.OkIO.FileHandle.Sink() -> Square.OkIO.ISink!
 Square.OkIO.FileHandle.Sink(long fileOffset) -> Square.OkIO.ISink!
 Square.OkIO.FileHandle.Size() -> long
+Square.OkIO.FileHandle.Source() -> Square.OkIO.ISource!
 Square.OkIO.FileHandle.Source(long fileOffset) -> Square.OkIO.ISource!
 Square.OkIO.FileHandle.Write(long fileOffset, Square.OkIO.OkBuffer! source, long byteCount) -> void
 Square.OkIO.FileHandle.Write(long fileOffset, byte[]! array, int arrayOffset, int byteCount) -> void
 Square.OkIO.FileMetadata
+Square.OkIO.FileMetadata.Copy() -> Square.OkIO.FileMetadata!
+Square.OkIO.FileMetadata.Copy(bool isRegularFile) -> Square.OkIO.FileMetadata!
+Square.OkIO.FileMetadata.Copy(bool isRegularFile, bool isDirectory) -> Square.OkIO.FileMetadata!
+Square.OkIO.FileMetadata.Copy(bool isRegularFile, bool isDirectory, Square.OkIO.Path? symlinkTarget) -> Square.OkIO.FileMetadata!
+Square.OkIO.FileMetadata.Copy(bool isRegularFile, bool isDirectory, Square.OkIO.Path? symlinkTarget, Java.Lang.Long? size) -> Square.OkIO.FileMetadata!
+Square.OkIO.FileMetadata.Copy(bool isRegularFile, bool isDirectory, Square.OkIO.Path? symlinkTarget, Java.Lang.Long? size, Java.Lang.Long? createdAtMillis) -> Square.OkIO.FileMetadata!
+Square.OkIO.FileMetadata.Copy(bool isRegularFile, bool isDirectory, Square.OkIO.Path? symlinkTarget, Java.Lang.Long? size, Java.Lang.Long? createdAtMillis, Java.Lang.Long? lastModifiedAtMillis) -> Square.OkIO.FileMetadata!
+Square.OkIO.FileMetadata.Copy(bool isRegularFile, bool isDirectory, Square.OkIO.Path? symlinkTarget, Java.Lang.Long? size, Java.Lang.Long? createdAtMillis, Java.Lang.Long? lastModifiedAtMillis, Java.Lang.Long? lastAccessedAtMillis) -> Square.OkIO.FileMetadata!
 Square.OkIO.FileMetadata.Copy(bool isRegularFile, bool isDirectory, Square.OkIO.Path? symlinkTarget, Java.Lang.Long? size, Java.Lang.Long? createdAtMillis, Java.Lang.Long? lastModifiedAtMillis, Java.Lang.Long? lastAccessedAtMillis, System.Collections.Generic.IDictionary<Kotlin.Reflect.IKClass!, Java.Lang.Object!>! extras) -> Square.OkIO.FileMetadata!
 Square.OkIO.FileMetadata.CreatedAtMillis.get -> Java.Lang.Long?
 Square.OkIO.FileMetadata.Extra(Kotlin.Reflect.IKClass! type) -> Java.Lang.Object?
@@ -97,7 +109,7 @@ Square.OkIO.FileMetadata.SymlinkTarget.get -> Square.OkIO.Path?
 Square.OkIO.FileSystem
 Square.OkIO.FileSystem.AppendingSink(Square.OkIO.Path! file) -> Square.OkIO.ISink!
 Square.OkIO.FileSystem.CompanionStatic
-Square.OkIO.FileSystem.CompanionStatic.Get(Java.Nio.FileNio.FileSystem! _this_asOkioFileSystem) -> Square.OkIO.FileSystem!
+Square.OkIO.FileSystem.CompanionStatic.AsOkioFileSystem(Java.Nio.FileNio.FileSystem! _this_asOkioFileSystem) -> Square.OkIO.FileSystem!
 Square.OkIO.FileSystem.CreateDirectories(Square.OkIO.Path! dir) -> void
 Square.OkIO.FileSystem.CreateDirectories(Square.OkIO.Path! dir, bool mustCreate) -> void
 Square.OkIO.FileSystem.CreateDirectory(Square.OkIO.Path! dir) -> void
@@ -109,6 +121,7 @@ Square.OkIO.FileSystem.FileSystem(nint javaReference, Android.Runtime.JniHandleO
 Square.OkIO.FileSystem.ListRecursively(Square.OkIO.Path! dir) -> Kotlin.Sequences.ISequence!
 Square.OkIO.FileSystem.Metadata(Square.OkIO.Path! path) -> Square.OkIO.FileMetadata!
 Square.OkIO.FileSystem.OpenReadWrite(Square.OkIO.Path! file) -> Square.OkIO.FileHandle!
+Square.OkIO.FileSystem.OpenReadWrite(Square.OkIO.Path! file, bool mustCreate) -> Square.OkIO.FileHandle!
 Square.OkIO.FileSystem.Sink(Square.OkIO.Path! file) -> Square.OkIO.ISink!
 Square.OkIO.ForwardingFileSystem
 Square.OkIO.ForwardingFileSystem.Delegate() -> Square.OkIO.FileSystem!
@@ -260,6 +273,7 @@ Square.OkIO.OkBuffer.Clone() -> Square.OkIO.OkBuffer!
 Square.OkIO.OkBuffer.Close() -> void
 Square.OkIO.OkBuffer.CompleteSegmentByteCount() -> long
 Square.OkIO.OkBuffer.Copy() -> Square.OkIO.OkBuffer!
+Square.OkIO.OkBuffer.CopyTo(Square.OkIO.OkBuffer! out) -> Square.OkIO.OkBuffer!
 Square.OkIO.OkBuffer.CopyTo(Square.OkIO.OkBuffer! out, long offset) -> Square.OkIO.OkBuffer!
 Square.OkIO.OkBuffer.CopyTo(Square.OkIO.OkBuffer! out, long offset, long byteCount) -> Square.OkIO.OkBuffer!
 Square.OkIO.OkBuffer.CopyTo(System.IO.Stream! out) -> Square.OkIO.OkBuffer!
@@ -269,8 +283,8 @@ Square.OkIO.OkBuffer.Emit() -> Square.OkIO.IBufferedSink!
 Square.OkIO.OkBuffer.EmitCompleteSegments() -> Square.OkIO.IBufferedSink!
 Square.OkIO.OkBuffer.Exhausted() -> bool
 Square.OkIO.OkBuffer.Flush() -> void
+Square.OkIO.OkBuffer.Get(long pos) -> sbyte
 Square.OkIO.OkBuffer.GetBuffer() -> Square.OkIO.OkBuffer!
-Square.OkIO.OkBuffer.GetByte(long pos) -> sbyte
 Square.OkIO.OkBuffer.HmacSha1(Square.OkIO.ByteString! key) -> Square.OkIO.ByteString!
 Square.OkIO.OkBuffer.HmacSha256(Square.OkIO.ByteString! key) -> Square.OkIO.ByteString!
 Square.OkIO.OkBuffer.HmacSha512(Square.OkIO.ByteString! key) -> Square.OkIO.ByteString!
@@ -290,7 +304,7 @@ Square.OkIO.OkBuffer.OutputStream.get -> System.IO.Stream!
 Square.OkIO.OkBuffer.Peek() -> Square.OkIO.IBufferedSource!
 Square.OkIO.OkBuffer.RangeEquals(long offset, Square.OkIO.ByteString! bytes) -> bool
 Square.OkIO.OkBuffer.RangeEquals(long offset, Square.OkIO.ByteString! bytes, int bytesOffset, int byteCount) -> bool
-Square.OkIO.OkBuffer.Read(Java.Nio.ByteBuffer! sink) -> int
+Square.OkIO.OkBuffer.Read(Java.Nio.ByteBuffer? sink) -> int
 Square.OkIO.OkBuffer.Read(Square.OkIO.OkBuffer! sink, long byteCount) -> long
 Square.OkIO.OkBuffer.Read(byte[]! sink) -> int
 Square.OkIO.OkBuffer.Read(byte[]! sink, int offset, int byteCount) -> int
@@ -356,7 +370,7 @@ Square.OkIO.OkBuffer.UnsafeCursor.Start.get -> int
 Square.OkIO.OkBuffer.UnsafeCursor.Start.set -> void
 Square.OkIO.OkBuffer.UnsafeCursor.UnsafeCursor() -> void
 Square.OkIO.OkBuffer.Utf8Appendable() -> Java.Lang.IAppendable!
-Square.OkIO.OkBuffer.Write(Java.Nio.ByteBuffer! source) -> int
+Square.OkIO.OkBuffer.Write(Java.Nio.ByteBuffer? source) -> int
 Square.OkIO.OkBuffer.Write(Square.OkIO.ByteString! byteString) -> Square.OkIO.IBufferedSink!
 Square.OkIO.OkBuffer.Write(Square.OkIO.ByteString! byteString, int offset, int byteCount) -> Square.OkIO.IBufferedSink!
 Square.OkIO.OkBuffer.Write(Square.OkIO.ISource! source, long byteCount) -> Square.OkIO.IBufferedSink!
@@ -380,6 +394,7 @@ Square.OkIO.OkBuffer.WriteTo(System.IO.Stream! out, long byteCount) -> Square.Ok
 Square.OkIO.OkBuffer.WriteUtf8(string! string) -> Square.OkIO.IBufferedSink!
 Square.OkIO.OkBuffer.WriteUtf8(string! string, int beginIndex, int endIndex) -> Square.OkIO.IBufferedSink!
 Square.OkIO.OkBuffer.WriteUtf8CodePoint(int codePoint) -> Square.OkIO.IBufferedSink!
+Square.OkIO.OkBuffer.this[long pos].get -> sbyte
 Square.OkIO.OkIO
 Square.OkIO.Options
 Square.OkIO.Options.CompanionStatic
@@ -394,12 +409,15 @@ Square.OkIO.Options.Size() -> int
 Square.OkIO.Path
 Square.OkIO.Path.CompanionStatic
 Square.OkIO.Path.CompanionStatic.Get(Java.IO.File! _this_toOkioPath) -> Square.OkIO.Path!
-Square.OkIO.Path.CompanionStatic.Get(Java.IO.File! _this_toOkioPath, bool normalize) -> Square.OkIO.Path!
 Square.OkIO.Path.CompanionStatic.Get(Java.Nio.FileNio.IPath! _this_toOkioPath) -> Square.OkIO.Path!
-Square.OkIO.Path.CompanionStatic.Get(Java.Nio.FileNio.IPath! _this_toOkioPath, bool normalize) -> Square.OkIO.Path!
 Square.OkIO.Path.CompanionStatic.Get(string! _this_toPath) -> Square.OkIO.Path!
-Square.OkIO.Path.CompanionStatic.Get(string! _this_toPath, bool normalize) -> Square.OkIO.Path!
+Square.OkIO.Path.CompanionStatic.ToOkioPath(Java.IO.File! _this_toOkioPath, bool normalize) -> Square.OkIO.Path!
+Square.OkIO.Path.CompanionStatic.ToOkioPath(Java.Nio.FileNio.IPath! _this_toOkioPath, bool normalize) -> Square.OkIO.Path!
+Square.OkIO.Path.CompanionStatic.ToPath(string! _this_toPath, bool normalize) -> Square.OkIO.Path!
 Square.OkIO.Path.CompareTo(Java.Lang.Object! other) -> int
+Square.OkIO.Path.Div(Square.OkIO.ByteString! child) -> Square.OkIO.Path!
+Square.OkIO.Path.Div(Square.OkIO.Path! child) -> Square.OkIO.Path!
+Square.OkIO.Path.Div(string! child) -> Square.OkIO.Path!
 Square.OkIO.Path.IsAbsolute.get -> bool
 Square.OkIO.Path.IsRelative.get -> bool
 Square.OkIO.Path.IsRoot.get -> bool
@@ -442,17 +460,21 @@ Square.OkIO.Timeout
 Square.OkIO.Timeout.CompanionStatic
 Square.OkIO.Timeout.CompanionStatic.MinTimeout(long aNanos, long bNanos) -> long
 Square.OkIO.Timeout.CompanionStatic.Timeout(Square.OkIO.Timeout! _this_timeout, long timeout, Kotlin.Time.DurationUnit! unit) -> Square.OkIO.Timeout!
-Square.OkIO.Timeout.CompanionStatic.Timeout_HG0u8IE(Square.OkIO.Timeout! _this_timeout_u2dHG0u8IE, long _v_c_kotlin_time_Duration__duration_0) -> Square.OkIO.Timeout!
+Square.OkIO.Timeout.CompanionStatic.Timeout(Square.OkIO.Timeout! _this_timeout_u2dHG0u8IE, long _v_c_kotlin_time_Duration__duration_0) -> Square.OkIO.Timeout!
 Square.OkIO.Timeout.Deadline(long duration, Java.Util.Concurrent.TimeUnit! unit) -> Square.OkIO.Timeout!
 Square.OkIO.Timeout.IntersectWith(Square.OkIO.Timeout! other, Kotlin.Jvm.Functions.IFunction0! block) -> Java.Lang.Object?
+Square.OkIO.Timeout.IntersectWith(Square.OkIO.Timeout! other, System.Func<Java.Lang.Object?>! block) -> Java.Lang.Object?
 Square.OkIO.Timeout.Timeout() -> void
 Square.OkIO.Timeout.Timeout(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Square.OkIO.TypedOptions
 Square.OkIO.TypedOptions.CompanionStatic
 Square.OkIO.TypedOptions.CompanionStatic.Of(Java.Lang.IIterable! values, Kotlin.Jvm.Functions.IFunction1! encode) -> Square.OkIO.TypedOptions!
+Square.OkIO.TypedOptions.CompanionStatic.Of(System.Func<Java.Util.IIterator!>! values, System.Func<Java.Lang.Object?, Square.OkIO.ByteString!>! encode) -> Square.OkIO.TypedOptions!
 Square.OkIO.TypedOptions.TypedOptions(System.Collections.IList! list, Square.OkIO.Options! options) -> void
 Square.OkIO.Utf8
+Square.OkIO.Utf8Extensions
 Square.OkIO._JvmPlatformKt
+Square.OkIO._JvmPlatformKtExtensions
 abstract Square.OkIO.FileHandle.ProtectedClose() -> void
 abstract Square.OkIO.FileHandle.ProtectedFlush() -> void
 abstract Square.OkIO.FileHandle.ProtectedRead(long fileOffset, byte[]! array, int arrayOffset, int byteCount) -> int
@@ -473,23 +495,15 @@ abstract Square.OkIO.FileSystem.OpenReadWrite(Square.OkIO.Path! file, bool mustC
 abstract Square.OkIO.FileSystem.Sink(Square.OkIO.Path! file, bool mustCreate) -> Square.OkIO.ISink!
 abstract Square.OkIO.FileSystem.Source(Square.OkIO.Path! file) -> Square.OkIO.ISource!
 override Square.OkIO.AsyncTimeout.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkIO.AsyncTimeout.ThresholdClass.get -> nint
-override Square.OkIO.AsyncTimeout.ThresholdType.get -> System.Type!
 override Square.OkIO.ByteString.CompanionStatic.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkIO.ByteString.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkIO.ByteString.ThresholdClass.get -> nint
-override Square.OkIO.ByteString.ThresholdType.get -> System.Type!
 override Square.OkIO.CipherSink.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkIO.CipherSource.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkIO.DeflaterSink.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkIO.FileHandle.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkIO.FileHandle.ThresholdClass.get -> nint
-override Square.OkIO.FileHandle.ThresholdType.get -> System.Type!
 override Square.OkIO.FileMetadata.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkIO.FileSystem.CompanionStatic.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkIO.FileSystem.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkIO.FileSystem.ThresholdClass.get -> nint
-override Square.OkIO.FileSystem.ThresholdType.get -> System.Type!
 override Square.OkIO.ForwardingFileSystem.AppendingSink(Square.OkIO.Path! file, bool mustExist) -> Square.OkIO.ISink!
 override Square.OkIO.ForwardingFileSystem.AtomicMove(Square.OkIO.Path! source, Square.OkIO.Path! target) -> void
 override Square.OkIO.ForwardingFileSystem.Canonicalize(Square.OkIO.Path! path) -> Square.OkIO.Path!
@@ -504,17 +518,9 @@ override Square.OkIO.ForwardingFileSystem.OpenReadOnly(Square.OkIO.Path! file) -
 override Square.OkIO.ForwardingFileSystem.OpenReadWrite(Square.OkIO.Path! file, bool mustCreate, bool mustExist) -> Square.OkIO.FileHandle!
 override Square.OkIO.ForwardingFileSystem.Sink(Square.OkIO.Path! file, bool mustCreate) -> Square.OkIO.ISink!
 override Square.OkIO.ForwardingFileSystem.Source(Square.OkIO.Path! file) -> Square.OkIO.ISource!
-override Square.OkIO.ForwardingFileSystem.ThresholdClass.get -> nint
-override Square.OkIO.ForwardingFileSystem.ThresholdType.get -> System.Type!
 override Square.OkIO.ForwardingSink.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkIO.ForwardingSink.ThresholdClass.get -> nint
-override Square.OkIO.ForwardingSink.ThresholdType.get -> System.Type!
 override Square.OkIO.ForwardingSource.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkIO.ForwardingSource.ThresholdClass.get -> nint
-override Square.OkIO.ForwardingSource.ThresholdType.get -> System.Type!
 override Square.OkIO.ForwardingTimeout.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkIO.ForwardingTimeout.ThresholdClass.get -> nint
-override Square.OkIO.ForwardingTimeout.ThresholdType.get -> System.Type!
 override Square.OkIO.GzipSink.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkIO.GzipSource.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkIO.HashingSink.CompanionStatic.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -536,8 +542,6 @@ override Square.OkIO.SystemFileSystem.JniPeerMembers.get -> Java.Interop.JniPeer
 override Square.OkIO.Throttler.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkIO.Timeout.CompanionStatic.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkIO.Timeout.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Square.OkIO.Timeout.ThresholdClass.get -> nint
-override Square.OkIO.Timeout.ThresholdType.get -> System.Type!
 override Square.OkIO.TypedOptions.CompanionStatic.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Square.OkIO.TypedOptions.Get(int index) -> Java.Lang.Object!
 override Square.OkIO.TypedOptions.GetSize() -> int
@@ -552,12 +556,21 @@ static Square.OkIO.ByteString.DecodeBase64(string! base64) -> Square.OkIO.ByteSt
 static Square.OkIO.ByteString.DecodeHex(string! hex) -> Square.OkIO.ByteString!
 static Square.OkIO.ByteString.DecodeHex(string! hex, bool ignoreWhitespace) -> Square.OkIO.ByteString!
 static Square.OkIO.ByteString.Empty.get -> Square.OkIO.ByteString!
+static Square.OkIO.ByteString.Encode(string! s, Java.Nio.Charset.Charset! charset) -> Square.OkIO.ByteString!
 static Square.OkIO.ByteString.EncodeString(string! s, Java.Nio.Charset.Charset! charset) -> Square.OkIO.ByteString!
 static Square.OkIO.ByteString.EncodeUtf8(string! s) -> Square.OkIO.ByteString!
 static Square.OkIO.ByteString.Of(Java.Nio.ByteBuffer! data) -> Square.OkIO.ByteString!
 static Square.OkIO.ByteString.Of(byte[]! data, int offset, int byteCount) -> Square.OkIO.ByteString!
 static Square.OkIO.ByteString.Of(params byte[]! data) -> Square.OkIO.ByteString!
 static Square.OkIO.ByteString.Read(System.IO.Stream! in, int byteCount) -> Square.OkIO.ByteString!
+static Square.OkIO.ByteString.ReadByteString(System.IO.Stream! in, int byteCount) -> Square.OkIO.ByteString!
+static Square.OkIO.ByteString.ToByteString(Java.Nio.ByteBuffer! data) -> Square.OkIO.ByteString!
+static Square.OkIO.ByteString.ToByteString(byte[]! data, int offset, int byteCount) -> Square.OkIO.ByteString!
+static Square.OkIO.ByteString.operator <(Square.OkIO.ByteString! left, Java.Lang.Object! right) -> bool
+static Square.OkIO.ByteString.operator <=(Square.OkIO.ByteString! left, Java.Lang.Object! right) -> bool
+static Square.OkIO.ByteString.operator >(Square.OkIO.ByteString! left, Java.Lang.Object! right) -> bool
+static Square.OkIO.ByteString.operator >=(Square.OkIO.ByteString! left, Java.Lang.Object! right) -> bool
+static Square.OkIO.FileSystem.AsOkioFileSystem(Java.Nio.FileNio.FileSystem! _this_asOkioFileSystem) -> Square.OkIO.FileSystem!
 static Square.OkIO.FileSystem.Companion.get -> Square.OkIO.FileSystem.CompanionStatic!
 static Square.OkIO.FileSystem.Get(Java.Nio.FileNio.FileSystem! obj) -> Square.OkIO.FileSystem!
 static Square.OkIO.FileSystem.Resources.get -> Square.OkIO.FileSystem!
@@ -615,14 +628,29 @@ static Square.OkIO.Path.Get(Java.Nio.FileNio.IPath! obj) -> Square.OkIO.Path!
 static Square.OkIO.Path.Get(Java.Nio.FileNio.IPath! obj, bool normalize) -> Square.OkIO.Path!
 static Square.OkIO.Path.Get(string! obj) -> Square.OkIO.Path!
 static Square.OkIO.Path.Get(string! obj, bool normalize) -> Square.OkIO.Path!
+static Square.OkIO.Path.ToOkioPath(Java.IO.File! _this_toOkioPath, bool normalize) -> Square.OkIO.Path!
+static Square.OkIO.Path.ToOkioPath(Java.Nio.FileNio.IPath! _this_toOkioPath, bool normalize) -> Square.OkIO.Path!
+static Square.OkIO.Path.ToPath(string! _this_toPath, bool normalize) -> Square.OkIO.Path!
+static Square.OkIO.Path.operator /(Square.OkIO.Path! left, Square.OkIO.ByteString! right) -> Square.OkIO.Path!
+static Square.OkIO.Path.operator /(Square.OkIO.Path! left, Square.OkIO.Path! right) -> Square.OkIO.Path!
+static Square.OkIO.Path.operator /(Square.OkIO.Path! left, string! right) -> Square.OkIO.Path!
+static Square.OkIO.Path.operator <(Square.OkIO.Path! left, Java.Lang.Object! right) -> bool
+static Square.OkIO.Path.operator <=(Square.OkIO.Path! left, Java.Lang.Object! right) -> bool
+static Square.OkIO.Path.operator >(Square.OkIO.Path! left, Java.Lang.Object! right) -> bool
+static Square.OkIO.Path.operator >=(Square.OkIO.Path! left, Java.Lang.Object! right) -> bool
 static Square.OkIO.Timeout.Companion.get -> Square.OkIO.Timeout.CompanionStatic!
+static Square.OkIO.Timeout.MinTimeout(long aNanos, long bNanos) -> long
 static Square.OkIO.Timeout.None.get -> Square.OkIO.Timeout!
 static Square.OkIO.TypedOptions.Companion.get -> Square.OkIO.TypedOptions.CompanionStatic!
 static Square.OkIO.TypedOptions.Of(Java.Lang.IIterable! values, Kotlin.Jvm.Functions.IFunction1! encode) -> Square.OkIO.TypedOptions!
+static Square.OkIO.TypedOptions.Of(System.Func<Java.Util.IIterator!>! values, Kotlin.Jvm.Functions.IFunction1! encode) -> Square.OkIO.TypedOptions!
 static Square.OkIO.Utf8.Size(string! string) -> long
 static Square.OkIO.Utf8.Size(string! string, int beginIndex) -> long
-static Square.OkIO.Utf8.Size(string! string, int beginIndex, int endIndex) -> long
+static Square.OkIO.Utf8.Utf8Size(string! string, int beginIndex, int endIndex) -> long
+static Square.OkIO.Utf8Extensions.Utf8Size(this string! string, int beginIndex, int endIndex) -> long
 static Square.OkIO._JvmPlatformKt.WithLock(Java.Util.Concurrent.Locks.ReentrantLock! obj, Kotlin.Jvm.Functions.IFunction0! action) -> Java.Lang.Object?
+static Square.OkIO._JvmPlatformKt.WithLock(Java.Util.Concurrent.Locks.ReentrantLock! obj, System.Func<Java.Lang.Object?>! action) -> Java.Lang.Object?
+static Square.OkIO._JvmPlatformKtExtensions.WithLock(this Java.Util.Concurrent.Locks.ReentrantLock! obj, Kotlin.Jvm.Functions.IFunction0! action) -> Java.Lang.Object?
 virtual Square.OkIO.AsyncTimeout.NewTimeoutException(Java.IO.IOException? cause) -> Java.IO.IOException!
 virtual Square.OkIO.AsyncTimeout.TimedOut() -> void
 virtual Square.OkIO.ByteString.AsByteBuffer() -> Java.Nio.ByteBuffer!

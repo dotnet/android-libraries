@@ -22,6 +22,7 @@ AndroidX.Lifecycle.ILifecycleObserver
 AndroidX.Lifecycle.ILifecycleOwner
 AndroidX.Lifecycle.ILifecycleOwner.Lifecycle.get -> AndroidX.Lifecycle.Lifecycle!
 AndroidX.Lifecycle.Lifecycle
+AndroidX.Lifecycle.Lifecycle.CurrentStateFlowAsAsyncEnumerable(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<AndroidX.Lifecycle.Lifecycle.State!>!
 AndroidX.Lifecycle.Lifecycle.Event
 AndroidX.Lifecycle.Lifecycle.Event.Companion
 AndroidX.Lifecycle.Lifecycle.Event.Companion.DownFrom(AndroidX.Lifecycle.Lifecycle.State! state) -> AndroidX.Lifecycle.Lifecycle.Event?
@@ -53,17 +54,26 @@ AndroidX.Lifecycle.Lifecycle.State
 AndroidX.Lifecycle.Lifecycle.State.IsAtLeast(AndroidX.Lifecycle.Lifecycle.State! state) -> bool
 AndroidX.Lifecycle.LifecycleCoroutineScope
 AndroidX.Lifecycle.LifecycleCoroutineScope.LaunchWhenCreated(Kotlin.Jvm.Functions.IFunction2! block) -> Xamarin.KotlinX.Coroutines.IJob!
+AndroidX.Lifecycle.LifecycleCoroutineScope.LaunchWhenCreated(System.Action<Xamarin.KotlinX.Coroutines.ICoroutineScope!>! block) -> Xamarin.KotlinX.Coroutines.IJob!
+AndroidX.Lifecycle.LifecycleCoroutineScope.LaunchWhenCreated(System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, System.Threading.CancellationToken, System.Threading.Tasks.Task!>! block) -> Xamarin.KotlinX.Coroutines.IJob!
 AndroidX.Lifecycle.LifecycleCoroutineScope.LaunchWhenResumed(Kotlin.Jvm.Functions.IFunction2! block) -> Xamarin.KotlinX.Coroutines.IJob!
+AndroidX.Lifecycle.LifecycleCoroutineScope.LaunchWhenResumed(System.Action<Xamarin.KotlinX.Coroutines.ICoroutineScope!>! block) -> Xamarin.KotlinX.Coroutines.IJob!
+AndroidX.Lifecycle.LifecycleCoroutineScope.LaunchWhenResumed(System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, System.Threading.CancellationToken, System.Threading.Tasks.Task!>! block) -> Xamarin.KotlinX.Coroutines.IJob!
 AndroidX.Lifecycle.LifecycleCoroutineScope.LaunchWhenStarted(Kotlin.Jvm.Functions.IFunction2! block) -> Xamarin.KotlinX.Coroutines.IJob!
+AndroidX.Lifecycle.LifecycleCoroutineScope.LaunchWhenStarted(System.Action<Xamarin.KotlinX.Coroutines.ICoroutineScope!>! block) -> Xamarin.KotlinX.Coroutines.IJob!
+AndroidX.Lifecycle.LifecycleCoroutineScope.LaunchWhenStarted(System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, System.Threading.CancellationToken, System.Threading.Tasks.Task!>! block) -> Xamarin.KotlinX.Coroutines.IJob!
 AndroidX.Lifecycle.LifecycleCoroutineScope.LifecycleCoroutineScope(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Lifecycle.LifecycleKt
+AndroidX.Lifecycle.LifecycleKtExtensions
 AndroidX.Lifecycle.LifecycleOwnerFactory
 AndroidX.Lifecycle.LifecycleOwnerKt
+AndroidX.Lifecycle.LifecycleOwnerKtExtensions
 AndroidX.Lifecycle.Lifecycling
 AndroidX.Lifecycle.MethodCallsLogger
 AndroidX.Lifecycle.MethodCallsLogger.MethodCallsLogger() -> void
 AndroidX.Lifecycle.MethodCallsLogger.MethodCallsLogger(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Lifecycle.PausingDispatcherKt
+AndroidX.Lifecycle.PausingDispatcherKtExtensions
 AndroidX.Lifecycle.SingleGeneratedAdapterObserver
 AndroidX.Lifecycle.SingleGeneratedAdapterObserver.OnStateChanged(AndroidX.Lifecycle.ILifecycleOwner! source, AndroidX.Lifecycle.Lifecycle.Event! e) -> void
 AndroidX.Lifecycle.SingleGeneratedAdapterObserver.SingleGeneratedAdapterObserver(AndroidX.Lifecycle.IGeneratedAdapter! generatedAdapter) -> void
@@ -79,18 +89,12 @@ override AndroidX.Lifecycle.Lifecycle.Event.JniPeerMembers.get -> Java.Interop.J
 override AndroidX.Lifecycle.Lifecycle.Event.WhenMappings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.Lifecycle.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.Lifecycle.State.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Lifecycle.Lifecycle.ThresholdClass.get -> nint
-override AndroidX.Lifecycle.Lifecycle.ThresholdType.get -> System.Type!
 override AndroidX.Lifecycle.LifecycleCoroutineScope.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Lifecycle.LifecycleCoroutineScope.ThresholdClass.get -> nint
-override AndroidX.Lifecycle.LifecycleCoroutineScope.ThresholdType.get -> System.Type!
 override AndroidX.Lifecycle.LifecycleKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.LifecycleOwnerFactory.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.LifecycleOwnerKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.Lifecycling.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.MethodCallsLogger.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Lifecycle.MethodCallsLogger.ThresholdClass.get -> nint
-override AndroidX.Lifecycle.MethodCallsLogger.ThresholdType.get -> System.Type!
 override AndroidX.Lifecycle.PausingDispatcherKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.SingleGeneratedAdapterObserver.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 static AndroidX.Lifecycle.Lifecycle.Event.DownFrom(AndroidX.Lifecycle.Lifecycle.State! state) -> AndroidX.Lifecycle.Lifecycle.Event?
@@ -116,19 +120,60 @@ static AndroidX.Lifecycle.Lifecycle.State.Started.get -> AndroidX.Lifecycle.Life
 static AndroidX.Lifecycle.Lifecycle.State.ValueOf(string? value) -> AndroidX.Lifecycle.Lifecycle.State?
 static AndroidX.Lifecycle.Lifecycle.State.Values() -> AndroidX.Lifecycle.Lifecycle.State![]?
 static AndroidX.Lifecycle.LifecycleKt.AddObserver(AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction3! action) -> AndroidX.Lifecycle.ILifecycleObserver!
+static AndroidX.Lifecycle.LifecycleKt.AddObserver(AndroidX.Lifecycle.Lifecycle! obj, System.Action<AndroidX.Lifecycle.ILifecycleObserver!, AndroidX.Lifecycle.ILifecycleOwner!, AndroidX.Lifecycle.Lifecycle.Event!>! action) -> AndroidX.Lifecycle.ILifecycleObserver!
 static AndroidX.Lifecycle.LifecycleKt.GetCoroutineScope(AndroidX.Lifecycle.Lifecycle! obj) -> AndroidX.Lifecycle.LifecycleCoroutineScope!
 static AndroidX.Lifecycle.LifecycleKt.GetEventFlow(AndroidX.Lifecycle.Lifecycle! obj) -> Xamarin.KotlinX.Coroutines.Flow.IFlow!
-static AndroidX.Lifecycle.LifecycleOwnerFactory.Create(AndroidX.Lifecycle.Lifecycle! lifecycle) -> AndroidX.Lifecycle.ILifecycleOwner!
+static AndroidX.Lifecycle.LifecycleKt.GetEventFlowAsAsyncEnumerable(AndroidX.Lifecycle.Lifecycle! obj, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<AndroidX.Lifecycle.Lifecycle.Event!>!
+static AndroidX.Lifecycle.LifecycleKtExtensions.AddObserver(this AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction3! action) -> AndroidX.Lifecycle.ILifecycleObserver!
+static AndroidX.Lifecycle.LifecycleKtExtensions.GetCoroutineScope(this AndroidX.Lifecycle.Lifecycle! obj) -> AndroidX.Lifecycle.LifecycleCoroutineScope!
+static AndroidX.Lifecycle.LifecycleKtExtensions.GetEventFlow(this AndroidX.Lifecycle.Lifecycle! obj) -> Xamarin.KotlinX.Coroutines.Flow.IFlow!
+static AndroidX.Lifecycle.LifecycleOwnerFactory.LifecycleOwner(AndroidX.Lifecycle.Lifecycle! lifecycle) -> AndroidX.Lifecycle.ILifecycleOwner!
 static AndroidX.Lifecycle.LifecycleOwnerKt.GetLifecycleScope(AndroidX.Lifecycle.ILifecycleOwner! obj) -> AndroidX.Lifecycle.LifecycleCoroutineScope!
+static AndroidX.Lifecycle.LifecycleOwnerKtExtensions.GetLifecycleScope(this AndroidX.Lifecycle.ILifecycleOwner! obj) -> AndroidX.Lifecycle.LifecycleCoroutineScope!
 static AndroidX.Lifecycle.Lifecycling.GetAdapterName(string! className) -> string!
 static AndroidX.Lifecycle.Lifecycling.Instance.get -> AndroidX.Lifecycle.Lifecycling!
 static AndroidX.Lifecycle.Lifecycling.LifecycleEventObserver(Java.Lang.Object! object) -> AndroidX.Lifecycle.ILifecycleEventObserver!
 static AndroidX.Lifecycle.PausingDispatcherKt.WhenCreated(AndroidX.Lifecycle.ILifecycleOwner! obj, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
 static AndroidX.Lifecycle.PausingDispatcherKt.WhenCreated(AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenCreatedAsync(AndroidX.Lifecycle.ILifecycleOwner! obj, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenCreatedAsync(AndroidX.Lifecycle.ILifecycleOwner! obj, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, Java.Lang.Object?>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenCreatedAsync(AndroidX.Lifecycle.ILifecycleOwner! obj, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenCreatedAsync(AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenCreatedAsync(AndroidX.Lifecycle.Lifecycle! obj, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, Java.Lang.Object?>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenCreatedAsync(AndroidX.Lifecycle.Lifecycle! obj, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
 static AndroidX.Lifecycle.PausingDispatcherKt.WhenResumed(AndroidX.Lifecycle.ILifecycleOwner! obj, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
 static AndroidX.Lifecycle.PausingDispatcherKt.WhenResumed(AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenResumedAsync(AndroidX.Lifecycle.ILifecycleOwner! obj, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenResumedAsync(AndroidX.Lifecycle.ILifecycleOwner! obj, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, Java.Lang.Object?>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenResumedAsync(AndroidX.Lifecycle.ILifecycleOwner! obj, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenResumedAsync(AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenResumedAsync(AndroidX.Lifecycle.Lifecycle! obj, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, Java.Lang.Object?>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenResumedAsync(AndroidX.Lifecycle.Lifecycle! obj, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
 static AndroidX.Lifecycle.PausingDispatcherKt.WhenStarted(AndroidX.Lifecycle.ILifecycleOwner! obj, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
 static AndroidX.Lifecycle.PausingDispatcherKt.WhenStarted(AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenStartedAsync(AndroidX.Lifecycle.ILifecycleOwner! obj, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenStartedAsync(AndroidX.Lifecycle.ILifecycleOwner! obj, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, Java.Lang.Object?>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenStartedAsync(AndroidX.Lifecycle.ILifecycleOwner! obj, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenStartedAsync(AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenStartedAsync(AndroidX.Lifecycle.Lifecycle! obj, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, Java.Lang.Object?>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenStartedAsync(AndroidX.Lifecycle.Lifecycle! obj, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
 static AndroidX.Lifecycle.PausingDispatcherKt.WhenStateAtLeast(AndroidX.Lifecycle.Lifecycle! obj, AndroidX.Lifecycle.Lifecycle.State! minState, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenStateAtLeastAsync(AndroidX.Lifecycle.Lifecycle! obj, AndroidX.Lifecycle.Lifecycle.State! minState, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenStateAtLeastAsync(AndroidX.Lifecycle.Lifecycle! obj, AndroidX.Lifecycle.Lifecycle.State! minState, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, Java.Lang.Object?>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKt.WhenStateAtLeastAsync(AndroidX.Lifecycle.Lifecycle! obj, AndroidX.Lifecycle.Lifecycle.State! minState, System.Func<Xamarin.KotlinX.Coroutines.ICoroutineScope!, System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenCreated(this AndroidX.Lifecycle.ILifecycleOwner! obj, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenCreated(this AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenCreatedAsync(this AndroidX.Lifecycle.ILifecycleOwner! obj, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenCreatedAsync(this AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenResumed(this AndroidX.Lifecycle.ILifecycleOwner! obj, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenResumed(this AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenResumedAsync(this AndroidX.Lifecycle.ILifecycleOwner! obj, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenResumedAsync(this AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenStarted(this AndroidX.Lifecycle.ILifecycleOwner! obj, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenStarted(this AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenStartedAsync(this AndroidX.Lifecycle.ILifecycleOwner! obj, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenStartedAsync(this AndroidX.Lifecycle.Lifecycle! obj, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenStateAtLeast(this AndroidX.Lifecycle.Lifecycle! obj, AndroidX.Lifecycle.Lifecycle.State! minState, Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.Lifecycle.PausingDispatcherKtExtensions.WhenStateAtLeastAsync(this AndroidX.Lifecycle.Lifecycle! obj, AndroidX.Lifecycle.Lifecycle.State! minState, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
 virtual AndroidX.Lifecycle.Lifecycle.CurrentStateFlow.get -> Xamarin.KotlinX.Coroutines.Flow.IStateFlow!
 virtual AndroidX.Lifecycle.MethodCallsLogger.ApproveCall(string! name, int type) -> bool

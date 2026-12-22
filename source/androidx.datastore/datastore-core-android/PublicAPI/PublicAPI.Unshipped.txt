@@ -2,6 +2,7 @@
 AndroidX.DataStore.Core.Actual_jvmKt
 AndroidX.DataStore.Core.CloseableKt
 AndroidX.DataStore.Core.CorruptionException
+AndroidX.DataStore.Core.CorruptionException.CorruptionException(string! message) -> void
 AndroidX.DataStore.Core.CorruptionException.CorruptionException(string! message, Java.Lang.Throwable? cause) -> void
 AndroidX.DataStore.Core.DataStoreBuilder
 AndroidX.DataStore.Core.DataStoreBuilder.AddMigrations(System.Collections.IList! migrations) -> AndroidX.DataStore.Core.DataStoreBuilder!
@@ -13,6 +14,7 @@ AndroidX.DataStore.Core.DataStoreFactory
 AndroidX.DataStore.Core.DataStoreFactory.Create(AndroidX.DataStore.Core.ISerializer! serializer, AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler? corruptionHandler, Kotlin.Jvm.Functions.IFunction0! produceFile) -> AndroidX.DataStore.Core.IDataStore!
 AndroidX.DataStore.Core.DataStoreFactory.Create(AndroidX.DataStore.Core.ISerializer! serializer, AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler? corruptionHandler, System.Collections.IList! migrations, Kotlin.Jvm.Functions.IFunction0! produceFile) -> AndroidX.DataStore.Core.IDataStore!
 AndroidX.DataStore.Core.DataStoreFactory.Create(AndroidX.DataStore.Core.ISerializer! serializer, AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler? corruptionHandler, System.Collections.IList! migrations, Xamarin.KotlinX.Coroutines.ICoroutineScope! scope, Kotlin.Jvm.Functions.IFunction0! produceFile) -> AndroidX.DataStore.Core.IDataStore!
+AndroidX.DataStore.Core.DataStoreFactory.Create(AndroidX.DataStore.Core.ISerializer! serializer, AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler? corruptionHandler, System.Collections.IList! migrations, Xamarin.KotlinX.Coroutines.ICoroutineScope! scope, System.Func<Java.IO.File!>! produceFile) -> AndroidX.DataStore.Core.IDataStore!
 AndroidX.DataStore.Core.DataStoreFactory.Create(AndroidX.DataStore.Core.ISerializer! serializer, Kotlin.Jvm.Functions.IFunction0! produceFile) -> AndroidX.DataStore.Core.IDataStore!
 AndroidX.DataStore.Core.DataStoreFactory.Create(AndroidX.DataStore.Core.IStorage! storage) -> AndroidX.DataStore.Core.IDataStore!
 AndroidX.DataStore.Core.DataStoreFactory.Create(AndroidX.DataStore.Core.IStorage! storage, AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler? corruptionHandler) -> AndroidX.DataStore.Core.IDataStore!
@@ -28,6 +30,7 @@ AndroidX.DataStore.Core.DataStoreFactory.CreateWithTracing(AndroidX.DataStore.Co
 AndroidX.DataStore.Core.DataStoreFactory.CreateWithTracing(AndroidX.DataStore.Core.IStorage! storage, AndroidX.Tracing.Tracer! tracer, AndroidX.DataStore.Core.ICorruptionHandler! corruptionHandler, System.Collections.IList! migrations, Xamarin.KotlinX.Coroutines.ICoroutineScope! scope) -> AndroidX.DataStore.Core.IDataStore!
 AndroidX.DataStore.Core.DataStoreTracer_androidKt
 AndroidX.DataStore.Core.DeviceProtectedDataStoreFile
+AndroidX.DataStore.Core.DeviceProtectedDataStoreFileExtensions
 AndroidX.DataStore.Core.DirectBootExceptionUtilKt
 AndroidX.DataStore.Core.FileMoves_androidKt
 AndroidX.DataStore.Core.FileStorage
@@ -36,43 +39,54 @@ AndroidX.DataStore.Core.FileStorage.FileStorage(AndroidX.DataStore.Core.ISeriali
 AndroidX.DataStore.Core.FileStorageKt
 AndroidX.DataStore.Core.Handlers.ReThrowCorruptionHandler
 AndroidX.DataStore.Core.Handlers.ReThrowCorruptionHandler.HandleCorruption(AndroidX.DataStore.Core.CorruptionException! ex, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+AndroidX.DataStore.Core.Handlers.ReThrowCorruptionHandler.HandleCorruptionAsync(AndroidX.DataStore.Core.CorruptionException! ex, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
 AndroidX.DataStore.Core.Handlers.ReThrowCorruptionHandler.ReThrowCorruptionHandler() -> void
 AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler
 AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler.HandleCorruption(AndroidX.DataStore.Core.CorruptionException! ex, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler.HandleCorruptionAsync(AndroidX.DataStore.Core.CorruptionException! ex, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
 AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler.ReplaceFileCorruptionHandler(Kotlin.Jvm.Functions.IFunction1! produceNewData) -> void
 AndroidX.DataStore.Core.ICloseable
 AndroidX.DataStore.Core.ICloseable.Close() -> void
 AndroidX.DataStore.Core.ICorruptionHandler
 AndroidX.DataStore.Core.ICorruptionHandler.HandleCorruption(AndroidX.DataStore.Core.CorruptionException! ex, Kotlin.Coroutines.IContinuation! p1) -> Java.Lang.Object?
+AndroidX.DataStore.Core.ICorruptionHandlerExtensions
 AndroidX.DataStore.Core.ICurrentDataProviderStore
 AndroidX.DataStore.Core.ICurrentDataProviderStore.CurrentData(Kotlin.Coroutines.IContinuation! p0) -> Java.Lang.Object?
+AndroidX.DataStore.Core.ICurrentDataProviderStoreExtensions
 AndroidX.DataStore.Core.IDataMigration
 AndroidX.DataStore.Core.IDataMigration.CleanUp(Kotlin.Coroutines.IContinuation! p0) -> Java.Lang.Object?
 AndroidX.DataStore.Core.IDataMigration.Migrate(Java.Lang.Object? currentData, Kotlin.Coroutines.IContinuation! p1) -> Java.Lang.Object?
 AndroidX.DataStore.Core.IDataMigration.ShouldMigrate(Java.Lang.Object? currentData, Kotlin.Coroutines.IContinuation! p1) -> Java.Lang.Object?
+AndroidX.DataStore.Core.IDataMigrationExtensions
 AndroidX.DataStore.Core.IDataStore
 AndroidX.DataStore.Core.IDataStore.Data.get -> Xamarin.KotlinX.Coroutines.Flow.IFlow!
 AndroidX.DataStore.Core.IDataStore.UpdateData(Kotlin.Jvm.Functions.IFunction2! transform, Kotlin.Coroutines.IContinuation! p1) -> Java.Lang.Object?
+AndroidX.DataStore.Core.IDataStoreExtensions
 AndroidX.DataStore.Core.IInterProcessCoordinator
 AndroidX.DataStore.Core.IInterProcessCoordinator.GetVersion(Kotlin.Coroutines.IContinuation! p0) -> Java.Lang.Object?
 AndroidX.DataStore.Core.IInterProcessCoordinator.IncrementAndGetVersion(Kotlin.Coroutines.IContinuation! p0) -> Java.Lang.Object?
 AndroidX.DataStore.Core.IInterProcessCoordinator.Lock(Kotlin.Jvm.Functions.IFunction1! block, Kotlin.Coroutines.IContinuation! p1) -> Java.Lang.Object?
 AndroidX.DataStore.Core.IInterProcessCoordinator.TryLock(Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! p1) -> Java.Lang.Object?
 AndroidX.DataStore.Core.IInterProcessCoordinator.UpdateNotifications.get -> Xamarin.KotlinX.Coroutines.Flow.IFlow!
+AndroidX.DataStore.Core.IInterProcessCoordinatorExtensions
 AndroidX.DataStore.Core.IReadScope
 AndroidX.DataStore.Core.IReadScope.ReadData(Kotlin.Coroutines.IContinuation! p0) -> Java.Lang.Object?
+AndroidX.DataStore.Core.IReadScopeExtensions
 AndroidX.DataStore.Core.ISerializer
 AndroidX.DataStore.Core.ISerializer.DefaultValue.get -> Java.Lang.Object?
 AndroidX.DataStore.Core.ISerializer.ReadFrom(System.IO.Stream! input, Kotlin.Coroutines.IContinuation! p1) -> Java.Lang.Object?
 AndroidX.DataStore.Core.ISerializer.WriteTo(Java.Lang.Object? t, System.IO.Stream! output, Kotlin.Coroutines.IContinuation! p2) -> Java.Lang.Object?
+AndroidX.DataStore.Core.ISerializerExtensions
 AndroidX.DataStore.Core.IStorage
 AndroidX.DataStore.Core.IStorage.CreateConnection() -> AndroidX.DataStore.Core.IStorageConnection!
 AndroidX.DataStore.Core.IStorageConnection
 AndroidX.DataStore.Core.IStorageConnection.Coordinator.get -> AndroidX.DataStore.Core.IInterProcessCoordinator!
 AndroidX.DataStore.Core.IStorageConnection.ReadScope(Kotlin.Jvm.Functions.IFunction3! block, Kotlin.Coroutines.IContinuation! p1) -> Java.Lang.Object?
 AndroidX.DataStore.Core.IStorageConnection.WriteScope(Kotlin.Jvm.Functions.IFunction2! block, Kotlin.Coroutines.IContinuation! p1) -> Java.Lang.Object?
+AndroidX.DataStore.Core.IStorageConnectionExtensions
 AndroidX.DataStore.Core.IWriteScope
 AndroidX.DataStore.Core.IWriteScope.WriteData(Java.Lang.Object? value, Kotlin.Coroutines.IContinuation! p1) -> Java.Lang.Object?
+AndroidX.DataStore.Core.IWriteScopeExtensions
 AndroidX.DataStore.Core.InterProcessCoordinatorKt
 AndroidX.DataStore.Core.InterProcessCoordinator_jvmKt
 AndroidX.DataStore.Core.MultiProcessCoordinatorKt
@@ -80,6 +94,7 @@ AndroidX.DataStore.Core.MultiProcessDataStoreFactory
 AndroidX.DataStore.Core.MultiProcessDataStoreFactory.Create(AndroidX.DataStore.Core.ISerializer! serializer, AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler? corruptionHandler, Kotlin.Jvm.Functions.IFunction0! produceFile) -> AndroidX.DataStore.Core.IDataStore!
 AndroidX.DataStore.Core.MultiProcessDataStoreFactory.Create(AndroidX.DataStore.Core.ISerializer! serializer, AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler? corruptionHandler, System.Collections.IList! migrations, Kotlin.Jvm.Functions.IFunction0! produceFile) -> AndroidX.DataStore.Core.IDataStore!
 AndroidX.DataStore.Core.MultiProcessDataStoreFactory.Create(AndroidX.DataStore.Core.ISerializer! serializer, AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler? corruptionHandler, System.Collections.IList! migrations, Xamarin.KotlinX.Coroutines.ICoroutineScope! scope, Kotlin.Jvm.Functions.IFunction0! produceFile) -> AndroidX.DataStore.Core.IDataStore!
+AndroidX.DataStore.Core.MultiProcessDataStoreFactory.Create(AndroidX.DataStore.Core.ISerializer! serializer, AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler? corruptionHandler, System.Collections.IList! migrations, Xamarin.KotlinX.Coroutines.ICoroutineScope! scope, System.Func<Java.IO.File!>! produceFile) -> AndroidX.DataStore.Core.IDataStore!
 AndroidX.DataStore.Core.MultiProcessDataStoreFactory.Create(AndroidX.DataStore.Core.ISerializer! serializer, Kotlin.Jvm.Functions.IFunction0! produceFile) -> AndroidX.DataStore.Core.IDataStore!
 AndroidX.DataStore.Core.MultiProcessDataStoreFactory.Create(AndroidX.DataStore.Core.IStorage! storage) -> AndroidX.DataStore.Core.IDataStore!
 AndroidX.DataStore.Core.MultiProcessDataStoreFactory.Create(AndroidX.DataStore.Core.IStorage! storage, AndroidX.DataStore.Core.Handlers.ReplaceFileCorruptionHandler? corruptionHandler) -> AndroidX.DataStore.Core.IDataStore!
@@ -88,6 +103,7 @@ AndroidX.DataStore.Core.MultiProcessDataStoreFactory.Create(AndroidX.DataStore.C
 AndroidX.DataStore.Core.MulticastFileObserver_androidKt
 AndroidX.DataStore.Core.MutexUtilsKt
 AndroidX.DataStore.Core.StorageConnectionKt
+AndroidX.DataStore.Core.StorageConnectionKtExtensions
 AndroidX.DataStore.Core.Util.DataStoreScopeUtilKt
 AndroidX.DataStore.Core.Util.DirectBootUtil_androidKt
 override AndroidX.DataStore.Core.Actual_jvmKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -113,12 +129,48 @@ override AndroidX.DataStore.Core.StorageConnectionKt.JniPeerMembers.get -> Java.
 override AndroidX.DataStore.Core.Util.DataStoreScopeUtilKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.DataStore.Core.Util.DirectBootUtil_androidKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 static AndroidX.DataStore.Core.CloseableKt.Use(Java.Lang.Object! obj, Kotlin.Jvm.Functions.IFunction1! block) -> Java.Lang.Object?
+static AndroidX.DataStore.Core.CloseableKt.Use(Java.Lang.Object! obj, System.Func<Java.Lang.Object?, Java.Lang.Object?>! block) -> Java.Lang.Object?
 static AndroidX.DataStore.Core.DataStoreFactory.Instance.get -> AndroidX.DataStore.Core.DataStoreFactory!
 static AndroidX.DataStore.Core.DeviceProtectedDataStoreFile.InvokeDeviceProtectedDataStoreFile(Android.Content.Context! obj, string! fileName) -> Java.IO.File!
+static AndroidX.DataStore.Core.DeviceProtectedDataStoreFileExtensions.InvokeDeviceProtectedDataStoreFile(this Android.Content.Context! obj, string! fileName) -> Java.IO.File!
 static AndroidX.DataStore.Core.DirectBootExceptionUtilKt.WrapExceptionIfDueToDirectBoot(string? parentDirPath, Java.Lang.Exception! exception) -> Java.Lang.Exception!
+static AndroidX.DataStore.Core.ICorruptionHandlerExtensions.HandleCorruptionAsync(this AndroidX.DataStore.Core.ICorruptionHandler! self, AndroidX.DataStore.Core.CorruptionException! ex, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.ICurrentDataProviderStoreExtensions.CurrentDataAsync(this AndroidX.DataStore.Core.ICurrentDataProviderStore! self, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IDataMigrationExtensions.CleanUpAsync(this AndroidX.DataStore.Core.IDataMigration! self, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static AndroidX.DataStore.Core.IDataMigrationExtensions.MigrateAsync(this AndroidX.DataStore.Core.IDataMigration! self, Java.Lang.Object? currentData, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IDataMigrationExtensions.ShouldMigrateAsync(this AndroidX.DataStore.Core.IDataMigration! self, Java.Lang.Object? currentData, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+static AndroidX.DataStore.Core.IDataStoreExtensions.DataAsAsyncEnumerable(this AndroidX.DataStore.Core.IDataStore! self, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IDataStoreExtensions.UpdateDataAsync(this AndroidX.DataStore.Core.IDataStore! self, Kotlin.Jvm.Functions.IFunction2! transform, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IDataStoreExtensions.UpdateDataAsync(this AndroidX.DataStore.Core.IDataStore! self, System.Func<Java.Lang.Object?, Java.Lang.Object?>! transform, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IDataStoreExtensions.UpdateDataAsync(this AndroidX.DataStore.Core.IDataStore! self, System.Func<Java.Lang.Object?, System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! transform, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IInterProcessCoordinatorExtensions.GetVersionAsync(this AndroidX.DataStore.Core.IInterProcessCoordinator! self, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
+static AndroidX.DataStore.Core.IInterProcessCoordinatorExtensions.IncrementAndGetVersionAsync(this AndroidX.DataStore.Core.IInterProcessCoordinator! self, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
+static AndroidX.DataStore.Core.IInterProcessCoordinatorExtensions.LockAsync(this AndroidX.DataStore.Core.IInterProcessCoordinator! self, Kotlin.Jvm.Functions.IFunction1! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IInterProcessCoordinatorExtensions.LockAsync(this AndroidX.DataStore.Core.IInterProcessCoordinator! self, System.Func<Java.Lang.Object?>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IInterProcessCoordinatorExtensions.LockAsync(this AndroidX.DataStore.Core.IInterProcessCoordinator! self, System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IInterProcessCoordinatorExtensions.TryLockAsync(this AndroidX.DataStore.Core.IInterProcessCoordinator! self, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IInterProcessCoordinatorExtensions.TryLockAsync(this AndroidX.DataStore.Core.IInterProcessCoordinator! self, System.Func<bool, Java.Lang.Object?>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IInterProcessCoordinatorExtensions.TryLockAsync(this AndroidX.DataStore.Core.IInterProcessCoordinator! self, System.Func<bool, System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IInterProcessCoordinatorExtensions.UpdateNotificationsAsAsyncEnumerable(this AndroidX.DataStore.Core.IInterProcessCoordinator! self, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Java.Lang.Object!>!
+static AndroidX.DataStore.Core.IReadScopeExtensions.ReadDataAsync(this AndroidX.DataStore.Core.IReadScope! self, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.ISerializerExtensions.ReadFromAsync(this AndroidX.DataStore.Core.ISerializer! self, System.IO.Stream! input, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.ISerializerExtensions.WriteToAsync(this AndroidX.DataStore.Core.ISerializer! self, Java.Lang.Object? t, System.IO.Stream! output, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static AndroidX.DataStore.Core.IStorageConnectionExtensions.ReadScopeAsync(this AndroidX.DataStore.Core.IStorageConnection! self, Kotlin.Jvm.Functions.IFunction3! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IStorageConnectionExtensions.ReadScopeAsync(this AndroidX.DataStore.Core.IStorageConnection! self, System.Func<Java.Lang.Object!, bool, Java.Lang.Object?>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IStorageConnectionExtensions.ReadScopeAsync(this AndroidX.DataStore.Core.IStorageConnection! self, System.Func<Java.Lang.Object!, bool, System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.IStorageConnectionExtensions.WriteScopeAsync(this AndroidX.DataStore.Core.IStorageConnection! self, Kotlin.Jvm.Functions.IFunction2! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static AndroidX.DataStore.Core.IStorageConnectionExtensions.WriteScopeAsync(this AndroidX.DataStore.Core.IStorageConnection! self, System.Action<Java.Lang.Object!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static AndroidX.DataStore.Core.IStorageConnectionExtensions.WriteScopeAsync(this AndroidX.DataStore.Core.IStorageConnection! self, System.Func<Java.Lang.Object!, System.Threading.CancellationToken, System.Threading.Tasks.Task!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static AndroidX.DataStore.Core.IWriteScopeExtensions.WriteDataAsync(this AndroidX.DataStore.Core.IWriteScope! self, Java.Lang.Object? value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 static AndroidX.DataStore.Core.InterProcessCoordinatorKt.CreateSingleProcessCoordinator(string! filePath) -> AndroidX.DataStore.Core.IInterProcessCoordinator!
 static AndroidX.DataStore.Core.InterProcessCoordinator_jvmKt.CreateSingleProcessCoordinator(Java.IO.File! file) -> AndroidX.DataStore.Core.IInterProcessCoordinator!
 static AndroidX.DataStore.Core.MultiProcessCoordinatorKt.CreateMultiProcessCoordinator(Kotlin.Coroutines.ICoroutineContext! context, Java.IO.File! file) -> AndroidX.DataStore.Core.IInterProcessCoordinator!
 static AndroidX.DataStore.Core.MultiProcessDataStoreFactory.Instance.get -> AndroidX.DataStore.Core.MultiProcessDataStoreFactory!
 static AndroidX.DataStore.Core.StorageConnectionKt.ReadData(AndroidX.DataStore.Core.IStorageConnection! obj, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.DataStore.Core.StorageConnectionKt.ReadDataAsync(AndroidX.DataStore.Core.IStorageConnection! obj, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
 static AndroidX.DataStore.Core.StorageConnectionKt.WriteData(AndroidX.DataStore.Core.IStorageConnection! obj, Java.Lang.Object? value, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.DataStore.Core.StorageConnectionKt.WriteDataAsync(AndroidX.DataStore.Core.IStorageConnection! obj, Java.Lang.Object? value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static AndroidX.DataStore.Core.StorageConnectionKtExtensions.ReadData(this AndroidX.DataStore.Core.IStorageConnection! obj, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.DataStore.Core.StorageConnectionKtExtensions.ReadDataAsync(this AndroidX.DataStore.Core.IStorageConnection! obj, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.DataStore.Core.StorageConnectionKtExtensions.WriteData(this AndroidX.DataStore.Core.IStorageConnection! obj, Java.Lang.Object? value, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.DataStore.Core.StorageConnectionKtExtensions.WriteDataAsync(this AndroidX.DataStore.Core.IStorageConnection! obj, Java.Lang.Object? value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!

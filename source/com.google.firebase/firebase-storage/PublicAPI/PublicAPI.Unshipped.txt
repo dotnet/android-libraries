@@ -2,9 +2,11 @@
 Firebase.Storage.BuildConfig
 Firebase.Storage.BuildConfig.BuildConfig() -> void
 Firebase.Storage.CancellableTask
+Firebase.Storage.CancellableTask.AddOnProgressListener(System.Action<Java.Lang.IRunnable?>! p0, Firebase.Storage.IOnProgressListener! p1) -> Firebase.Storage.CancellableTask!
 Firebase.Storage.CancellableTask.CancellableTask() -> void
 Firebase.Storage.CancellableTask.CancellableTask(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.Storage.ControllableTask
+Firebase.Storage.ControllableTask.AddOnPausedListener(System.Action<Java.Lang.IRunnable?>! p0, Firebase.Storage.IOnPausedListener! p1) -> Firebase.Storage.ControllableTask!
 Firebase.Storage.ControllableTask.ControllableTask() -> void
 Firebase.Storage.ControllableTask.ControllableTask(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.Storage.FileDownloadTask
@@ -98,6 +100,7 @@ Firebase.Storage.StorageException
 Firebase.Storage.StorageException.IErrorCode
 Firebase.Storage.StorageException.StorageException(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.Storage.StorageKt
+Firebase.Storage.StorageKtExtensions
 Firebase.Storage.StorageMetadata
 Firebase.Storage.StorageMetadata.Builder
 Firebase.Storage.StorageMetadata.Builder.Builder() -> void
@@ -108,6 +111,7 @@ Firebase.Storage.StorageMetadata.StorageMetadata(nint javaReference, Android.Run
 Firebase.Storage.StorageReference
 Firebase.Storage.StorageReference.DeleteAsync() -> System.Threading.Tasks.Task!
 Firebase.Storage.StorageReference.GetDownloadUrlAsync() -> System.Threading.Tasks.Task<Android.Net.Uri!>!
+Firebase.Storage.StorageReference.GetStream(System.Action<Firebase.Storage.StreamDownloadTask.TaskSnapshot!, System.IO.Stream!>! processor) -> Firebase.Storage.StreamDownloadTask!
 Firebase.Storage.StorageReference.StorageReference(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.Storage.StorageRegistrar
 Firebase.Storage.StorageRegistrar.StorageRegistrar() -> void
@@ -176,105 +180,50 @@ const Firebase.Storage.StorageException.ErrorRetryLimitExceeded = -13030 -> int
 const Firebase.Storage.StorageException.ErrorUnknown = -13000 -> int
 override Firebase.Storage.BuildConfig.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Storage.CancellableTask.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.CancellableTask.ThresholdClass.get -> nint
-override Firebase.Storage.CancellableTask.ThresholdType.get -> System.Type!
 override Firebase.Storage.ControllableTask.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.ControllableTask.ThresholdClass.get -> nint
-override Firebase.Storage.ControllableTask.ThresholdType.get -> System.Type!
 override Firebase.Storage.FileDownloadTask.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Storage.FileDownloadTask.RawResult.get -> Java.Lang.Object!
 override Firebase.Storage.FileDownloadTask.TaskSnapshot.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.FileDownloadTask.TaskSnapshot.ThresholdClass.get -> nint
-override Firebase.Storage.FileDownloadTask.TaskSnapshot.ThresholdType.get -> System.Type!
-override Firebase.Storage.FileDownloadTask.ThresholdClass.get -> nint
-override Firebase.Storage.FileDownloadTask.ThresholdType.get -> System.Type!
 override Firebase.Storage.FirebaseStorage.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.FirebaseStorage.ThresholdClass.get -> nint
-override Firebase.Storage.FirebaseStorage.ThresholdType.get -> System.Type!
 override Firebase.Storage.FirebaseStorageKtxRegistrar.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Storage.Internal.ActivityLifecycleListener.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Internal.ActivityLifecycleListener.ThresholdClass.get -> nint
-override Firebase.Storage.Internal.ActivityLifecycleListener.ThresholdType.get -> System.Type!
 override Firebase.Storage.Internal.AdaptiveStreamBuffer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Internal.AdaptiveStreamBuffer.ThresholdClass.get -> nint
-override Firebase.Storage.Internal.AdaptiveStreamBuffer.ThresholdType.get -> System.Type!
 override Firebase.Storage.Internal.ExponentialBackoffSender.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Internal.ExponentialBackoffSender.ThresholdClass.get -> nint
-override Firebase.Storage.Internal.ExponentialBackoffSender.ThresholdType.get -> System.Type!
 override Firebase.Storage.Internal.Slashes.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Internal.Slashes.ThresholdClass.get -> nint
-override Firebase.Storage.Internal.Slashes.ThresholdType.get -> System.Type!
 override Firebase.Storage.Internal.SleeperImpl.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Internal.SleeperImpl.ThresholdClass.get -> nint
-override Firebase.Storage.Internal.SleeperImpl.ThresholdType.get -> System.Type!
 override Firebase.Storage.Internal.SmartHandler.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Internal.SmartHandler.ThresholdClass.get -> nint
-override Firebase.Storage.Internal.SmartHandler.ThresholdType.get -> System.Type!
 override Firebase.Storage.Internal.StorageReferenceUri.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Internal.StorageReferenceUri.ThresholdClass.get -> nint
-override Firebase.Storage.Internal.StorageReferenceUri.ThresholdType.get -> System.Type!
 override Firebase.Storage.Internal.Util.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Internal.Util.ThresholdClass.get -> nint
-override Firebase.Storage.Internal.Util.ThresholdType.get -> System.Type!
 override Firebase.Storage.ListResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Storage.Network.Connection.HttpURLConnectionFactoryImpl.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Network.Connection.HttpURLConnectionFactoryImpl.ThresholdClass.get -> nint
-override Firebase.Storage.Network.Connection.HttpURLConnectionFactoryImpl.ThresholdType.get -> System.Type!
 override Firebase.Storage.Network.DeleteNetworkRequest.Action.get -> string!
 override Firebase.Storage.Network.DeleteNetworkRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Network.DeleteNetworkRequest.ThresholdClass.get -> nint
-override Firebase.Storage.Network.DeleteNetworkRequest.ThresholdType.get -> System.Type!
 override Firebase.Storage.Network.GetMetadataNetworkRequest.Action.get -> string!
 override Firebase.Storage.Network.GetMetadataNetworkRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Network.GetMetadataNetworkRequest.ThresholdClass.get -> nint
-override Firebase.Storage.Network.GetMetadataNetworkRequest.ThresholdType.get -> System.Type!
 override Firebase.Storage.Network.GetNetworkRequest.Action.get -> string!
 override Firebase.Storage.Network.GetNetworkRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Network.GetNetworkRequest.ThresholdClass.get -> nint
-override Firebase.Storage.Network.GetNetworkRequest.ThresholdType.get -> System.Type!
 override Firebase.Storage.Network.ListNetworkRequest.Action.get -> string!
 override Firebase.Storage.Network.ListNetworkRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Network.ListNetworkRequest.ThresholdClass.get -> nint
-override Firebase.Storage.Network.ListNetworkRequest.ThresholdType.get -> System.Type!
 override Firebase.Storage.Network.NetworkRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Network.NetworkRequest.ThresholdClass.get -> nint
-override Firebase.Storage.Network.NetworkRequest.ThresholdType.get -> System.Type!
 override Firebase.Storage.Network.ResumableUploadByteRequest.Action.get -> string!
 override Firebase.Storage.Network.ResumableUploadByteRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Network.ResumableUploadByteRequest.ThresholdClass.get -> nint
-override Firebase.Storage.Network.ResumableUploadByteRequest.ThresholdType.get -> System.Type!
 override Firebase.Storage.Network.ResumableUploadCancelRequest.Action.get -> string!
 override Firebase.Storage.Network.ResumableUploadCancelRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Network.ResumableUploadCancelRequest.ThresholdClass.get -> nint
-override Firebase.Storage.Network.ResumableUploadCancelRequest.ThresholdType.get -> System.Type!
 override Firebase.Storage.Network.ResumableUploadQueryRequest.Action.get -> string!
 override Firebase.Storage.Network.ResumableUploadQueryRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Network.ResumableUploadQueryRequest.ThresholdClass.get -> nint
-override Firebase.Storage.Network.ResumableUploadQueryRequest.ThresholdType.get -> System.Type!
 override Firebase.Storage.Network.ResumableUploadStartRequest.Action.get -> string!
 override Firebase.Storage.Network.ResumableUploadStartRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Network.ResumableUploadStartRequest.ThresholdClass.get -> nint
-override Firebase.Storage.Network.ResumableUploadStartRequest.ThresholdType.get -> System.Type!
 override Firebase.Storage.Network.UpdateMetadataNetworkRequest.Action.get -> string!
 override Firebase.Storage.Network.UpdateMetadataNetworkRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.Network.UpdateMetadataNetworkRequest.ThresholdClass.get -> nint
-override Firebase.Storage.Network.UpdateMetadataNetworkRequest.ThresholdType.get -> System.Type!
 override Firebase.Storage.StorageException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.StorageException.ThresholdClass.get -> nint
-override Firebase.Storage.StorageException.ThresholdType.get -> System.Type!
 override Firebase.Storage.StorageKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Storage.StorageMetadata.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.StorageMetadata.Builder.ThresholdClass.get -> nint
-override Firebase.Storage.StorageMetadata.Builder.ThresholdType.get -> System.Type!
 override Firebase.Storage.StorageMetadata.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.StorageMetadata.ThresholdClass.get -> nint
-override Firebase.Storage.StorageMetadata.ThresholdType.get -> System.Type!
 override Firebase.Storage.StorageReference.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.StorageReference.ThresholdClass.get -> nint
-override Firebase.Storage.StorageReference.ThresholdType.get -> System.Type!
 override Firebase.Storage.StorageRegistrar.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.StorageRegistrar.ThresholdClass.get -> nint
-override Firebase.Storage.StorageRegistrar.ThresholdType.get -> System.Type!
+override Firebase.Storage.StorageTask.AddOnCompleteListener(Android.App.Activity! activity, Android.Gms.Tasks.IOnCompleteListener! listener) -> Firebase.Storage.StorageTask!
+override Firebase.Storage.StorageTask.AddOnCompleteListener(Android.Gms.Tasks.IOnCompleteListener! listener) -> Firebase.Storage.StorageTask!
+override Firebase.Storage.StorageTask.AddOnCompleteListener(Java.Util.Concurrent.IExecutor! executor, Android.Gms.Tasks.IOnCompleteListener! listener) -> Firebase.Storage.StorageTask!
 override Firebase.Storage.StorageTask.AddOnFailureListener(Android.App.Activity! activity, Android.Gms.Tasks.IOnFailureListener! listener) -> Android.Gms.Tasks.Task!
 override Firebase.Storage.StorageTask.AddOnFailureListener(Android.Gms.Tasks.IOnFailureListener! listener) -> Android.Gms.Tasks.Task!
 override Firebase.Storage.StorageTask.AddOnFailureListener(Java.Util.Concurrent.IExecutor! executor, Android.Gms.Tasks.IOnFailureListener! listener) -> Android.Gms.Tasks.Task!
@@ -305,32 +254,16 @@ override Firebase.Storage.StorageTask.OnSuccessTask(Java.Util.Concurrent.IExecut
 override Firebase.Storage.StorageTask.Pause() -> bool
 override Firebase.Storage.StorageTask.Resume() -> bool
 override Firebase.Storage.StorageTask.SnapshotBase.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.StorageTask.SnapshotBase.ThresholdClass.get -> nint
-override Firebase.Storage.StorageTask.SnapshotBase.ThresholdType.get -> System.Type!
-override Firebase.Storage.StorageTask.ThresholdClass.get -> nint
-override Firebase.Storage.StorageTask.ThresholdType.get -> System.Type!
 override Firebase.Storage.StorageTaskScheduler.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.StorageTaskScheduler.ThresholdClass.get -> nint
-override Firebase.Storage.StorageTaskScheduler.ThresholdType.get -> System.Type!
 override Firebase.Storage.StreamDownloadTask.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Storage.StreamDownloadTask.RawResult.get -> Java.Lang.Object!
 override Firebase.Storage.StreamDownloadTask.TaskSnapshot.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.StreamDownloadTask.TaskSnapshot.ThresholdClass.get -> nint
-override Firebase.Storage.StreamDownloadTask.TaskSnapshot.ThresholdType.get -> System.Type!
-override Firebase.Storage.StreamDownloadTask.ThresholdClass.get -> nint
-override Firebase.Storage.StreamDownloadTask.ThresholdType.get -> System.Type!
 override Firebase.Storage.TaskState.InProgress.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Storage.TaskState.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Storage.TaskState.Paused.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.TaskState.ThresholdClass.get -> nint
-override Firebase.Storage.TaskState.ThresholdType.get -> System.Type!
 override Firebase.Storage.UploadTask.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Storage.UploadTask.RawResult.get -> Java.Lang.Object!
 override Firebase.Storage.UploadTask.TaskSnapshot.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Storage.UploadTask.TaskSnapshot.ThresholdClass.get -> nint
-override Firebase.Storage.UploadTask.TaskSnapshot.ThresholdType.get -> System.Type!
-override Firebase.Storage.UploadTask.ThresholdClass.get -> nint
-override Firebase.Storage.UploadTask.ThresholdType.get -> System.Type!
 static Firebase.Storage.FirebaseStorage.GetInstance(Firebase.FirebaseApp! app) -> Firebase.Storage.FirebaseStorage!
 static Firebase.Storage.FirebaseStorage.GetInstance(Firebase.FirebaseApp! app, string! url) -> Firebase.Storage.FirebaseStorage!
 static Firebase.Storage.FirebaseStorage.GetInstance(string! url) -> Firebase.Storage.FirebaseStorage!
@@ -364,11 +297,31 @@ static Firebase.Storage.StorageKt.Component3(Firebase.Storage.UploadTask.TaskSna
 static Firebase.Storage.StorageKt.Component4(Firebase.Storage.UploadTask.TaskSnapshot! obj) -> Android.Net.Uri?
 static Firebase.Storage.StorageKt.GetStorage(Firebase.Firebase! obj) -> Firebase.Storage.FirebaseStorage!
 static Firebase.Storage.StorageKt.GetTaskState(Firebase.Storage.StorageTask! obj) -> Xamarin.KotlinX.Coroutines.Flow.IFlow!
+static Firebase.Storage.StorageKt.GetTaskStateAsAsyncEnumerable(Firebase.Storage.StorageTask! obj, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Java.Lang.Object!>!
 static Firebase.Storage.StorageKt.Storage(Firebase.Firebase! obj, Firebase.FirebaseApp! app) -> Firebase.Storage.FirebaseStorage!
 static Firebase.Storage.StorageKt.Storage(Firebase.Firebase! obj, Firebase.FirebaseApp! app, string! url) -> Firebase.Storage.FirebaseStorage!
 static Firebase.Storage.StorageKt.Storage(Firebase.Firebase! obj, string! url) -> Firebase.Storage.FirebaseStorage!
 static Firebase.Storage.StorageKt.StorageMetadata(Kotlin.Jvm.Functions.IFunction1! init) -> Firebase.Storage.StorageMetadata!
+static Firebase.Storage.StorageKt.StorageMetadata(System.Action<Firebase.Storage.StorageMetadata.Builder!>! init) -> Firebase.Storage.StorageMetadata!
+static Firebase.Storage.StorageKtExtensions.Component1(this Firebase.Storage.FileDownloadTask.TaskSnapshot! obj) -> long
+static Firebase.Storage.StorageKtExtensions.Component1(this Firebase.Storage.ListResult! obj) -> System.Collections.Generic.IList<Firebase.Storage.StorageReference!>!
+static Firebase.Storage.StorageKtExtensions.Component1(this Firebase.Storage.StreamDownloadTask.TaskSnapshot! obj) -> long
+static Firebase.Storage.StorageKtExtensions.Component1(this Firebase.Storage.UploadTask.TaskSnapshot! obj) -> long
+static Firebase.Storage.StorageKtExtensions.Component2(this Firebase.Storage.FileDownloadTask.TaskSnapshot! obj) -> long
+static Firebase.Storage.StorageKtExtensions.Component2(this Firebase.Storage.ListResult! obj) -> System.Collections.Generic.IList<Firebase.Storage.StorageReference!>!
+static Firebase.Storage.StorageKtExtensions.Component2(this Firebase.Storage.StreamDownloadTask.TaskSnapshot! obj) -> long
+static Firebase.Storage.StorageKtExtensions.Component2(this Firebase.Storage.UploadTask.TaskSnapshot! obj) -> long
+static Firebase.Storage.StorageKtExtensions.Component3(this Firebase.Storage.ListResult! obj) -> string?
+static Firebase.Storage.StorageKtExtensions.Component3(this Firebase.Storage.StreamDownloadTask.TaskSnapshot! obj) -> System.IO.Stream!
+static Firebase.Storage.StorageKtExtensions.Component3(this Firebase.Storage.UploadTask.TaskSnapshot! obj) -> Firebase.Storage.StorageMetadata?
+static Firebase.Storage.StorageKtExtensions.Component4(this Firebase.Storage.UploadTask.TaskSnapshot! obj) -> Android.Net.Uri?
+static Firebase.Storage.StorageKtExtensions.GetStorage(this Firebase.Firebase! obj) -> Firebase.Storage.FirebaseStorage!
+static Firebase.Storage.StorageKtExtensions.GetTaskState(this Firebase.Storage.StorageTask! obj) -> Xamarin.KotlinX.Coroutines.Flow.IFlow!
+static Firebase.Storage.StorageKtExtensions.Storage(this Firebase.Firebase! obj, Firebase.FirebaseApp! app) -> Firebase.Storage.FirebaseStorage!
+static Firebase.Storage.StorageKtExtensions.Storage(this Firebase.Firebase! obj, Firebase.FirebaseApp! app, string! url) -> Firebase.Storage.FirebaseStorage!
+static Firebase.Storage.StorageKtExtensions.Storage(this Firebase.Firebase! obj, string! url) -> Firebase.Storage.FirebaseStorage!
 static Firebase.Storage.StorageTaskScheduler.InitializeExecutors(Java.Util.Concurrent.IExecutor! firebaseExecutor, Java.Util.Concurrent.IExecutor! uiExecutor) -> void
+static Firebase.Storage.StorageTaskScheduler.InitializeExecutors(System.Action<Java.Lang.IRunnable?>! firebaseExecutor, System.Action<Java.Lang.IRunnable?>! uiExecutor) -> void
 static Firebase.Storage.StorageTaskScheduler.Instance.get -> Firebase.Storage.StorageTaskScheduler?
 static Firebase.Storage.StorageTaskScheduler.SInstance.get -> Firebase.Storage.StorageTaskScheduler?
 static Firebase.Storage.StorageTaskScheduler.SInstance.set -> void
@@ -493,9 +446,6 @@ virtual Firebase.Storage.StorageReference.Storage.get -> Firebase.Storage.Fireba
 virtual Firebase.Storage.StorageReference.Stream.get -> Firebase.Storage.StreamDownloadTask!
 virtual Firebase.Storage.StorageReference.UpdateMetadata(Firebase.Storage.StorageMetadata! metadata) -> Android.Gms.Tasks.Task!
 virtual Firebase.Storage.StorageRegistrar.Components.get -> System.Collections.Generic.IList<Firebase.Components.Component!>?
-virtual Firebase.Storage.StorageTask.AddOnCompleteListener(Android.App.Activity! activity, Android.Gms.Tasks.IOnCompleteListener! listener) -> Firebase.Storage.StorageTask!
-virtual Firebase.Storage.StorageTask.AddOnCompleteListener(Android.Gms.Tasks.IOnCompleteListener! listener) -> Firebase.Storage.StorageTask!
-virtual Firebase.Storage.StorageTask.AddOnCompleteListener(Java.Util.Concurrent.IExecutor! executor, Android.Gms.Tasks.IOnCompleteListener! listener) -> Firebase.Storage.StorageTask!
 virtual Firebase.Storage.StorageTask.OnCanceled() -> void
 virtual Firebase.Storage.StorageTask.OnFailure() -> void
 virtual Firebase.Storage.StorageTask.OnPaused() -> void

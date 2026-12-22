@@ -1,5 +1,6 @@
 ﻿#nullable enable
 KotlinX.Serialization.Builtins.BuiltinSerializersKt
+KotlinX.Serialization.Builtins.BuiltinSerializersKtExtensions
 KotlinX.Serialization.Builtins.InstantComponentSerializer
 KotlinX.Serialization.Builtins.InstantComponentSerializer.Descriptor.get -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
 KotlinX.Serialization.Builtins.InstantComponentSerializer.Deserialize(KotlinX.Serialization.Encoding.IDecoder! decoder) -> Java.Lang.Object!
@@ -16,13 +17,16 @@ KotlinX.Serialization.ContextualSerializer.ContextualSerializer(Kotlin.Reflect.I
 KotlinX.Serialization.ContextualSerializer.ContextualSerializer(Kotlin.Reflect.IKClass! serializableClass, KotlinX.Serialization.IKSerializer? fallbackSerializer, KotlinX.Serialization.IKSerializer![]! typeArgumentsSerializers) -> void
 KotlinX.Serialization.ContextualSerializer.Descriptor.get -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
 KotlinX.Serialization.ContextualSerializer.Deserialize(KotlinX.Serialization.Encoding.IDecoder! decoder) -> Java.Lang.Object!
-KotlinX.Serialization.ContextualSerializer.Serialize(KotlinX.Serialization.Encoding.IEncoder! encoder, Java.Lang.Object! value) -> void
+KotlinX.Serialization.ContextualSerializer.Serialize(KotlinX.Serialization.Encoding.IEncoder! encoder, Java.Lang.Object? value) -> void
 KotlinX.Serialization.Descriptors.ClassSerialDescriptorBuilder
 KotlinX.Serialization.Descriptors.ClassSerialDescriptorBuilder.Annotations.get -> System.Collections.Generic.IList<Java.Lang.Annotation.IAnnotation!>!
 KotlinX.Serialization.Descriptors.ClassSerialDescriptorBuilder.Annotations.set -> void
+KotlinX.Serialization.Descriptors.ClassSerialDescriptorBuilder.Element(string! elementName, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor) -> void
+KotlinX.Serialization.Descriptors.ClassSerialDescriptorBuilder.Element(string! elementName, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, System.Collections.Generic.IList<Java.Lang.Annotation.IAnnotation!>! annotations) -> void
 KotlinX.Serialization.Descriptors.ClassSerialDescriptorBuilder.Element(string! elementName, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, System.Collections.Generic.IList<Java.Lang.Annotation.IAnnotation!>! annotations, bool isOptional) -> void
 KotlinX.Serialization.Descriptors.ClassSerialDescriptorBuilder.SerialName.get -> string!
 KotlinX.Serialization.Descriptors.ContextAwareKt
+KotlinX.Serialization.Descriptors.ContextAwareKtExtensions
 KotlinX.Serialization.Descriptors.ISerialDescriptor
 KotlinX.Serialization.Descriptors.ISerialDescriptor.Annotations.get -> System.Collections.Generic.IList<Java.Lang.Annotation.IAnnotation!>!
 KotlinX.Serialization.Descriptors.ISerialDescriptor.ElementsCount.get -> int
@@ -52,7 +56,9 @@ KotlinX.Serialization.Descriptors.PrimitiveKind.SHORT
 KotlinX.Serialization.Descriptors.PrimitiveKind.STRING
 KotlinX.Serialization.Descriptors.SerialDescriptorDefaultImpls
 KotlinX.Serialization.Descriptors.SerialDescriptorKt
+KotlinX.Serialization.Descriptors.SerialDescriptorKtExtensions
 KotlinX.Serialization.Descriptors.SerialDescriptorsKt
+KotlinX.Serialization.Descriptors.SerialDescriptorsKtExtensions
 KotlinX.Serialization.Descriptors.SerialKind
 KotlinX.Serialization.Descriptors.SerialKind.CONTEXTUAL
 KotlinX.Serialization.Descriptors.SerialKind.ENUM
@@ -100,10 +106,13 @@ KotlinX.Serialization.Encoding.CompositeDecoderDefaultImpls
 KotlinX.Serialization.Encoding.CompositeEncoderDefaultImpls
 KotlinX.Serialization.Encoding.DecoderDefaultImpls
 KotlinX.Serialization.Encoding.DecodingKt
+KotlinX.Serialization.Encoding.DecodingKtExtensions
 KotlinX.Serialization.Encoding.EncoderDefaultImpls
 KotlinX.Serialization.Encoding.EncodingKt
+KotlinX.Serialization.Encoding.EncodingKtExtensions
 KotlinX.Serialization.Encoding.IChunkedDecoder
 KotlinX.Serialization.Encoding.IChunkedDecoder.DecodeStringChunked(Kotlin.Jvm.Functions.IFunction1! consumeChunk) -> void
+KotlinX.Serialization.Encoding.IChunkedDecoderExtensions
 KotlinX.Serialization.Encoding.ICompositeDecoder
 KotlinX.Serialization.Encoding.ICompositeDecoder.Companion.get -> KotlinX.Serialization.Encoding.CompositeDecoderCompanion!
 KotlinX.Serialization.Encoding.ICompositeDecoder.DecodeBooleanElement(KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int index) -> bool
@@ -116,8 +125,10 @@ KotlinX.Serialization.Encoding.ICompositeDecoder.DecodeFloatElement(KotlinX.Seri
 KotlinX.Serialization.Encoding.ICompositeDecoder.DecodeInlineElement(KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int index) -> KotlinX.Serialization.Encoding.IDecoder!
 KotlinX.Serialization.Encoding.ICompositeDecoder.DecodeIntElement(KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int index) -> int
 KotlinX.Serialization.Encoding.ICompositeDecoder.DecodeLongElement(KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int index) -> long
+KotlinX.Serialization.Encoding.ICompositeDecoder.DecodeNullableSerializableElement(KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int index, KotlinX.Serialization.IDeserializationStrategy! deserializer) -> Java.Lang.Object?
 KotlinX.Serialization.Encoding.ICompositeDecoder.DecodeNullableSerializableElement(KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int index, KotlinX.Serialization.IDeserializationStrategy! deserializer, Java.Lang.Object? previousValue) -> Java.Lang.Object?
 KotlinX.Serialization.Encoding.ICompositeDecoder.DecodeSequentially() -> bool
+KotlinX.Serialization.Encoding.ICompositeDecoder.DecodeSerializableElement(KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int index, KotlinX.Serialization.IDeserializationStrategy! deserializer) -> Java.Lang.Object?
 KotlinX.Serialization.Encoding.ICompositeDecoder.DecodeSerializableElement(KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int index, KotlinX.Serialization.IDeserializationStrategy! deserializer, Java.Lang.Object? previousValue) -> Java.Lang.Object?
 KotlinX.Serialization.Encoding.ICompositeDecoder.DecodeShortElement(KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int index) -> short
 KotlinX.Serialization.Encoding.ICompositeDecoder.DecodeStringElement(KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int index) -> string!
@@ -182,7 +193,7 @@ KotlinX.Serialization.IDeserializationStrategy
 KotlinX.Serialization.IDeserializationStrategy.Descriptor.get -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
 KotlinX.Serialization.IDeserializationStrategy.Deserialize(KotlinX.Serialization.Encoding.IDecoder! decoder) -> Java.Lang.Object?
 KotlinX.Serialization.IEncodeDefault
-KotlinX.Serialization.IEncodeDefault.Mode() -> KotlinX.Serialization.EncodeDefaultMode?
+KotlinX.Serialization.IEncodeDefault.Mode() -> KotlinX.Serialization.EncodeDefaultMode!
 KotlinX.Serialization.IExperimentalSerializationApi
 KotlinX.Serialization.IInheritableSerialInfo
 KotlinX.Serialization.IInternalSerializationApi
@@ -197,7 +208,7 @@ KotlinX.Serialization.ISerialFormat
 KotlinX.Serialization.ISerialFormat.SerializersModule.get -> KotlinX.Serialization.Modules.SerializersModule!
 KotlinX.Serialization.ISerialInfo
 KotlinX.Serialization.ISerialName
-KotlinX.Serialization.ISerialName.Value() -> string?
+KotlinX.Serialization.ISerialName.Value() -> string!
 KotlinX.Serialization.ISerializable
 KotlinX.Serialization.ISerializable.With() -> Java.Lang.Class?
 KotlinX.Serialization.ISerializationStrategy
@@ -234,25 +245,34 @@ KotlinX.Serialization.Modules.ISerializersModuleCollector.Polymorphic(Kotlin.Ref
 KotlinX.Serialization.Modules.ISerializersModuleCollector.PolymorphicDefault(Kotlin.Reflect.IKClass! baseClass, Kotlin.Jvm.Functions.IFunction1! defaultDeserializerProvider) -> void
 KotlinX.Serialization.Modules.ISerializersModuleCollector.PolymorphicDefaultDeserializer(Kotlin.Reflect.IKClass! baseClass, Kotlin.Jvm.Functions.IFunction1! defaultDeserializerProvider) -> void
 KotlinX.Serialization.Modules.ISerializersModuleCollector.PolymorphicDefaultSerializer(Kotlin.Reflect.IKClass! baseClass, Kotlin.Jvm.Functions.IFunction1! defaultSerializerProvider) -> void
+KotlinX.Serialization.Modules.ISerializersModuleCollectorExtensions
 KotlinX.Serialization.Modules.PolymorphicModuleBuilder
 KotlinX.Serialization.Modules.PolymorphicModuleBuilder.Default(Kotlin.Jvm.Functions.IFunction1! defaultSerializerProvider) -> void
+KotlinX.Serialization.Modules.PolymorphicModuleBuilder.Default(System.Func<string?, Java.Lang.Object?>! defaultSerializerProvider) -> void
 KotlinX.Serialization.Modules.PolymorphicModuleBuilder.DefaultDeserializer(Kotlin.Jvm.Functions.IFunction1! defaultDeserializerProvider) -> void
+KotlinX.Serialization.Modules.PolymorphicModuleBuilder.DefaultDeserializer(System.Func<string?, Java.Lang.Object?>! defaultDeserializerProvider) -> void
 KotlinX.Serialization.Modules.PolymorphicModuleBuilder.Subclass(Kotlin.Reflect.IKClass! subclass, KotlinX.Serialization.IKSerializer! serializer) -> void
 KotlinX.Serialization.Modules.PolymorphicModuleBuilder.SubclassesOfSealed(KotlinX.Serialization.IKSerializer! serializer) -> void
 KotlinX.Serialization.Modules.PolymorphicModuleBuilderKt
 KotlinX.Serialization.Modules.SerializersModule
+KotlinX.Serialization.Modules.SerializersModule.GetContextual(Kotlin.Reflect.IKClass! kClass) -> KotlinX.Serialization.IKSerializer?
 KotlinX.Serialization.Modules.SerializersModule.SerializersModule(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 KotlinX.Serialization.Modules.SerializersModuleBuilder
 KotlinX.Serialization.Modules.SerializersModuleBuilder.Contextual(Kotlin.Reflect.IKClass! kClass, Kotlin.Jvm.Functions.IFunction1! provider) -> void
 KotlinX.Serialization.Modules.SerializersModuleBuilder.Contextual(Kotlin.Reflect.IKClass! kClass, KotlinX.Serialization.IKSerializer! serializer) -> void
+KotlinX.Serialization.Modules.SerializersModuleBuilder.Contextual(Kotlin.Reflect.IKClass! kClass, System.Func<Java.Lang.Object!, Java.Lang.Object!>! provider) -> void
 KotlinX.Serialization.Modules.SerializersModuleBuilder.Include(KotlinX.Serialization.Modules.SerializersModule! module) -> void
 KotlinX.Serialization.Modules.SerializersModuleBuilder.Polymorphic(Kotlin.Reflect.IKClass! baseClass, Kotlin.Reflect.IKClass! actualClass, KotlinX.Serialization.IKSerializer! actualSerializer) -> void
 KotlinX.Serialization.Modules.SerializersModuleBuilder.PolymorphicDefault(Kotlin.Reflect.IKClass! baseClass, Kotlin.Jvm.Functions.IFunction1! defaultDeserializerProvider) -> void
 KotlinX.Serialization.Modules.SerializersModuleBuilder.PolymorphicDefaultDeserializer(Kotlin.Reflect.IKClass! baseClass, Kotlin.Jvm.Functions.IFunction1! defaultDeserializerProvider) -> void
+KotlinX.Serialization.Modules.SerializersModuleBuilder.PolymorphicDefaultDeserializer(Kotlin.Reflect.IKClass! baseClass, System.Func<string?, Java.Lang.Object?>! defaultDeserializerProvider) -> void
 KotlinX.Serialization.Modules.SerializersModuleBuilder.PolymorphicDefaultSerializer(Kotlin.Reflect.IKClass! baseClass, Kotlin.Jvm.Functions.IFunction1! defaultSerializerProvider) -> void
+KotlinX.Serialization.Modules.SerializersModuleBuilder.PolymorphicDefaultSerializer(Kotlin.Reflect.IKClass! baseClass, System.Func<Java.Lang.Object?, Java.Lang.Object?>! defaultSerializerProvider) -> void
 KotlinX.Serialization.Modules.SerializersModuleBuildersKt
+KotlinX.Serialization.Modules.SerializersModuleBuildersKtExtensions
 KotlinX.Serialization.Modules.SerializersModuleCollectorDefaultImpls
 KotlinX.Serialization.Modules.SerializersModuleKt
+KotlinX.Serialization.Modules.SerializersModuleKtExtensions
 KotlinX.Serialization.PolymorphicAttribute
 KotlinX.Serialization.PolymorphicAttribute.PolymorphicAttribute() -> void
 KotlinX.Serialization.PolymorphicSerializerKt
@@ -261,11 +281,12 @@ KotlinX.Serialization.RequiredAttribute.RequiredAttribute() -> void
 KotlinX.Serialization.SealedSerializationApiAttribute
 KotlinX.Serialization.SealedSerializationApiAttribute.SealedSerializationApiAttribute() -> void
 KotlinX.Serialization.SerialFormatKt
+KotlinX.Serialization.SerialFormatKtExtensions
 KotlinX.Serialization.SerialInfoAttribute
 KotlinX.Serialization.SerialInfoAttribute.SerialInfoAttribute() -> void
 KotlinX.Serialization.SerialNameAttribute
 KotlinX.Serialization.SerialNameAttribute.SerialNameAttribute() -> void
-KotlinX.Serialization.SerialNameAttribute.Value.get -> string?
+KotlinX.Serialization.SerialNameAttribute.Value.get -> string!
 KotlinX.Serialization.SerialNameAttribute.Value.set -> void
 KotlinX.Serialization.SerializableAttribute
 KotlinX.Serialization.SerializableAttribute.SerializableAttribute() -> void
@@ -313,8 +334,6 @@ override KotlinX.Serialization.Descriptors.ContextAwareKt.JniPeerMembers.get -> 
 override KotlinX.Serialization.Descriptors.PolymorphicKind.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.PolymorphicKind.OPEN.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.PolymorphicKind.SEALED.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Descriptors.PolymorphicKind.ThresholdClass.get -> nint
-override KotlinX.Serialization.Descriptors.PolymorphicKind.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Descriptors.PrimitiveKind.BOOLEAN.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.PrimitiveKind.BYTE.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.PrimitiveKind.CHAR.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -325,30 +344,20 @@ override KotlinX.Serialization.Descriptors.PrimitiveKind.JniPeerMembers.get -> J
 override KotlinX.Serialization.Descriptors.PrimitiveKind.LONG.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.PrimitiveKind.SHORT.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.PrimitiveKind.STRING.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Descriptors.PrimitiveKind.ThresholdClass.get -> nint
-override KotlinX.Serialization.Descriptors.PrimitiveKind.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Descriptors.SerialDescriptorDefaultImpls.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.SerialDescriptorKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.SerialDescriptorsKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.SerialKind.CONTEXTUAL.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.SerialKind.ENUM.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.SerialKind.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Descriptors.SerialKind.ThresholdClass.get -> nint
-override KotlinX.Serialization.Descriptors.SerialKind.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Descriptors.StructureKind.CLASS.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.StructureKind.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.StructureKind.LIST.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.StructureKind.MAP.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Descriptors.StructureKind.OBJECT.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Descriptors.StructureKind.ThresholdClass.get -> nint
-override KotlinX.Serialization.Descriptors.StructureKind.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.EncodeDefaultMode.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Encoding.AbstractDecoder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Encoding.AbstractDecoder.ThresholdClass.get -> nint
-override KotlinX.Serialization.Encoding.AbstractDecoder.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Encoding.AbstractEncoder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Encoding.AbstractEncoder.ThresholdClass.get -> nint
-override KotlinX.Serialization.Encoding.AbstractEncoder.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Encoding.CompositeDecoderCompanion.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Encoding.CompositeDecoderDefaultImpls.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Encoding.CompositeEncoderDefaultImpls.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -360,8 +369,6 @@ override KotlinX.Serialization.MissingFieldException.JniPeerMembers.get -> Java.
 override KotlinX.Serialization.Modules.PolymorphicModuleBuilder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Modules.PolymorphicModuleBuilderKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Modules.SerializersModule.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Modules.SerializersModule.ThresholdClass.get -> nint
-override KotlinX.Serialization.Modules.SerializersModule.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Modules.SerializersModuleBuilder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Modules.SerializersModuleBuildersKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Modules.SerializersModuleCollectorDefaultImpls.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -369,8 +376,6 @@ override KotlinX.Serialization.Modules.SerializersModuleKt.JniPeerMembers.get ->
 override KotlinX.Serialization.PolymorphicSerializerKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.SerialFormatKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.SerializationException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.SerializationException.ThresholdClass.get -> nint
-override KotlinX.Serialization.SerializationException.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.SerializersCacheKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.SerializersKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 static KotlinX.Serialization.Builtins.BuiltinSerializersKt.ArraySerializer(Kotlin.Reflect.IKClass! kClass, KotlinX.Serialization.IKSerializer! elementSerializer) -> KotlinX.Serialization.IKSerializer!
@@ -387,7 +392,6 @@ static KotlinX.Serialization.Builtins.BuiltinSerializersKt.MapEntrySerializer(Ko
 static KotlinX.Serialization.Builtins.BuiltinSerializersKt.MapSerializer(KotlinX.Serialization.IKSerializer! keySerializer, KotlinX.Serialization.IKSerializer! valueSerializer) -> KotlinX.Serialization.IKSerializer!
 static KotlinX.Serialization.Builtins.BuiltinSerializersKt.NothingSerializer() -> KotlinX.Serialization.IKSerializer!
 static KotlinX.Serialization.Builtins.BuiltinSerializersKt.PairSerializer(KotlinX.Serialization.IKSerializer! keySerializer, KotlinX.Serialization.IKSerializer! valueSerializer) -> KotlinX.Serialization.IKSerializer!
-static KotlinX.Serialization.Builtins.BuiltinSerializersKt.Serializer(Kotlin.Time.Duration.CompanionStatic! obj) -> KotlinX.Serialization.IKSerializer!
 static KotlinX.Serialization.Builtins.BuiltinSerializersKt.Serializer(Kotlin.Time.Instant.CompanionStatic! obj) -> KotlinX.Serialization.IKSerializer!
 static KotlinX.Serialization.Builtins.BuiltinSerializersKt.Serializer(Kotlin.Unit! obj) -> KotlinX.Serialization.IKSerializer!
 static KotlinX.Serialization.Builtins.BuiltinSerializersKt.Serializer(Kotlin.Uuid.Uuid.CompanionStatic! obj) -> KotlinX.Serialization.IKSerializer!
@@ -398,11 +402,18 @@ static KotlinX.Serialization.Builtins.BuiltinSerializersKt.UByteArraySerializer(
 static KotlinX.Serialization.Builtins.BuiltinSerializersKt.UIntArraySerializer() -> KotlinX.Serialization.IKSerializer!
 static KotlinX.Serialization.Builtins.BuiltinSerializersKt.ULongArraySerializer() -> KotlinX.Serialization.IKSerializer!
 static KotlinX.Serialization.Builtins.BuiltinSerializersKt.UShortArraySerializer() -> KotlinX.Serialization.IKSerializer!
+static KotlinX.Serialization.Builtins.BuiltinSerializersKtExtensions.GetNullable(this KotlinX.Serialization.IKSerializer! obj) -> KotlinX.Serialization.IKSerializer!
+static KotlinX.Serialization.Builtins.BuiltinSerializersKtExtensions.Serializer(this Kotlin.Time.Instant.CompanionStatic! obj) -> KotlinX.Serialization.IKSerializer!
+static KotlinX.Serialization.Builtins.BuiltinSerializersKtExtensions.Serializer(this Kotlin.Unit! obj) -> KotlinX.Serialization.IKSerializer!
+static KotlinX.Serialization.Builtins.BuiltinSerializersKtExtensions.Serializer(this Kotlin.Uuid.Uuid.CompanionStatic! obj) -> KotlinX.Serialization.IKSerializer!
 static KotlinX.Serialization.Builtins.InstantComponentSerializer.Instance.get -> KotlinX.Serialization.Builtins.InstantComponentSerializer!
 static KotlinX.Serialization.Builtins.LongAsStringSerializer.Instance.get -> KotlinX.Serialization.Builtins.LongAsStringSerializer!
 static KotlinX.Serialization.Descriptors.ContextAwareKt.GetCapturedKClass(KotlinX.Serialization.Descriptors.ISerialDescriptor! obj) -> Kotlin.Reflect.IKClass?
 static KotlinX.Serialization.Descriptors.ContextAwareKt.GetContextualDescriptor(KotlinX.Serialization.Modules.SerializersModule! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor) -> KotlinX.Serialization.Descriptors.ISerialDescriptor?
 static KotlinX.Serialization.Descriptors.ContextAwareKt.GetPolymorphicDescriptors(KotlinX.Serialization.Modules.SerializersModule! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor) -> System.Collections.Generic.IList<KotlinX.Serialization.Descriptors.ISerialDescriptor!>!
+static KotlinX.Serialization.Descriptors.ContextAwareKtExtensions.GetCapturedKClass(this KotlinX.Serialization.Descriptors.ISerialDescriptor! obj) -> Kotlin.Reflect.IKClass?
+static KotlinX.Serialization.Descriptors.ContextAwareKtExtensions.GetContextualDescriptor(this KotlinX.Serialization.Modules.SerializersModule! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor) -> KotlinX.Serialization.Descriptors.ISerialDescriptor?
+static KotlinX.Serialization.Descriptors.ContextAwareKtExtensions.GetPolymorphicDescriptors(this KotlinX.Serialization.Modules.SerializersModule! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor) -> System.Collections.Generic.IList<KotlinX.Serialization.Descriptors.ISerialDescriptor!>!
 static KotlinX.Serialization.Descriptors.PolymorphicKind.OPEN.Instance.get -> KotlinX.Serialization.Descriptors.PolymorphicKind.OPEN!
 static KotlinX.Serialization.Descriptors.PolymorphicKind.SEALED.Instance.get -> KotlinX.Serialization.Descriptors.PolymorphicKind.SEALED!
 static KotlinX.Serialization.Descriptors.PrimitiveKind.BOOLEAN.Instance.get -> KotlinX.Serialization.Descriptors.PrimitiveKind.BOOLEAN!
@@ -419,8 +430,14 @@ static KotlinX.Serialization.Descriptors.SerialDescriptorDefaultImpls.IsInline(K
 static KotlinX.Serialization.Descriptors.SerialDescriptorDefaultImpls.IsNullable(KotlinX.Serialization.Descriptors.ISerialDescriptor! _this) -> bool
 static KotlinX.Serialization.Descriptors.SerialDescriptorKt.GetElementDescriptors(KotlinX.Serialization.Descriptors.ISerialDescriptor! obj) -> Java.Lang.IIterable!
 static KotlinX.Serialization.Descriptors.SerialDescriptorKt.GetElementNames(KotlinX.Serialization.Descriptors.ISerialDescriptor! obj) -> Java.Lang.IIterable!
+static KotlinX.Serialization.Descriptors.SerialDescriptorKtExtensions.GetElementDescriptors(this KotlinX.Serialization.Descriptors.ISerialDescriptor! obj) -> Java.Lang.IIterable!
+static KotlinX.Serialization.Descriptors.SerialDescriptorKtExtensions.GetElementNames(this KotlinX.Serialization.Descriptors.ISerialDescriptor! obj) -> Java.Lang.IIterable!
+static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.BuildClassSerialDescriptor(string! serialName, KotlinX.Serialization.Descriptors.ISerialDescriptor![]! typeParameters) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
 static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.BuildClassSerialDescriptor(string! serialName, KotlinX.Serialization.Descriptors.ISerialDescriptor![]! typeParameters, Kotlin.Jvm.Functions.IFunction1! builderAction) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
+static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.BuildClassSerialDescriptor(string! serialName, KotlinX.Serialization.Descriptors.ISerialDescriptor![]! typeParameters, System.Action<KotlinX.Serialization.Descriptors.ClassSerialDescriptorBuilder!>! builderAction) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
+static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.BuildSerialDescriptor(string! serialName, KotlinX.Serialization.Descriptors.SerialKind! kind, KotlinX.Serialization.Descriptors.ISerialDescriptor![]! typeParameters) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
 static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.BuildSerialDescriptor(string! serialName, KotlinX.Serialization.Descriptors.SerialKind! kind, KotlinX.Serialization.Descriptors.ISerialDescriptor![]! typeParameters, Kotlin.Jvm.Functions.IFunction1! builder) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
+static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.BuildSerialDescriptor(string! serialName, KotlinX.Serialization.Descriptors.SerialKind! kind, KotlinX.Serialization.Descriptors.ISerialDescriptor![]! typeParameters, System.Action<KotlinX.Serialization.Descriptors.ClassSerialDescriptorBuilder!>! builder) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
 static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.GetNonNullOriginal(KotlinX.Serialization.Descriptors.ISerialDescriptor! obj) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
 static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.GetNullable(KotlinX.Serialization.Descriptors.ISerialDescriptor! obj) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
 static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.ListSerialDescriptor(KotlinX.Serialization.Descriptors.ISerialDescriptor! elementDescriptor) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
@@ -429,6 +446,8 @@ static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.PrimitiveSerialDesc
 static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.SerialDescriptor(Kotlin.Reflect.IKType! type) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
 static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.SerialDescriptor(string! serialName, KotlinX.Serialization.Descriptors.ISerialDescriptor! original) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
 static KotlinX.Serialization.Descriptors.SerialDescriptorsKt.SetSerialDescriptor(KotlinX.Serialization.Descriptors.ISerialDescriptor! elementDescriptor) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
+static KotlinX.Serialization.Descriptors.SerialDescriptorsKtExtensions.GetNonNullOriginal(this KotlinX.Serialization.Descriptors.ISerialDescriptor! obj) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
+static KotlinX.Serialization.Descriptors.SerialDescriptorsKtExtensions.GetNullable(this KotlinX.Serialization.Descriptors.ISerialDescriptor! obj) -> KotlinX.Serialization.Descriptors.ISerialDescriptor!
 static KotlinX.Serialization.Descriptors.SerialKind.CONTEXTUAL.Instance.get -> KotlinX.Serialization.Descriptors.SerialKind.CONTEXTUAL!
 static KotlinX.Serialization.Descriptors.SerialKind.ENUM.Instance.get -> KotlinX.Serialization.Descriptors.SerialKind.ENUM!
 static KotlinX.Serialization.Descriptors.StructureKind.CLASS.Instance.get -> KotlinX.Serialization.Descriptors.StructureKind.CLASS!
@@ -448,24 +467,44 @@ static KotlinX.Serialization.Encoding.CompositeEncoderDefaultImpls.ShouldEncodeE
 static KotlinX.Serialization.Encoding.DecoderDefaultImpls.DecodeNullableSerializableValue(KotlinX.Serialization.Encoding.IDecoder! _this, KotlinX.Serialization.IDeserializationStrategy! deserializer) -> Java.Lang.Object?
 static KotlinX.Serialization.Encoding.DecoderDefaultImpls.DecodeSerializableValue(KotlinX.Serialization.Encoding.IDecoder! _this, KotlinX.Serialization.IDeserializationStrategy! deserializer) -> Java.Lang.Object?
 static KotlinX.Serialization.Encoding.DecodingKt.DecodeStructure(KotlinX.Serialization.Encoding.IDecoder! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, Kotlin.Jvm.Functions.IFunction1! block) -> Java.Lang.Object?
+static KotlinX.Serialization.Encoding.DecodingKt.DecodeStructure(KotlinX.Serialization.Encoding.IDecoder! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, System.Func<KotlinX.Serialization.Encoding.ICompositeDecoder!, Java.Lang.Object?>! block) -> Java.Lang.Object?
+static KotlinX.Serialization.Encoding.DecodingKtExtensions.DecodeStructure(this KotlinX.Serialization.Encoding.IDecoder! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, Kotlin.Jvm.Functions.IFunction1! block) -> Java.Lang.Object?
 static KotlinX.Serialization.Encoding.EncoderDefaultImpls.BeginCollection(KotlinX.Serialization.Encoding.IEncoder! _this, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int collectionSize) -> KotlinX.Serialization.Encoding.ICompositeEncoder!
 static KotlinX.Serialization.Encoding.EncoderDefaultImpls.EncodeNotNullMark(KotlinX.Serialization.Encoding.IEncoder! _this) -> void
 static KotlinX.Serialization.Encoding.EncoderDefaultImpls.EncodeNullableSerializableValue(KotlinX.Serialization.Encoding.IEncoder! _this, KotlinX.Serialization.ISerializationStrategy! serializer, Java.Lang.Object? value) -> void
 static KotlinX.Serialization.Encoding.EncoderDefaultImpls.EncodeSerializableValue(KotlinX.Serialization.Encoding.IEncoder! _this, KotlinX.Serialization.ISerializationStrategy! serializer, Java.Lang.Object? value) -> void
 static KotlinX.Serialization.Encoding.EncodingKt.EncodeCollection(KotlinX.Serialization.Encoding.IEncoder! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, System.Collections.ICollection! collection, Kotlin.Jvm.Functions.IFunction3! block) -> void
+static KotlinX.Serialization.Encoding.EncodingKt.EncodeCollection(KotlinX.Serialization.Encoding.IEncoder! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, System.Collections.ICollection! collection, System.Action<KotlinX.Serialization.Encoding.ICompositeEncoder!, int, Java.Lang.Object?>! block) -> void
 static KotlinX.Serialization.Encoding.EncodingKt.EncodeCollection(KotlinX.Serialization.Encoding.IEncoder! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int collectionSize, Kotlin.Jvm.Functions.IFunction1! block) -> void
+static KotlinX.Serialization.Encoding.EncodingKt.EncodeCollection(KotlinX.Serialization.Encoding.IEncoder! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int collectionSize, System.Action<KotlinX.Serialization.Encoding.ICompositeEncoder!>! block) -> void
 static KotlinX.Serialization.Encoding.EncodingKt.EncodeStructure(KotlinX.Serialization.Encoding.IEncoder! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, Kotlin.Jvm.Functions.IFunction1! block) -> void
+static KotlinX.Serialization.Encoding.EncodingKt.EncodeStructure(KotlinX.Serialization.Encoding.IEncoder! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, System.Action<KotlinX.Serialization.Encoding.ICompositeEncoder!>! block) -> void
+static KotlinX.Serialization.Encoding.EncodingKtExtensions.EncodeCollection(this KotlinX.Serialization.Encoding.IEncoder! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, System.Collections.ICollection! collection, Kotlin.Jvm.Functions.IFunction3! block) -> void
+static KotlinX.Serialization.Encoding.EncodingKtExtensions.EncodeCollection(this KotlinX.Serialization.Encoding.IEncoder! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, int collectionSize, Kotlin.Jvm.Functions.IFunction1! block) -> void
+static KotlinX.Serialization.Encoding.EncodingKtExtensions.EncodeStructure(this KotlinX.Serialization.Encoding.IEncoder! obj, KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor, Kotlin.Jvm.Functions.IFunction1! block) -> void
+static KotlinX.Serialization.Encoding.IChunkedDecoderExtensions.DecodeStringChunked(this KotlinX.Serialization.Encoding.IChunkedDecoder! self, System.Action<string!>! consumeChunk) -> void
+static KotlinX.Serialization.Modules.ISerializersModuleCollectorExtensions.Contextual(this KotlinX.Serialization.Modules.ISerializersModuleCollector! self, Kotlin.Reflect.IKClass! kClass, System.Func<Java.Lang.Object!, Java.Lang.Object!>! provider) -> void
+static KotlinX.Serialization.Modules.ISerializersModuleCollectorExtensions.PolymorphicDefault(this KotlinX.Serialization.Modules.ISerializersModuleCollector! self, Kotlin.Reflect.IKClass! baseClass, System.Func<string?, Java.Lang.Object?>! defaultDeserializerProvider) -> void
+static KotlinX.Serialization.Modules.ISerializersModuleCollectorExtensions.PolymorphicDefaultDeserializer(this KotlinX.Serialization.Modules.ISerializersModuleCollector! self, Kotlin.Reflect.IKClass! baseClass, System.Func<string?, Java.Lang.Object?>! defaultDeserializerProvider) -> void
+static KotlinX.Serialization.Modules.ISerializersModuleCollectorExtensions.PolymorphicDefaultSerializer(this KotlinX.Serialization.Modules.ISerializersModuleCollector! self, Kotlin.Reflect.IKClass! baseClass, System.Func<Java.Lang.Object?, Java.Lang.Object?>! defaultSerializerProvider) -> void
 static KotlinX.Serialization.Modules.SerializersModuleBuildersKt.EmptySerializersModule() -> KotlinX.Serialization.Modules.SerializersModule!
 static KotlinX.Serialization.Modules.SerializersModuleBuildersKt.Polymorphic(KotlinX.Serialization.Modules.SerializersModuleBuilder! obj, Kotlin.Reflect.IKClass! baseClass, KotlinX.Serialization.IKSerializer? baseSerializer, Kotlin.Jvm.Functions.IFunction1! builderAction) -> void
+static KotlinX.Serialization.Modules.SerializersModuleBuildersKt.Polymorphic(KotlinX.Serialization.Modules.SerializersModuleBuilder! obj, Kotlin.Reflect.IKClass! baseClass, KotlinX.Serialization.IKSerializer? baseSerializer, System.Action<Java.Lang.Object!>! builderAction) -> void
 static KotlinX.Serialization.Modules.SerializersModuleBuildersKt.SerializersModule(Kotlin.Jvm.Functions.IFunction1! builderAction) -> KotlinX.Serialization.Modules.SerializersModule!
+static KotlinX.Serialization.Modules.SerializersModuleBuildersKt.SerializersModule(System.Action<KotlinX.Serialization.Modules.SerializersModuleBuilder!>! builderAction) -> KotlinX.Serialization.Modules.SerializersModule!
 static KotlinX.Serialization.Modules.SerializersModuleBuildersKt.SerializersModuleOf(Kotlin.Reflect.IKClass! kClass, KotlinX.Serialization.IKSerializer! serializer) -> KotlinX.Serialization.Modules.SerializersModule!
+static KotlinX.Serialization.Modules.SerializersModuleBuildersKtExtensions.Polymorphic(this KotlinX.Serialization.Modules.SerializersModuleBuilder! obj, Kotlin.Reflect.IKClass! baseClass, KotlinX.Serialization.IKSerializer? baseSerializer, Kotlin.Jvm.Functions.IFunction1! builderAction) -> void
 static KotlinX.Serialization.Modules.SerializersModuleCollectorDefaultImpls.Contextual(KotlinX.Serialization.Modules.ISerializersModuleCollector! _this, Kotlin.Reflect.IKClass! kClass, KotlinX.Serialization.IKSerializer! serializer) -> void
 static KotlinX.Serialization.Modules.SerializersModuleCollectorDefaultImpls.PolymorphicDefault(KotlinX.Serialization.Modules.ISerializersModuleCollector! _this, Kotlin.Reflect.IKClass! baseClass, Kotlin.Jvm.Functions.IFunction1! defaultDeserializerProvider) -> void
 static KotlinX.Serialization.Modules.SerializersModuleKt.EmptySerializersModule.get -> KotlinX.Serialization.Modules.SerializersModule!
 static KotlinX.Serialization.Modules.SerializersModuleKt.OverwriteWith(KotlinX.Serialization.Modules.SerializersModule! obj, KotlinX.Serialization.Modules.SerializersModule! other) -> KotlinX.Serialization.Modules.SerializersModule!
 static KotlinX.Serialization.Modules.SerializersModuleKt.Plus(KotlinX.Serialization.Modules.SerializersModule! obj, KotlinX.Serialization.Modules.SerializersModule! other) -> KotlinX.Serialization.Modules.SerializersModule!
+static KotlinX.Serialization.Modules.SerializersModuleKtExtensions.OverwriteWith(this KotlinX.Serialization.Modules.SerializersModule! obj, KotlinX.Serialization.Modules.SerializersModule! other) -> KotlinX.Serialization.Modules.SerializersModule!
+static KotlinX.Serialization.Modules.SerializersModuleKtExtensions.Plus(this KotlinX.Serialization.Modules.SerializersModule! obj, KotlinX.Serialization.Modules.SerializersModule! other) -> KotlinX.Serialization.Modules.SerializersModule!
 static KotlinX.Serialization.SerialFormatKt.DecodeFromHexString(KotlinX.Serialization.IBinaryFormat! obj, KotlinX.Serialization.IDeserializationStrategy! deserializer, string! hex) -> Java.Lang.Object?
 static KotlinX.Serialization.SerialFormatKt.EncodeToHexString(KotlinX.Serialization.IBinaryFormat! obj, KotlinX.Serialization.ISerializationStrategy! serializer, Java.Lang.Object? value) -> string!
+static KotlinX.Serialization.SerialFormatKtExtensions.DecodeFromHexString(this KotlinX.Serialization.IBinaryFormat! obj, KotlinX.Serialization.IDeserializationStrategy! deserializer, string! hex) -> Java.Lang.Object?
+static KotlinX.Serialization.SerialFormatKtExtensions.EncodeToHexString(this KotlinX.Serialization.IBinaryFormat! obj, KotlinX.Serialization.ISerializationStrategy! serializer, Java.Lang.Object? value) -> string!
 static KotlinX.Serialization.SerializersKt.ModuleThenPolymorphic(KotlinX.Serialization.Modules.SerializersModule! module, Kotlin.Reflect.IKClass! kClass) -> KotlinX.Serialization.IKSerializer!
 static KotlinX.Serialization.SerializersKt.ModuleThenPolymorphic(KotlinX.Serialization.Modules.SerializersModule! module, Kotlin.Reflect.IKClass! kClass, KotlinX.Serialization.IKSerializer![]! argSerializers) -> KotlinX.Serialization.IKSerializer!
 static KotlinX.Serialization.SerializersKt.NoCompiledSerializer(KotlinX.Serialization.Modules.SerializersModule! module, Kotlin.Reflect.IKClass! kClass) -> KotlinX.Serialization.IKSerializer!

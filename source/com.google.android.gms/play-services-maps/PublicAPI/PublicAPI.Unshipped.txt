@@ -207,6 +207,8 @@ Android.Gms.Maps.GoogleMap.SetOnPolylineClickListener(Android.Gms.Maps.GoogleMap
 Android.Gms.Maps.GoogleMap.SetPadding(int left, int top, int right, int bottom) -> void
 Android.Gms.Maps.GoogleMap.Snapshot(Android.Gms.Maps.GoogleMap.ISnapshotReadyCallback! callback) -> void
 Android.Gms.Maps.GoogleMap.Snapshot(Android.Gms.Maps.GoogleMap.ISnapshotReadyCallback! callback, Android.Graphics.Bitmap? bitmap) -> void
+Android.Gms.Maps.GoogleMap.Snapshot(System.Action<Android.Graphics.Bitmap?>! callback) -> void
+Android.Gms.Maps.GoogleMap.Snapshot(System.Action<Android.Graphics.Bitmap?>! callback, Android.Graphics.Bitmap? bitmap) -> void
 Android.Gms.Maps.GoogleMap.StopAnimation() -> void
 Android.Gms.Maps.GoogleMap.TrafficEnabled.get -> bool
 Android.Gms.Maps.GoogleMap.TrafficEnabled.set -> void
@@ -270,11 +272,13 @@ Android.Gms.Maps.LocationSourceOnLocationChangedEventArgs
 Android.Gms.Maps.LocationSourceOnLocationChangedEventArgs.Location.get -> Android.Locations.Location!
 Android.Gms.Maps.LocationSourceOnLocationChangedEventArgs.LocationSourceOnLocationChangedEventArgs(Android.Locations.Location! location) -> void
 Android.Gms.Maps.MapFragment
+Android.Gms.Maps.MapFragment.GetMapAsync(System.Action<Android.Gms.Maps.GoogleMap!>! callback) -> void
 Android.Gms.Maps.MapFragment.MapFragment() -> void
 Android.Gms.Maps.MapFragment.MapFragment(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Android.Gms.Maps.MapFragment.OnEnterAmbient(Android.OS.Bundle? ambientDetails) -> void
 Android.Gms.Maps.MapFragment.OnExitAmbient() -> void
 Android.Gms.Maps.MapView
+Android.Gms.Maps.MapView.GetMapAsync(System.Action<Android.Gms.Maps.GoogleMap!>! callback) -> void
 Android.Gms.Maps.MapView.MapView(Android.Content.Context! context) -> void
 Android.Gms.Maps.MapView.MapView(Android.Content.Context! context, Android.Gms.Maps.GoogleMapOptions? options) -> void
 Android.Gms.Maps.MapView.MapView(Android.Content.Context! context, Android.Util.IAttributeSet! attrs, int defStyle) -> void
@@ -587,7 +591,9 @@ Android.Gms.Maps.Model.PolygonOptions
 Android.Gms.Maps.Model.PolygonOptions.Add(Android.Gms.Maps.Model.LatLng! point) -> Android.Gms.Maps.Model.PolygonOptions!
 Android.Gms.Maps.Model.PolygonOptions.Add(params Android.Gms.Maps.Model.LatLng![]! points) -> Android.Gms.Maps.Model.PolygonOptions!
 Android.Gms.Maps.Model.PolygonOptions.AddAll(Java.Lang.IIterable! points) -> Android.Gms.Maps.Model.PolygonOptions!
+Android.Gms.Maps.Model.PolygonOptions.AddAll(System.Func<Java.Util.IIterator!>! points) -> Android.Gms.Maps.Model.PolygonOptions!
 Android.Gms.Maps.Model.PolygonOptions.AddHole(Java.Lang.IIterable! points) -> Android.Gms.Maps.Model.PolygonOptions!
+Android.Gms.Maps.Model.PolygonOptions.AddHole(System.Func<Java.Util.IIterator!>! points) -> Android.Gms.Maps.Model.PolygonOptions!
 Android.Gms.Maps.Model.PolygonOptions.Clickable(bool clickable) -> Android.Gms.Maps.Model.PolygonOptions!
 Android.Gms.Maps.Model.PolygonOptions.FillColor.get -> int
 Android.Gms.Maps.Model.PolygonOptions.Geodesic(bool geodesic) -> Android.Gms.Maps.Model.PolygonOptions!
@@ -642,7 +648,9 @@ Android.Gms.Maps.Model.PolylineOptions
 Android.Gms.Maps.Model.PolylineOptions.Add(Android.Gms.Maps.Model.LatLng! point) -> Android.Gms.Maps.Model.PolylineOptions!
 Android.Gms.Maps.Model.PolylineOptions.Add(params Android.Gms.Maps.Model.LatLng![]! points) -> Android.Gms.Maps.Model.PolylineOptions!
 Android.Gms.Maps.Model.PolylineOptions.AddAll(Java.Lang.IIterable! points) -> Android.Gms.Maps.Model.PolylineOptions!
+Android.Gms.Maps.Model.PolylineOptions.AddAll(System.Func<Java.Util.IIterator!>! points) -> Android.Gms.Maps.Model.PolylineOptions!
 Android.Gms.Maps.Model.PolylineOptions.AddAllSpans(Java.Lang.IIterable! spans) -> Android.Gms.Maps.Model.PolylineOptions!
+Android.Gms.Maps.Model.PolylineOptions.AddAllSpans(System.Func<Java.Util.IIterator!>! spans) -> Android.Gms.Maps.Model.PolylineOptions!
 Android.Gms.Maps.Model.PolylineOptions.AddSpan(Android.Gms.Maps.Model.StyleSpan! span) -> Android.Gms.Maps.Model.PolylineOptions!
 Android.Gms.Maps.Model.PolylineOptions.AddSpan(params Android.Gms.Maps.Model.StyleSpan![]! spans) -> Android.Gms.Maps.Model.PolylineOptions!
 Android.Gms.Maps.Model.PolylineOptions.Clickable(bool clickable) -> Android.Gms.Maps.Model.PolylineOptions!
@@ -779,6 +787,7 @@ Android.Gms.Maps.Model.TileOverlayOptions
 Android.Gms.Maps.Model.TileOverlayOptions.FadeIn.get -> bool
 Android.Gms.Maps.Model.TileOverlayOptions.InvokeFadeIn(bool fadeIn) -> Android.Gms.Maps.Model.TileOverlayOptions!
 Android.Gms.Maps.Model.TileOverlayOptions.InvokeTileProvider(Android.Gms.Maps.Model.ITileProvider! tileProvider) -> Android.Gms.Maps.Model.TileOverlayOptions!
+Android.Gms.Maps.Model.TileOverlayOptions.InvokeTileProvider(System.Func<int, int, int, Android.Gms.Maps.Model.Tile?>! tileProvider) -> Android.Gms.Maps.Model.TileOverlayOptions!
 Android.Gms.Maps.Model.TileOverlayOptions.InvokeTransparency(float transparency) -> Android.Gms.Maps.Model.TileOverlayOptions!
 Android.Gms.Maps.Model.TileOverlayOptions.InvokeZIndex(float zIndex) -> Android.Gms.Maps.Model.TileOverlayOptions!
 Android.Gms.Maps.Model.TileOverlayOptions.IsVisible.get -> bool
@@ -841,6 +850,7 @@ Android.Gms.Maps.StreetViewPanorama.StreetViewPanoramaLongClickEventArgs
 Android.Gms.Maps.StreetViewPanorama.StreetViewPanoramaLongClickEventArgs.Orientation.get -> Android.Gms.Maps.Model.StreetViewPanoramaOrientation!
 Android.Gms.Maps.StreetViewPanorama.StreetViewPanoramaLongClickEventArgs.StreetViewPanoramaLongClickEventArgs(Android.Gms.Maps.Model.StreetViewPanoramaOrientation! orientation) -> void
 Android.Gms.Maps.StreetViewPanoramaFragment
+Android.Gms.Maps.StreetViewPanoramaFragment.GetStreetViewPanoramaAsync(System.Action<Android.Gms.Maps.StreetViewPanorama!>! callback) -> void
 Android.Gms.Maps.StreetViewPanoramaFragment.StreetViewPanoramaFragment() -> void
 Android.Gms.Maps.StreetViewPanoramaFragment.StreetViewPanoramaFragment(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Android.Gms.Maps.StreetViewPanoramaOptions
@@ -867,6 +877,7 @@ Android.Gms.Maps.StreetViewPanoramaOptions.UseViewLifecycleInFragment.get -> Jav
 Android.Gms.Maps.StreetViewPanoramaOptions.UserNavigationEnabled.get -> Java.Lang.Boolean?
 Android.Gms.Maps.StreetViewPanoramaOptions.ZoomGesturesEnabled.get -> Java.Lang.Boolean?
 Android.Gms.Maps.StreetViewPanoramaView
+Android.Gms.Maps.StreetViewPanoramaView.GetStreetViewPanoramaAsync(System.Action<Android.Gms.Maps.StreetViewPanorama!>! callback) -> void
 Android.Gms.Maps.StreetViewPanoramaView.OnCreate(Android.OS.Bundle? savedInstanceState) -> void
 Android.Gms.Maps.StreetViewPanoramaView.OnLowMemory() -> void
 Android.Gms.Maps.StreetViewPanoramaView.OnPause() -> void
@@ -877,11 +888,13 @@ Android.Gms.Maps.StreetViewPanoramaView.StreetViewPanoramaView(Android.Content.C
 Android.Gms.Maps.StreetViewPanoramaView.StreetViewPanoramaView(Android.Content.Context! context, Android.Util.IAttributeSet! attrs, int defStyle) -> void
 Android.Gms.Maps.StreetViewPanoramaView.StreetViewPanoramaView(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Android.Gms.Maps.SupportMapFragment
+Android.Gms.Maps.SupportMapFragment.GetMapAsync(System.Action<Android.Gms.Maps.GoogleMap!>! callback) -> void
 Android.Gms.Maps.SupportMapFragment.OnEnterAmbient(Android.OS.Bundle? ambientDetails) -> void
 Android.Gms.Maps.SupportMapFragment.OnExitAmbient() -> void
 Android.Gms.Maps.SupportMapFragment.SupportMapFragment() -> void
 Android.Gms.Maps.SupportMapFragment.SupportMapFragment(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Android.Gms.Maps.SupportStreetViewPanoramaFragment
+Android.Gms.Maps.SupportStreetViewPanoramaFragment.GetStreetViewPanoramaAsync(System.Action<Android.Gms.Maps.StreetViewPanorama!>! callback) -> void
 Android.Gms.Maps.SupportStreetViewPanoramaFragment.SupportStreetViewPanoramaFragment() -> void
 Android.Gms.Maps.SupportStreetViewPanoramaFragment.SupportStreetViewPanoramaFragment(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Android.Gms.Maps.UiSettings
@@ -920,12 +933,14 @@ Google.Android.Gms.Maps.Internal.ICameraUpdateFactoryDelegate.ZoomOut() -> Andro
 Google.Android.Gms.Maps.Internal.ICameraUpdateFactoryDelegate.ZoomTo(float p0) -> Android.Gms.Dynamic.IObjectWrapper!
 Google.Android.Gms.Maps.Internal.IMapLifecycleDelegate
 Google.Android.Gms.Maps.Internal.IMapLifecycleDelegate.GetMapAsync(Android.Gms.Maps.IOnMapReadyCallback! p0) -> void
+Google.Android.Gms.Maps.Internal.IMapLifecycleDelegateExtensions
 Google.Android.Gms.Maps.Internal.IProjectionDelegate
 Google.Android.Gms.Maps.Internal.IProjectionDelegate.FromScreenLocation(Android.Gms.Dynamic.IObjectWrapper! p0) -> Android.Gms.Maps.Model.LatLng!
 Google.Android.Gms.Maps.Internal.IProjectionDelegate.ToScreenLocation(Android.Gms.Maps.Model.LatLng! p0) -> Android.Gms.Dynamic.IObjectWrapper!
 Google.Android.Gms.Maps.Internal.IProjectionDelegate.VisibleRegion.get -> Android.Gms.Maps.Model.VisibleRegion!
 Google.Android.Gms.Maps.Internal.IStreetViewLifecycleDelegate
 Google.Android.Gms.Maps.Internal.IStreetViewLifecycleDelegate.GetStreetViewPanoramaAsync(Android.Gms.Maps.IOnStreetViewPanoramaReadyCallback! p0) -> void
+Google.Android.Gms.Maps.Internal.IStreetViewLifecycleDelegateExtensions
 Google.Android.Gms.Maps.Internal.IUiSettingsDelegate
 Google.Android.Gms.Maps.Internal.IUiSettingsDelegate.CompassEnabled.get -> bool
 Google.Android.Gms.Maps.Internal.IUiSettingsDelegate.CompassEnabled.set -> void
@@ -998,25 +1013,15 @@ const Android.Gms.Maps.Model.PinConfig.Glyph.YCoordinateDp = 13 -> float
 override Android.Gms.Maps.CameraUpdate.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.CameraUpdateFactory.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.GoogleMap.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.GoogleMap.ThresholdClass.get -> nint
-override Android.Gms.Maps.GoogleMap.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.GoogleMapOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.GoogleMapOptions.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.MapFragment.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.MapFragment.ThresholdClass.get -> nint
-override Android.Gms.Maps.MapFragment.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.MapView.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.MapView.ThresholdClass.get -> nint
-override Android.Gms.Maps.MapView.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.MapsApiSettings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.MapsInitializer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.MapsInitializer.Renderer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.AdvancedMarker.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.AdvancedMarker.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.AdvancedMarker.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.AdvancedMarkerOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.AdvancedMarkerOptions.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.AdvancedMarkerOptions.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.BitmapDescriptor.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.BitmapDescriptorFactory.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.ButtCap.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -1024,8 +1029,6 @@ override Android.Gms.Maps.Model.CameraPosition.Builder.JniPeerMembers.get -> Jav
 override Android.Gms.Maps.Model.CameraPosition.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.CameraPosition.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.Cap.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.Cap.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.Cap.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.Cap.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.Circle.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.CircleOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -1034,8 +1037,6 @@ override Android.Gms.Maps.Model.Dash.JniPeerMembers.get -> Java.Interop.JniPeerM
 override Android.Gms.Maps.Model.DatasetFeature.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.Dot.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.Feature.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.Feature.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.Feature.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.FeatureClickEvent.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.FeatureLayer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.FeatureLayerOptions.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -1058,26 +1059,14 @@ override Android.Gms.Maps.Model.MapCapabilities.JniPeerMembers.get -> Java.Inter
 override Android.Gms.Maps.Model.MapStyleOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.MapStyleOptions.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.Marker.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.Marker.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.Marker.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.MarkerOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.MarkerOptions.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.MarkerOptions.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.MarkerOptions.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.PatternItem.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.PatternItem.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.PatternItem.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.PatternItem.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.PinConfig.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.PinConfig.Builder.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.PinConfig.Builder.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.PinConfig.Glyph.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.PinConfig.Glyph.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.PinConfig.Glyph.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.PinConfig.Glyph.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.PinConfig.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.PinConfig.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.PinConfig.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.PinConfig.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.PlaceFeature.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.PointOfInterest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -1092,29 +1081,17 @@ override Android.Gms.Maps.Model.RoundCap.JniPeerMembers.get -> Java.Interop.JniP
 override Android.Gms.Maps.Model.RuntimeRemoteException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.SpriteStyle.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.SpriteStyle.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.SpriteStyle.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.SpriteStyle.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.SquareCap.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.StampStyle.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.StampStyle.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.StampStyle.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.StreetViewPanoramaCamera.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.StreetViewPanoramaCamera.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.StreetViewPanoramaCamera.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.StreetViewPanoramaCamera.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.StreetViewPanoramaCamera.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.StreetViewPanoramaLink.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.StreetViewPanoramaLink.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.StreetViewPanoramaLink.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.StreetViewPanoramaLink.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.StreetViewPanoramaLocation.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.StreetViewPanoramaLocation.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.StreetViewPanoramaLocation.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.StreetViewPanoramaLocation.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.StreetViewPanoramaOrientation.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.StreetViewPanoramaOrientation.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.StreetViewPanoramaOrientation.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.StreetViewPanoramaOrientation.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.StreetViewPanoramaOrientation.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.StreetViewSource.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.StreetViewSource.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
@@ -1123,36 +1100,22 @@ override Android.Gms.Maps.Model.StrokeStyle.JniPeerMembers.get -> Java.Interop.J
 override Android.Gms.Maps.Model.StyleSpan.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.TextureStyle.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.TextureStyle.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.TextureStyle.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.TextureStyle.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.Tile.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.Tile.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.TileOverlay.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.TileOverlayOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.TileOverlayOptions.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Model.UrlTileProvider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.Model.UrlTileProvider.ThresholdClass.get -> nint
-override Android.Gms.Maps.Model.UrlTileProvider.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.Model.VisibleRegion.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.Model.VisibleRegion.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.Projection.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.StreetViewPanorama.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.StreetViewPanorama.ThresholdClass.get -> nint
-override Android.Gms.Maps.StreetViewPanorama.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.StreetViewPanoramaFragment.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.StreetViewPanoramaFragment.ThresholdClass.get -> nint
-override Android.Gms.Maps.StreetViewPanoramaFragment.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.StreetViewPanoramaOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Maps.StreetViewPanoramaOptions.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Maps.StreetViewPanoramaView.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.StreetViewPanoramaView.ThresholdClass.get -> nint
-override Android.Gms.Maps.StreetViewPanoramaView.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.SupportMapFragment.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.SupportMapFragment.ThresholdClass.get -> nint
-override Android.Gms.Maps.SupportMapFragment.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.SupportStreetViewPanoramaFragment.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Maps.SupportStreetViewPanoramaFragment.ThresholdClass.get -> nint
-override Android.Gms.Maps.SupportStreetViewPanoramaFragment.ThresholdType.get -> System.Type!
 override Android.Gms.Maps.UiSettings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override sealed Android.Gms.Maps.Model.Circle.Equals(Java.Lang.Object? p0) -> bool
 override sealed Android.Gms.Maps.Model.Circle.GetHashCode() -> int
@@ -1254,6 +1217,8 @@ static Android.Gms.Maps.SupportMapFragment.NewInstance() -> Android.Gms.Maps.Sup
 static Android.Gms.Maps.SupportMapFragment.NewInstance(Android.Gms.Maps.GoogleMapOptions? options) -> Android.Gms.Maps.SupportMapFragment!
 static Android.Gms.Maps.SupportStreetViewPanoramaFragment.NewInstance() -> Android.Gms.Maps.SupportStreetViewPanoramaFragment!
 static Android.Gms.Maps.SupportStreetViewPanoramaFragment.NewInstance(Android.Gms.Maps.StreetViewPanoramaOptions? options) -> Android.Gms.Maps.SupportStreetViewPanoramaFragment!
+static Google.Android.Gms.Maps.Internal.IMapLifecycleDelegateExtensions.GetMapAsync(this Google.Android.Gms.Maps.Internal.IMapLifecycleDelegate! self, System.Action<Android.Gms.Maps.GoogleMap!>! p0) -> void
+static Google.Android.Gms.Maps.Internal.IStreetViewLifecycleDelegateExtensions.GetStreetViewPanoramaAsync(this Google.Android.Gms.Maps.Internal.IStreetViewLifecycleDelegate! self, System.Action<Android.Gms.Maps.StreetViewPanorama!>! p0) -> void
 virtual Android.Gms.Maps.GoogleMap.FocusedBuilding.get -> Android.Gms.Maps.Model.IndoorBuilding?
 virtual Android.Gms.Maps.GoogleMap.GetFeatureLayer(Android.Gms.Maps.Model.FeatureLayerOptions! featureLayerOptions) -> Android.Gms.Maps.Model.FeatureLayer!
 virtual Android.Gms.Maps.GoogleMap.MapCapabilities.get -> Android.Gms.Maps.Model.MapCapabilities!

@@ -3,21 +3,25 @@ AndroidX.Lifecycle.AndroidViewModel
 AndroidX.Lifecycle.AndroidViewModel.AndroidViewModel(Android.App.Application! application) -> void
 AndroidX.Lifecycle.AndroidViewModel.AndroidViewModel(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Lifecycle.AndroidViewModel_androidKt
+AndroidX.Lifecycle.AndroidViewModel_androidKtExtensions
 AndroidX.Lifecycle.IHasDefaultViewModelProviderFactory
 AndroidX.Lifecycle.IHasDefaultViewModelProviderFactory.DefaultViewModelCreationExtras.get -> AndroidX.Lifecycle.ViewModels.CreationExtras!
 AndroidX.Lifecycle.IHasDefaultViewModelProviderFactory.DefaultViewModelProviderFactory.get -> AndroidX.Lifecycle.ViewModelProvider.IFactory!
 AndroidX.Lifecycle.IViewModelStoreOwner
 AndroidX.Lifecycle.IViewModelStoreOwner.ViewModelStore.get -> AndroidX.Lifecycle.ViewModelStore!
 AndroidX.Lifecycle.ViewModel
+AndroidX.Lifecycle.ViewModel.AddCloseable(System.Action! closeable) -> void
 AndroidX.Lifecycle.ViewModel.AddCloseable(string! key, Java.Lang.IAutoCloseable! closeable) -> void
+AndroidX.Lifecycle.ViewModel.AddCloseable(string! key, System.Action! closeable) -> void
 AndroidX.Lifecycle.ViewModel.GetCloseable(string! key) -> Java.Lang.Object?
 AndroidX.Lifecycle.ViewModel.ViewModel() -> void
 AndroidX.Lifecycle.ViewModel.ViewModel(Xamarin.KotlinX.Coroutines.ICoroutineScope! viewModelScope) -> void
 AndroidX.Lifecycle.ViewModel.ViewModel(Xamarin.KotlinX.Coroutines.ICoroutineScope! viewModelScope, params Java.Lang.IAutoCloseable![]! closeables) -> void
 AndroidX.Lifecycle.ViewModel.ViewModel(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
-AndroidX.Lifecycle.ViewModel.ViewModel(params Java.IO.ICloseable![]? closeables) -> void
+AndroidX.Lifecycle.ViewModel.ViewModel(params Java.IO.ICloseable![]! closeables) -> void
 AndroidX.Lifecycle.ViewModel.ViewModel(params Java.Lang.IAutoCloseable![]! closeables) -> void
 AndroidX.Lifecycle.ViewModelKt
+AndroidX.Lifecycle.ViewModelKtExtensions
 AndroidX.Lifecycle.ViewModelLazy
 AndroidX.Lifecycle.ViewModelLazy.IsInitialized.get -> bool
 AndroidX.Lifecycle.ViewModelLazy.Value.get -> Java.Lang.Object!
@@ -31,7 +35,11 @@ AndroidX.Lifecycle.ViewModelProvider.AndroidViewModelFactory.AndroidViewModelFac
 AndroidX.Lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion
 AndroidX.Lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.GetInstance(Android.App.Application! application) -> AndroidX.Lifecycle.ViewModelProvider.AndroidViewModelFactory!
 AndroidX.Lifecycle.ViewModelProvider.Companion
+AndroidX.Lifecycle.ViewModelProvider.Companion.Create(AndroidX.Lifecycle.IViewModelStoreOwner! owner) -> AndroidX.Lifecycle.ViewModelProvider!
+AndroidX.Lifecycle.ViewModelProvider.Companion.Create(AndroidX.Lifecycle.IViewModelStoreOwner! owner, AndroidX.Lifecycle.ViewModelProvider.IFactory! factory) -> AndroidX.Lifecycle.ViewModelProvider!
 AndroidX.Lifecycle.ViewModelProvider.Companion.Create(AndroidX.Lifecycle.IViewModelStoreOwner! owner, AndroidX.Lifecycle.ViewModelProvider.IFactory! factory, AndroidX.Lifecycle.ViewModels.CreationExtras! extras) -> AndroidX.Lifecycle.ViewModelProvider!
+AndroidX.Lifecycle.ViewModelProvider.Companion.Create(AndroidX.Lifecycle.ViewModelStore! store) -> AndroidX.Lifecycle.ViewModelProvider!
+AndroidX.Lifecycle.ViewModelProvider.Companion.Create(AndroidX.Lifecycle.ViewModelStore! store, AndroidX.Lifecycle.ViewModelProvider.IFactory! factory) -> AndroidX.Lifecycle.ViewModelProvider!
 AndroidX.Lifecycle.ViewModelProvider.Companion.Create(AndroidX.Lifecycle.ViewModelStore! store, AndroidX.Lifecycle.ViewModelProvider.IFactory! factory, AndroidX.Lifecycle.ViewModels.CreationExtras! extras) -> AndroidX.Lifecycle.ViewModelProvider!
 AndroidX.Lifecycle.ViewModelProvider.Factory
 AndroidX.Lifecycle.ViewModelProvider.FactoryCompanion
@@ -59,26 +67,36 @@ AndroidX.Lifecycle.ViewModelProvider.ViewModelProvider(AndroidX.Lifecycle.IViewM
 AndroidX.Lifecycle.ViewModelProvider.ViewModelProvider(AndroidX.Lifecycle.ViewModelStore! store, AndroidX.Lifecycle.ViewModelProvider.IFactory! factory) -> void
 AndroidX.Lifecycle.ViewModelProvider.ViewModelProvider(AndroidX.Lifecycle.ViewModelStore! store, AndroidX.Lifecycle.ViewModelProvider.IFactory! factory, AndroidX.Lifecycle.ViewModels.CreationExtras! defaultCreationExtras) -> void
 AndroidX.Lifecycle.ViewModelProvider.ViewModelProvider(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
+AndroidX.Lifecycle.ViewModelProvider.this[Java.Lang.Class! modelClass].get -> Java.Lang.Object!
+AndroidX.Lifecycle.ViewModelProvider.this[Kotlin.Reflect.IKClass! modelClass].get -> Java.Lang.Object!
+AndroidX.Lifecycle.ViewModelProvider.this[string! key, Java.Lang.Class! modelClass].get -> Java.Lang.Object!
+AndroidX.Lifecycle.ViewModelProvider.this[string! key, Kotlin.Reflect.IKClass! modelClass].get -> Java.Lang.Object!
 AndroidX.Lifecycle.ViewModelProviderGetKt
 AndroidX.Lifecycle.ViewModelStore
 AndroidX.Lifecycle.ViewModelStore.Clear() -> void
 AndroidX.Lifecycle.ViewModelStore.Get(Java.Lang.Object? key) -> AndroidX.Lifecycle.ViewModel?
 AndroidX.Lifecycle.ViewModelStore.GetOrPut(Java.Lang.Object? key, Kotlin.Jvm.Functions.IFunction0! defaultValue) -> Java.Lang.Object!
+AndroidX.Lifecycle.ViewModelStore.GetOrPut(Java.Lang.Object? key, System.Func<Java.Lang.Object?>! defaultValue) -> Java.Lang.Object!
 AndroidX.Lifecycle.ViewModelStore.Keys() -> System.Collections.Generic.ICollection<Java.Lang.Object!>!
 AndroidX.Lifecycle.ViewModelStore.Put(Java.Lang.Object? key, AndroidX.Lifecycle.ViewModel! viewModel) -> void
 AndroidX.Lifecycle.ViewModelStore.ViewModelStore() -> void
 AndroidX.Lifecycle.ViewModelStore.ViewModelStore(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
+AndroidX.Lifecycle.ViewModelStore.this[Java.Lang.Object? key].get -> AndroidX.Lifecycle.ViewModel?
 AndroidX.Lifecycle.ViewModelStoreKt
 AndroidX.Lifecycle.ViewModelStoreOwnerDefaults
+AndroidX.Lifecycle.ViewModelStoreOwnerDefaultsExtensions
 AndroidX.Lifecycle.ViewModels.CreationExtras
 AndroidX.Lifecycle.ViewModels.CreationExtras.Companion
 AndroidX.Lifecycle.ViewModels.CreationExtras.CreationExtras(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Lifecycle.ViewModels.CreationExtras.Empty
 AndroidX.Lifecycle.ViewModels.CreationExtras.IKey
+AndroidX.Lifecycle.ViewModels.CreationExtras.this[AndroidX.Lifecycle.ViewModels.CreationExtras.IKey! key].get -> Java.Lang.Object?
 AndroidX.Lifecycle.ViewModels.CreationExtrasKt
+AndroidX.Lifecycle.ViewModels.CreationExtrasKtExtensions
 AndroidX.Lifecycle.ViewModels.IViewModelFactoryDsl
 AndroidX.Lifecycle.ViewModels.InitializerViewModelFactoryBuilder
 AndroidX.Lifecycle.ViewModels.InitializerViewModelFactoryBuilder.AddInitializer(Kotlin.Reflect.IKClass! clazz, Kotlin.Jvm.Functions.IFunction1! initializer) -> void
+AndroidX.Lifecycle.ViewModels.InitializerViewModelFactoryBuilder.AddInitializer(Kotlin.Reflect.IKClass! clazz, System.Func<AndroidX.Lifecycle.ViewModels.CreationExtras!, Java.Lang.Object?>! initializer) -> void
 AndroidX.Lifecycle.ViewModels.InitializerViewModelFactoryBuilder.Build() -> AndroidX.Lifecycle.ViewModelProvider.IFactory!
 AndroidX.Lifecycle.ViewModels.InitializerViewModelFactoryBuilder.InitializerViewModelFactoryBuilder() -> void
 AndroidX.Lifecycle.ViewModels.InitializerViewModelFactoryKt
@@ -98,44 +116,29 @@ AndroidX.Lifecycle.ViewModels.ViewModelInitializer.ViewModelInitializer(Java.Lan
 AndroidX.Lifecycle.ViewModels.ViewModelInitializer.ViewModelInitializer(Kotlin.Reflect.IKClass! clazz, Kotlin.Jvm.Functions.IFunction1! initializer) -> void
 AndroidX.Lifecycle.ViewTreeViewModelKt
 AndroidX.Lifecycle.ViewTreeViewModelStoreOwner
+AndroidX.Lifecycle.ViewTreeViewModelStoreOwnerExtensions
 abstract AndroidX.Lifecycle.ViewModels.CreationExtras.Get(AndroidX.Lifecycle.ViewModels.CreationExtras.IKey! key) -> Java.Lang.Object?
 override AndroidX.Lifecycle.AndroidViewModel.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Lifecycle.AndroidViewModel.ThresholdClass.get -> nint
-override AndroidX.Lifecycle.AndroidViewModel.ThresholdType.get -> System.Type!
 override AndroidX.Lifecycle.AndroidViewModel_androidKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModel.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Lifecycle.ViewModel.ThresholdClass.get -> nint
-override AndroidX.Lifecycle.ViewModel.ThresholdType.get -> System.Type!
 override AndroidX.Lifecycle.ViewModelKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModelLazy.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModelProvider.AndroidViewModelFactory.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Lifecycle.ViewModelProvider.AndroidViewModelFactory.ThresholdClass.get -> nint
-override AndroidX.Lifecycle.ViewModelProvider.AndroidViewModelFactory.ThresholdType.get -> System.Type!
 override AndroidX.Lifecycle.ViewModelProvider.Companion.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModelProvider.FactoryCompanion.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModelProvider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModelProvider.NewInstanceFactory.Companion.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModelProvider.NewInstanceFactory.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Lifecycle.ViewModelProvider.NewInstanceFactory.ThresholdClass.get -> nint
-override AndroidX.Lifecycle.ViewModelProvider.NewInstanceFactory.ThresholdType.get -> System.Type!
 override AndroidX.Lifecycle.ViewModelProvider.OnRequeryFactory.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Lifecycle.ViewModelProvider.OnRequeryFactory.ThresholdClass.get -> nint
-override AndroidX.Lifecycle.ViewModelProvider.OnRequeryFactory.ThresholdType.get -> System.Type!
-override AndroidX.Lifecycle.ViewModelProvider.ThresholdClass.get -> nint
-override AndroidX.Lifecycle.ViewModelProvider.ThresholdType.get -> System.Type!
 override AndroidX.Lifecycle.ViewModelProviderGetKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModelStore.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Lifecycle.ViewModelStore.ThresholdClass.get -> nint
-override AndroidX.Lifecycle.ViewModelStore.ThresholdType.get -> System.Type!
 override AndroidX.Lifecycle.ViewModelStoreKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModelStoreOwnerDefaults.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModels.CreationExtras.Companion.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModels.CreationExtras.Empty.Get(AndroidX.Lifecycle.ViewModels.CreationExtras.IKey! key) -> Java.Lang.Object?
 override AndroidX.Lifecycle.ViewModels.CreationExtras.Empty.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModels.CreationExtras.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Lifecycle.ViewModels.CreationExtras.ThresholdClass.get -> nint
-override AndroidX.Lifecycle.ViewModels.CreationExtras.ThresholdType.get -> System.Type!
 override AndroidX.Lifecycle.ViewModels.CreationExtrasKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModels.InitializerViewModelFactoryBuilder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewModels.InitializerViewModelFactoryKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -150,7 +153,9 @@ override AndroidX.Lifecycle.ViewModels.ViewModelInitializer.JniPeerMembers.get -
 override AndroidX.Lifecycle.ViewTreeViewModelKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Lifecycle.ViewTreeViewModelStoreOwner.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 static AndroidX.Lifecycle.AndroidViewModel_androidKt.GetApplication(AndroidX.Lifecycle.AndroidViewModel! obj) -> Android.App.Application!
+static AndroidX.Lifecycle.AndroidViewModel_androidKtExtensions.GetApplication(this AndroidX.Lifecycle.AndroidViewModel! obj) -> Android.App.Application!
 static AndroidX.Lifecycle.ViewModelKt.GetViewModelScope(AndroidX.Lifecycle.ViewModel! obj) -> Xamarin.KotlinX.Coroutines.ICoroutineScope!
+static AndroidX.Lifecycle.ViewModelKtExtensions.GetViewModelScope(this AndroidX.Lifecycle.ViewModel! obj) -> Xamarin.KotlinX.Coroutines.ICoroutineScope!
 static AndroidX.Lifecycle.ViewModelProvider.AndroidViewModelFactory.ApplicationKey.get -> AndroidX.Lifecycle.ViewModels.CreationExtras.IKey!
 static AndroidX.Lifecycle.ViewModelProvider.AndroidViewModelFactory.GetInstance(Android.App.Application! application) -> AndroidX.Lifecycle.ViewModelProvider.AndroidViewModelFactory!
 static AndroidX.Lifecycle.ViewModelProvider.Create(AndroidX.Lifecycle.IViewModelStoreOwner! owner, AndroidX.Lifecycle.ViewModelProvider.IFactory! factory, AndroidX.Lifecycle.ViewModels.CreationExtras! extras) -> AndroidX.Lifecycle.ViewModelProvider!
@@ -163,17 +168,25 @@ static AndroidX.Lifecycle.ViewModelProvider.NewInstanceFactory.ViewModelKey.get 
 static AndroidX.Lifecycle.ViewModelProvider.ViewModelKey.get -> AndroidX.Lifecycle.ViewModels.CreationExtras.IKey!
 static AndroidX.Lifecycle.ViewModelStoreOwnerDefaults.GetViewModelCreationExtras(AndroidX.Lifecycle.IViewModelStoreOwner? obj) -> AndroidX.Lifecycle.ViewModels.CreationExtras!
 static AndroidX.Lifecycle.ViewModelStoreOwnerDefaults.GetViewModelProviderFactory(AndroidX.Lifecycle.IViewModelStoreOwner? obj) -> AndroidX.Lifecycle.ViewModelProvider.IFactory!
+static AndroidX.Lifecycle.ViewModelStoreOwnerDefaultsExtensions.GetViewModelCreationExtras(this AndroidX.Lifecycle.IViewModelStoreOwner? obj) -> AndroidX.Lifecycle.ViewModels.CreationExtras!
+static AndroidX.Lifecycle.ViewModelStoreOwnerDefaultsExtensions.GetViewModelProviderFactory(this AndroidX.Lifecycle.IViewModelStoreOwner? obj) -> AndroidX.Lifecycle.ViewModelProvider.IFactory!
 static AndroidX.Lifecycle.ViewModels.CreationExtras.Empty.Instance.get -> AndroidX.Lifecycle.ViewModels.CreationExtras.Empty!
 static AndroidX.Lifecycle.ViewModels.CreationExtrasKt.Contains(AndroidX.Lifecycle.ViewModels.CreationExtras! obj, AndroidX.Lifecycle.ViewModels.CreationExtras.IKey! key) -> bool
 static AndroidX.Lifecycle.ViewModels.CreationExtrasKt.CreationExtras() -> AndroidX.Lifecycle.ViewModels.CreationExtras!
 static AndroidX.Lifecycle.ViewModels.CreationExtrasKt.CreationExtras(AndroidX.Lifecycle.ViewModels.CreationExtras! initialExtras) -> AndroidX.Lifecycle.ViewModels.CreationExtras!
 static AndroidX.Lifecycle.ViewModels.CreationExtrasKt.CreationExtras(AndroidX.Lifecycle.ViewModels.CreationExtras! initialExtras, Kotlin.Jvm.Functions.IFunction1! builderAction) -> AndroidX.Lifecycle.ViewModels.CreationExtras!
+static AndroidX.Lifecycle.ViewModels.CreationExtrasKt.CreationExtras(AndroidX.Lifecycle.ViewModels.CreationExtras! initialExtras, System.Action<AndroidX.Lifecycle.ViewModels.MutableCreationExtras!>! builderAction) -> AndroidX.Lifecycle.ViewModels.CreationExtras!
 static AndroidX.Lifecycle.ViewModels.CreationExtrasKt.Plus(AndroidX.Lifecycle.ViewModels.CreationExtras! obj, AndroidX.Lifecycle.ViewModels.CreationExtras! creationExtras) -> AndroidX.Lifecycle.ViewModels.MutableCreationExtras!
 static AndroidX.Lifecycle.ViewModels.CreationExtrasKt.PlusAssign(AndroidX.Lifecycle.ViewModels.MutableCreationExtras! obj, AndroidX.Lifecycle.ViewModels.CreationExtras! creationExtras) -> void
+static AndroidX.Lifecycle.ViewModels.CreationExtrasKtExtensions.Contains(this AndroidX.Lifecycle.ViewModels.CreationExtras! obj, AndroidX.Lifecycle.ViewModels.CreationExtras.IKey! key) -> bool
+static AndroidX.Lifecycle.ViewModels.CreationExtrasKtExtensions.Plus(this AndroidX.Lifecycle.ViewModels.CreationExtras! obj, AndroidX.Lifecycle.ViewModels.CreationExtras! creationExtras) -> AndroidX.Lifecycle.ViewModels.MutableCreationExtras!
+static AndroidX.Lifecycle.ViewModels.CreationExtrasKtExtensions.PlusAssign(this AndroidX.Lifecycle.ViewModels.MutableCreationExtras! obj, AndroidX.Lifecycle.ViewModels.CreationExtras! creationExtras) -> void
 static AndroidX.Lifecycle.ViewModels.InitializerViewModelFactoryKt.ViewModelFactory(Kotlin.Jvm.Functions.IFunction1! builder) -> AndroidX.Lifecycle.ViewModelProvider.IFactory!
-static AndroidX.Lifecycle.ViewModels.Internal.CanonicalName_jvmKt.GetCanonicalName(Kotlin.Reflect.IKClass? obj) -> string?
-static AndroidX.Lifecycle.ViewTreeViewModelStoreOwner.Get(Android.Views.View! obj) -> AndroidX.Lifecycle.IViewModelStoreOwner?
-static AndroidX.Lifecycle.ViewTreeViewModelStoreOwner.Set(Android.Views.View! obj, AndroidX.Lifecycle.IViewModelStoreOwner? viewModelStoreOwner) -> void
+static AndroidX.Lifecycle.ViewModels.InitializerViewModelFactoryKt.ViewModelFactory(System.Action<AndroidX.Lifecycle.ViewModels.InitializerViewModelFactoryBuilder!>! builder) -> AndroidX.Lifecycle.ViewModelProvider.IFactory!
+static AndroidX.Lifecycle.ViewTreeViewModelStoreOwner.FindViewTreeViewModelStoreOwner(Android.Views.View! obj) -> AndroidX.Lifecycle.IViewModelStoreOwner?
+static AndroidX.Lifecycle.ViewTreeViewModelStoreOwner.SetViewTreeViewModelStoreOwner(Android.Views.View! obj, AndroidX.Lifecycle.IViewModelStoreOwner? viewModelStoreOwner) -> void
+static AndroidX.Lifecycle.ViewTreeViewModelStoreOwnerExtensions.FindViewTreeViewModelStoreOwner(this Android.Views.View! obj) -> AndroidX.Lifecycle.IViewModelStoreOwner?
+static AndroidX.Lifecycle.ViewTreeViewModelStoreOwnerExtensions.SetViewTreeViewModelStoreOwner(this Android.Views.View! obj, AndroidX.Lifecycle.IViewModelStoreOwner? viewModelStoreOwner) -> void
 virtual AndroidX.Lifecycle.AndroidViewModel.Application.get -> Java.Lang.Object!
 virtual AndroidX.Lifecycle.ViewModel.AddCloseable(Java.Lang.IAutoCloseable! closeable) -> void
 virtual AndroidX.Lifecycle.ViewModel.OnCleared() -> void
