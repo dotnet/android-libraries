@@ -18,6 +18,19 @@ if ($LASTEXITCODE -ne 0) {
     throw "SDK installation failed with exit code $LASTEXITCODE."
 }
 
+# Cake 7 targets .NET 11, while the repository SDK is .NET 12.
+$cakeRuntimeVersion = '11.0.0'
+if ($IsWindows) {
+    & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'common' 'dotnet-install.ps1') `
+        -version $cakeRuntimeVersion -runtime dotnet -dotnetPath $installDirectory
+} else {
+    & bash (Join-Path $PSScriptRoot 'common' 'dotnet-install.sh') `
+        -version $cakeRuntimeVersion -runtime dotnet -dotnetPath $installDirectory
+}
+if ($LASTEXITCODE -ne 0) {
+    throw ".NET $cakeRuntimeVersion runtime installation failed with exit code $LASTEXITCODE."
+}
+
 $dotnet = Join-Path $installDirectory $(if ($IsWindows) { 'dotnet.exe' } else { 'dotnet' })
 $env:DOTNET_ROOT = $installDirectory
 $env:PATH = "$installDirectory$([IO.Path]::PathSeparator)$env:PATH"
