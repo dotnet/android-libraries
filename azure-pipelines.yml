@@ -35,6 +35,11 @@ parameters:
   values:
   - '1'
   - '9999'
+
+- name: BarRegisterServicingPackages
+  displayName: Register servicing package versions (servicing/config.json) in BAR instead of the newer config.json versions?
+  type: boolean
+  default: false
   
 variables:
   # Variables used by both AndroidX/GPS go in the template
@@ -121,3 +126,4 @@ extends:
         runValidation: ${{ parameters.RunBarValidation }}
         validationSignedBuildId: ${{ parameters.BarValidationSignedBuildId }}
         listenableFutureMajorVersion: ${{ parameters.BarListenableFutureMajorVersion }}
+        registerServicingPackages: ${{ parameters.BarRegisterServicingPackages }}

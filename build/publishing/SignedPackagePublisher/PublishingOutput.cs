@@ -72,7 +72,8 @@ public static class PublishingOutput
 		string path,
 		ManifestIdentity identity,
 		IReadOnlyList<SignedPackage> packages,
-		int listenableFutureMajorVersion)
+		int listenableFutureMajorVersion,
+		bool registerServicingPackages = false)
 	{
 		var build = new BuildModel(new BuildIdentity {
 			PublishingVersion = PublishingInfraVersion.V3,
@@ -92,11 +93,13 @@ public static class PublishingOutput
 			AzureDevOpsBuildDefinitionId = identity.AzureDefinitionId,
 		});
 
-		foreach (SignedPackage package in packages)
-		{
-			if (IsExcludedFromManifest(package, listenableFutureMajorVersion))
-				continue;
+		IEnumerable<SignedPackage> registeredPackages = packages
+			.Where(package => !IsExcludedFromManifest(package, listenableFutureMajorVersion))
+			.GroupBy(package => package.Id, StringComparer.OrdinalIgnoreCase)
+			.Select(versions => SelectManifestVersion(versions, registerServicingPackages));
 
+		foreach (SignedPackage package in registeredPackages)
+		{
 			var asset = new PackageArtifactModel {
 				Id = package.Id,
 				Version = package.Version.ToNormalizedString(),
@@ -115,6 +118,12 @@ public static class PublishingOutput
 	private static bool IsExcludedFromManifest(SignedPackage package, int listenableFutureMajorVersion)
 		=> package.Id.Equals("Xamarin.Google.Guava.ListenableFuture", StringComparison.OrdinalIgnoreCase)
 			&& package.Version.Major != listenableFutureMajorVersion;
+
+	// BAR identifies assets by package ID only, and servicing packages reuse the IDs of newer packages.
+	private static SignedPackage SelectManifestVersion(IEnumerable<SignedPackage> versions, bool registerServicingPackages)
+		=> registerServicingPackages
+			? versions.OrderBy(package => package.Version).First()
+			: versions.OrderBy(package => package.Version).Last();
 
 	private static void EnsureParentDirectory(string path)
 	{

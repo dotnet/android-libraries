@@ -15,7 +15,16 @@ steps:
     OverWrite: true
     flattenFolders: true
   condition: and(succeeded(), eq('refs/heads/${{ parameters.mainBranchName }}', variables['Build.SourceBranch']))
- 
+
+# Keep same-named main and servicing assemblies separate in the scan input.
+- task: CopyFiles@2
+  displayName: 'Collect servicing files for APIScan'
+  inputs:
+    Contents: generated-servicing\**\bin\Release\**\?(*.dll|*.pdb)
+    TargetFolder: ${{ parameters.apiScanDirectory }}\servicing
+    flattenFolders: true
+  condition: and(succeeded(), eq('refs/heads/${{ parameters.mainBranchName }}', variables['Build.SourceBranch']))
+
 - task: CmdLine@2
   displayName: 'Remove System assemblies from APIScan'
   inputs:

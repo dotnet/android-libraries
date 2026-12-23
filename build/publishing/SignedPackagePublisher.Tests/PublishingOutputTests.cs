@@ -98,6 +98,40 @@ public sealed class PublishingOutputTests
 		Assert.That(versions, Is.EquivalentTo(new[] { expectedVersion, "33.8.0.1" }));
 	}
 
+	[TestCase(false, "124.1.0.5")]
+	[TestCase(true, "120.0.0.1")]
+	public void ManifestRegistersOneVersionOfServicingPackage(bool registerServicingPackages, string expectedVersion)
+	{
+		using var directory = new TemporaryDirectory();
+		string manifestPath = Path.Combine(directory.Path, "Manifest.xml");
+
+		PublishingOutput.WriteManifest(
+			manifestPath,
+			new ManifestIdentity(
+				"dotnet/android-libraries",
+				"20260817.1",
+				"refs/heads/main",
+				new string('a', 40),
+				"https://dev.azure.com/devdiv/",
+				"DevDiv",
+				123,
+				456,
+				"https://dev.azure.com/devdiv/DevDiv/_git/android-libraries"),
+			new[] {
+				Package("a.nupkg", "Xamarin.GooglePlayServices.Ads.Base", "124.1.0.5", "aa"),
+				Package("b.nupkg", "Xamarin.GooglePlayServices.Ads.Base", "120.0.0.1", "bb"),
+				Package("c.nupkg", "Xamarin.GooglePlayServices.Gass", "120.0.0.29", "cc"),
+			},
+			listenableFutureMajorVersion: 1,
+			registerServicingPackages);
+
+		string?[] versions = XElement.Load(manifestPath)
+			.Descendants("Package")
+			.Select(package => (string?)package.Attribute("Version"))
+			.ToArray();
+		Assert.That(versions, Is.EquivalentTo(new[] { expectedVersion, "120.0.0.29" }));
+	}
+
 	private static SignedPackage Package(string path, string id, string version, string hash)
 		=> new(path, path, Path.GetFileName(path), hash, id, NuGet.Versioning.NuGetVersion.Parse(version));
 }

@@ -66,10 +66,19 @@ jobs:
         }
       displayName: Copy SignList.xml to output
 
+    # Artifact names cannot be reused within a build, so failed attempts get a unique
+    # name. A job succeeds at most once, which keeps the name used by later stages free.
     - ${{ if ne(parameters.use1ESTemplate, true) }}:
       - task: PublishPipelineArtifact@1
-        displayName: Upload logs
-        condition: always()
+        displayName: Upload output
+        condition: succeeded()
         inputs:
           artifactName: output-${{ parameters.name }}
+          targetPath: ${{ parameters.artifactsPath }}
+
+      - task: PublishPipelineArtifact@1
+        displayName: Upload output (failed/canceled attempt)
+        condition: or(failed(), canceled())
+        inputs:
+          artifactName: output-${{ parameters.name }}-attempt$(System.JobAttempt)
           targetPath: ${{ parameters.artifactsPath }}
