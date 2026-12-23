@@ -21,6 +21,11 @@ dotnet cake utilities.cake -t=generate-namespace-file
 dotnet cake utilities.cake -t=list-artifacts
 ```
 
+`generate-namespace-file` reads the binding assemblies in `generated/**/obj/`.
+Run it only after a successful full build (`dotnet cake`). After a partial
+build, it drops the namespaces of the projects that were not built. It records
+only namespaces that contain at least one public type.
+
 For PR descriptions, run:
 
 ```bash

@@ -212,7 +212,15 @@ Reports are grouped by NuGet package ID and version so that different versions o
 
 *   `generate-namespace-file`
 
+    Writes `published-namespaces.txt` from the binding assemblies in
+    `generated/**/obj/`. A namespace is included only if it contains at least
+    one public top-level type. Run this only after a successful full build;
+    partial build outputs drop the namespaces of projects that were not built.
+
 *   `verify-namespace-file`
+
+    Compares the namespaces of the current build outputs (same rules as
+    `generate-namespace-file`) with `published-namespaces.txt`.
 
 *   `Default`
 
