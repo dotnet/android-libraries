@@ -15,7 +15,7 @@ public class TestAllIndividualPackages
 	static string base_dir = "";
 	static string test_dir = Path.Combine ("output", "tests" , "allpackages");
 	static string configuration = "Release";
-	static string platform_version = "29";
+	static string platform_version = "31"; // Required by AICore
 	static string net_version = "net12.0";
 
 	// These packages are ignored because they contain the same Java code as
@@ -25,11 +25,15 @@ public class TestAllIndividualPackages
 		"Xamarin.Protobuf.Lite",
 		"Xamarin.Google.Android.Libraries.Places.Compat",
 
+		// The standalone Ads SDK duplicates mediation types in Google Play Services Ads.
+		"Xamarin.Google.Android.Libraries.Ads.Mobile.Sdk",
+
 		// PlayServices packages
 		// - Duplicate managed types (due to Games.V2)
 		"Xamarin.GooglePlayServices.Games",
 
 		// - Duplicate Java types
+		"Xamarin.GooglePlayServices.Drive", // Also bundled in Games.V2
 		"Xamarin.GooglePlayServices.Ads.Base",
 		"Xamarin.GooglePlayServices.Ads.Lite",
 		"Xamarin.GooglePlayServices.Ads.Api",
@@ -74,9 +78,26 @@ public class TestAllIndividualPackages
 		// - Duplicate Java types
 		"Xamarin.AndroidX.Paging.Common.Jvm",
 
+		// The Android variant already contains the Compose runtime annotations.
+		"Xamarin.AndroidX.Compose.Runtime.Annotation.Jvm",
+
+		// DataStore Preferences brings in the Android variant.
+		"Xamarin.AndroidX.DataStore.Preferences.Core.Jvm",
+
 		// MLKit packages
 		// - Duplicate Java types
 		"Xamarin.Google.MLKit.FaceDetection",
+
+		// Firebase, ML Kit, and Retrofit bring in OkHttp Android. These packages use JVM.
+		"Square.OkHttp3.JVM",
+		"Square.OkHttp3.JavaNetCookieJar",
+		"Square.OkHttp3.LoggingInterceptor",
+		"Square.OkHttp3.OkHttp.Brotli",
+		"Square.OkHttp3.OkHttp.TLS",
+		"Square.OkHttp3.UrlConnection",
+
+		// Parcelize Runtime contains the same types as the old Kotlin Android Extensions runtime.
+		"Xamarin.Kotlin.Android.Extensions.Runtime.Library",
 
 		// Google Play packages
 		// - Split into separate packages, these older ones cause duplicate bound types
@@ -100,6 +121,11 @@ public class TestAllIndividualPackages
 		"Xamarin.Google.AI.Edge.LiteRT.Metadata",
 		"Xamarin.Google.AI.Edge.LiteRT.Support",
 		"Xamarin.Google.AI.Edge.LiteRT.Support.API",
+
+		// These packages bring LiteRT back through dependencies.
+		"Xamarin.GooglePlayServices.TfLite.Gpu",
+		"Xamarin.GooglePlayServices.TfLite.Java",
+		"Xamarin.GooglePlayServices.TfLite.Support",
 
 		"Xamarin.CodeHaus.Mojo.AnimalSnifferAnnotations",
 
@@ -253,9 +279,10 @@ public class TestAllIndividualPackages
 
 		// Get all packages to test
 		var packages = GetAllPackages (isGps);
+		Assert.That (packages, Is.Not.Empty, "No packages selected for the consumer app.");
 
 		// Add the package
-		AddPackagesToProjectFile (proj_file, packages.ToArray ());
+		AddPackagesToProjectFile (proj_file, packages);
 
 		// Build the project
 		await RunAndAssertSuccess ($"build -c {configuration} -bl", case_dir, true);
@@ -268,22 +295,21 @@ public class TestAllIndividualPackages
 		}
 	}
 
-	static IEnumerable<BinderatorConfigFileParser.ArtifactModel> GetAllPackages (bool isGps)
+	static BinderatorConfigFileParser.ArtifactModel [] GetAllPackages (bool isGps)
 	{
 		var config_file = Path.Combine (base_dir, "config.json");
 		var config = BinderatorConfigFileParser.ParseConfigurationFile (config_file).Result.FirstOrDefault ();
 		if (config?.Artifacts is null)
 			return [];
 
-		var packages = config.Artifacts.Where (a => !a.DependencyOnly).ToArray ();
+		var packages = config.Artifacts.Where (a => !a.DependencyOnly
+			&& !ignored_packages.Contains (a.NugetId)
+			&& (!isGps || a.GroupId == "com.google.android.gms")).ToArray ();
 
 		foreach (var package in packages)
 			package.NugetVersion += config.NugetVersionSuffix;
 
-		if (isGps)
-			return packages.Where (p => p.TemplateSet == "gps");
-
-		return packages.Where (p => p.TemplateSet != "gps");
+		return packages;
 	}
 
 	static void ReplaceInFile (string filename, string oldValue, string newValue)
@@ -304,9 +330,6 @@ public class TestAllIndividualPackages
 		root.AppendChild (item_group);
 
 		foreach (var package in packages) {
-			if (ignored_packages.Contains (package.NugetId))
-				continue;
-
 			var package_ref = xml.CreateElement ("PackageReference");
 			package_ref.SetAttribute ("Include", package.NugetId);
 			package_ref.SetAttribute ("Version", package.NugetVersion);
