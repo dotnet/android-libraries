@@ -422,7 +422,7 @@
 | 415|com.google.android.gms:play-services-flags                            |18.1.0              |Xamarin.GooglePlayServices.Flags                                      |118.1.0.12          |
 | 416|com.google.android.gms:play-services-games                            |25.0.0              |Xamarin.GooglePlayServices.Games                                      |125.0.0.3           |
 | 417|com.google.android.gms:play-services-games-v2                         |22.1.0              |Xamarin.GooglePlayServices.Games.V2                                   |122.1.0.2           |
-| 418|com.google.android.gms:play-services-gass                             |20.0.0              |Xamarin.GooglePlayServices.Gass                                       |120.0.0.28          |
+| 418|com.google.android.gms:play-services-gass                             |20.0.0              |Xamarin.GooglePlayServices.Gass                                       |120.0.0.29          |
 | 419|com.google.android.gms:play-services-gcm                              |17.0.0              |Xamarin.GooglePlayServices.Gcm                                        |117.0.0.28          |
 | 420|com.google.android.gms:play-services-home                             |16.0.0              |Xamarin.GooglePlayServices.Home                                       |116.0.0.21          |
 | 421|com.google.android.gms:play-services-identity                         |18.1.0              |Xamarin.GooglePlayServices.Identity                                   |118.1.0.12          |
@@ -516,7 +516,7 @@
 | 509|com.google.firebase:firebase-abt                                      |24.0.0              |Xamarin.Firebase.Abt                                                  |124.0.0.1           |
 | 510|com.google.firebase:firebase-ads                                      |23.6.0              |Xamarin.Firebase.Ads                                                  |123.6.0.9           |
 | 511|com.google.firebase:firebase-analytics                                |24.0.0              |Xamarin.Firebase.Analytics                                            |124.0.0.1           |
-| 512|com.google.firebase:firebase-analytics-impl                           |16.3.0              |Xamarin.Firebase.Analytics.Impl                                       |116.3.0.28          |
+| 512|com.google.firebase:firebase-analytics-impl                           |16.3.0              |Xamarin.Firebase.Analytics.Impl                                       |116.3.0.29          |
 | 513|com.google.firebase:firebase-annotations                              |18.0.0              |Xamarin.Firebase.Annotations                                          |118.0.0             |
 | 514|com.google.firebase:firebase-appcheck                                 |20.1.0              |Xamarin.Firebase.AppCheck                                             |120.1.0             |
 | 515|com.google.firebase:firebase-appcheck-interop                         |18.0.0              |Xamarin.Firebase.AppCheck.Interop                                     |118.0.0.1           |
