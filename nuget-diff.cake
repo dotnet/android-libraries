@@ -58,10 +58,22 @@ if (!nupkgs.Any()) {
 				.Append("--compare-nuget-structure")
 				.AppendSwitch("--source", "=", NUGET_SOURCE)
 				.AppendSwitchQuoted("--output", output.FullPath)
-				.AppendSwitchQuoted("--cache", CACHE_DIR.Combine("package-cache").FullPath)
-		});
-		if (exitCode != 0)
+				.AppendSwitchQuoted("--cache", CACHE_DIR.Combine("package-cache").FullPath),
+			RedirectStandardError = true
+		}, out _, out var errors);
+		var errorOutput = string.Join(System.Environment.NewLine, errors);
+		if (!string.IsNullOrWhiteSpace(errorOutput))
+			System.Console.Error.WriteLine(errorOutput);
+
+		if (exitCode != 0) {
+			// Remove this exception once api-tools can format the Camera.Core constructor signature.
+			if (nupkg.GetFilename().FullPath == "Xamarin.AndroidX.Camera.Core.1.7.0-net12.0-preview.nupkg" &&
+				errorOutput.Contains("length ('-50') must be a non-negative value. (Parameter 'length')", StringComparison.Ordinal)) {
+				Warning("##vso[task.logissue type=warning]Camera.Core API diff is missing: api-tools crashed formatting a constructor signature.");
+				return;
+			}
 			throw new Exception ($"api-tools exited with error code {exitCode} ({nupkg.FullPath}).");
+		}
 	});
 }
 

@@ -4,7 +4,7 @@ KotlinX.Serialization.Protobuf.IProtoNumber.Number() -> int
 KotlinX.Serialization.Protobuf.IProtoOneOf
 KotlinX.Serialization.Protobuf.IProtoPacked
 KotlinX.Serialization.Protobuf.IProtoType
-KotlinX.Serialization.Protobuf.IProtoType.Type() -> KotlinX.Serialization.Protobuf.ProtoIntegerType?
+KotlinX.Serialization.Protobuf.IProtoType.Type() -> KotlinX.Serialization.Protobuf.ProtoIntegerType!
 KotlinX.Serialization.Protobuf.Internal.ByteArrayInput
 KotlinX.Serialization.Protobuf.Internal.ByteArrayInput.AvailableBytes.get -> int
 KotlinX.Serialization.Protobuf.Internal.ByteArrayInput.ByteArrayInput(byte[]! array, int endIndex) -> void
@@ -217,7 +217,11 @@ KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder.Merge(KotlinX.Serializati
 KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder.Plus(KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder! other) -> KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder!
 KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder.Size.get -> int
 KotlinX.Serialization.Protobuf.Schema.ProtoBufSchemaGenerator
+KotlinX.Serialization.Protobuf.Schema.ProtoBufSchemaGenerator.GenerateSchemaText(KotlinX.Serialization.Descriptors.ISerialDescriptor! rootDescriptor) -> string!
+KotlinX.Serialization.Protobuf.Schema.ProtoBufSchemaGenerator.GenerateSchemaText(KotlinX.Serialization.Descriptors.ISerialDescriptor! rootDescriptor, string? packageName) -> string!
 KotlinX.Serialization.Protobuf.Schema.ProtoBufSchemaGenerator.GenerateSchemaText(KotlinX.Serialization.Descriptors.ISerialDescriptor! rootDescriptor, string? packageName, System.Collections.Generic.IDictionary<string!, string!>! options) -> string!
+KotlinX.Serialization.Protobuf.Schema.ProtoBufSchemaGenerator.GenerateSchemaText(System.Collections.Generic.IList<KotlinX.Serialization.Descriptors.ISerialDescriptor!>! descriptors) -> string!
+KotlinX.Serialization.Protobuf.Schema.ProtoBufSchemaGenerator.GenerateSchemaText(System.Collections.Generic.IList<KotlinX.Serialization.Descriptors.ISerialDescriptor!>! descriptors, string? packageName) -> string!
 KotlinX.Serialization.Protobuf.Schema.ProtoBufSchemaGenerator.GenerateSchemaText(System.Collections.Generic.IList<KotlinX.Serialization.Descriptors.ISerialDescriptor!>! descriptors, string? packageName, System.Collections.Generic.IDictionary<string!, string!>! options) -> string!
 KotlinX.Serialization.Protobuf.Schema.ProtoBufSchemaGenerator.WhenMappings
 abstract KotlinX.Serialization.Protobuf.Internal.ProtobufTaggedDecoder.DecodeElementIndex(KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor) -> int
@@ -250,8 +254,6 @@ override KotlinX.Serialization.Protobuf.Internal.ByteArrayOutput.JniPeerMembers.
 override KotlinX.Serialization.Protobuf.Internal.BytesKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Internal.HelpersKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Internal.NestedRepeatedEncoder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Protobuf.Internal.NestedRepeatedEncoder.ThresholdClass.get -> nint
-override KotlinX.Serialization.Protobuf.Internal.NestedRepeatedEncoder.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Protobuf.Internal.PackedArrayDecoder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Internal.PackedArrayEncoder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Internal.ProtoUnknownFieldHolderSerializer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -273,8 +275,6 @@ override KotlinX.Serialization.Protobuf.Internal.ProtobufDecoder.DecodeTaggedSho
 override KotlinX.Serialization.Protobuf.Internal.ProtobufDecoder.DecodeTaggedString(long tag) -> string!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufDecoder.GetTag(KotlinX.Serialization.Descriptors.ISerialDescriptor! _this_getTag, int index) -> long
 override KotlinX.Serialization.Protobuf.Internal.ProtobufDecoder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Protobuf.Internal.ProtobufDecoder.ThresholdClass.get -> nint
-override KotlinX.Serialization.Protobuf.Internal.ProtobufDecoder.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufDecodingException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufDecodingKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufEncoder.BeginStructure(KotlinX.Serialization.Descriptors.ISerialDescriptor! descriptor) -> KotlinX.Serialization.Encoding.ICompositeEncoder!
@@ -290,27 +290,17 @@ override KotlinX.Serialization.Protobuf.Internal.ProtobufEncoder.EncodeTaggedSho
 override KotlinX.Serialization.Protobuf.Internal.ProtobufEncoder.EncodeTaggedString(long tag, string! value) -> void
 override KotlinX.Serialization.Protobuf.Internal.ProtobufEncoder.GetTag(KotlinX.Serialization.Descriptors.ISerialDescriptor! _this_getTag, int index) -> long
 override KotlinX.Serialization.Protobuf.Internal.ProtobufEncoder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Protobuf.Internal.ProtobufEncoder.ThresholdClass.get -> nint
-override KotlinX.Serialization.Protobuf.Internal.ProtobufEncoder.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufReader.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufReader.WhenMappings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufTaggedBase.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Protobuf.Internal.ProtobufTaggedBase.ThresholdClass.get -> nint
-override KotlinX.Serialization.Protobuf.Internal.ProtobufTaggedBase.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufTaggedBaseKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufTaggedDecoder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Protobuf.Internal.ProtobufTaggedDecoder.ThresholdClass.get -> nint
-override KotlinX.Serialization.Protobuf.Internal.ProtobufTaggedDecoder.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufTaggedEncoder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Protobuf.Internal.ProtobufTaggedEncoder.ThresholdClass.get -> nint
-override KotlinX.Serialization.Protobuf.Internal.ProtobufTaggedEncoder.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufTaggedEncoder.WhenMappings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufWriter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Internal.ProtobufWriter.WhenMappings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.ProtoBuf.Default.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.ProtoBuf.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.Serialization.Protobuf.ProtoBuf.ThresholdClass.get -> nint
-override KotlinX.Serialization.Protobuf.ProtoBuf.ThresholdType.get -> System.Type!
 override KotlinX.Serialization.Protobuf.ProtoBufBuilder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.ProtoBufKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.ProtoIntegerType.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -318,15 +308,9 @@ override KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder.Companion.JniPee
 override KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Schema.ProtoBufSchemaGenerator.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.Serialization.Protobuf.Schema.ProtoBufSchemaGenerator.WhenMappings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-static KotlinX.Serialization.Protobuf.Internal.HelpersKt.GetIntegerType(long obj) -> KotlinX.Serialization.Protobuf.ProtoIntegerType!
-static KotlinX.Serialization.Protobuf.Internal.HelpersKt.GetProtoId(long obj) -> int
-static KotlinX.Serialization.Protobuf.Internal.HelpersKt.IsOneOf(long obj) -> bool
-static KotlinX.Serialization.Protobuf.Internal.HelpersKt.IsPackable(KotlinX.Serialization.Descriptors.ISerialDescriptor! obj) -> bool
-static KotlinX.Serialization.Protobuf.Internal.HelpersKt.IsPacked(long obj) -> bool
-static KotlinX.Serialization.Protobuf.Internal.HelpersKt.IsUnknown(long obj) -> bool
-static KotlinX.Serialization.Protobuf.Internal.HelpersKt.IsUnknownFieldsDescriptor(KotlinX.Serialization.Descriptors.ISerialDescriptor! obj) -> bool
 static KotlinX.Serialization.Protobuf.Internal.ProtoUnknownFieldHolderSerializer.Instance.get -> KotlinX.Serialization.Protobuf.Internal.ProtoUnknownFieldHolderSerializer!
 static KotlinX.Serialization.Protobuf.Internal.ProtoWireType.Entries.get -> Kotlin.Enums.IEnumEntries!
+static KotlinX.Serialization.Protobuf.Internal.ProtoWireType.FromLeastSignificantBits(int value) -> KotlinX.Serialization.Protobuf.Internal.ProtoWireType!
 static KotlinX.Serialization.Protobuf.Internal.ProtoWireType.I32.get -> KotlinX.Serialization.Protobuf.Internal.ProtoWireType?
 static KotlinX.Serialization.Protobuf.Internal.ProtoWireType.I64.get -> KotlinX.Serialization.Protobuf.Internal.ProtoWireType?
 static KotlinX.Serialization.Protobuf.Internal.ProtoWireType.Invalid.get -> KotlinX.Serialization.Protobuf.Internal.ProtoWireType?
@@ -335,12 +319,16 @@ static KotlinX.Serialization.Protobuf.Internal.ProtoWireType.ValueOf(string? val
 static KotlinX.Serialization.Protobuf.Internal.ProtoWireType.Values() -> KotlinX.Serialization.Protobuf.Internal.ProtoWireType![]?
 static KotlinX.Serialization.Protobuf.Internal.ProtoWireType.Varint.get -> KotlinX.Serialization.Protobuf.Internal.ProtoWireType?
 static KotlinX.Serialization.Protobuf.ProtoBufKt.ProtoBuf(KotlinX.Serialization.Protobuf.ProtoBuf! from, Kotlin.Jvm.Functions.IFunction1! builderAction) -> KotlinX.Serialization.Protobuf.ProtoBuf!
+static KotlinX.Serialization.Protobuf.ProtoBufKt.ProtoBuf(KotlinX.Serialization.Protobuf.ProtoBuf! from, System.Action<KotlinX.Serialization.Protobuf.ProtoBufBuilder!>! builderAction) -> KotlinX.Serialization.Protobuf.ProtoBuf!
 static KotlinX.Serialization.Protobuf.ProtoIntegerType.Default.get -> KotlinX.Serialization.Protobuf.ProtoIntegerType?
 static KotlinX.Serialization.Protobuf.ProtoIntegerType.Entries.get -> Kotlin.Enums.IEnumEntries!
 static KotlinX.Serialization.Protobuf.ProtoIntegerType.Fixed.get -> KotlinX.Serialization.Protobuf.ProtoIntegerType?
 static KotlinX.Serialization.Protobuf.ProtoIntegerType.Signed.get -> KotlinX.Serialization.Protobuf.ProtoIntegerType?
 static KotlinX.Serialization.Protobuf.ProtoIntegerType.ValueOf(string? value) -> KotlinX.Serialization.Protobuf.ProtoIntegerType?
 static KotlinX.Serialization.Protobuf.ProtoIntegerType.Values() -> KotlinX.Serialization.Protobuf.ProtoIntegerType![]?
+static KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder.Empty.get -> KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder!
+static KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder.Serializer() -> KotlinX.Serialization.IKSerializer!
+static KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder.operator +(KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder! left, KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder! right) -> KotlinX.Serialization.Protobuf.ProtoUnknownFieldHolder!
 static KotlinX.Serialization.Protobuf.Schema.ProtoBufSchemaGenerator.Instance.get -> KotlinX.Serialization.Protobuf.Schema.ProtoBufSchemaGenerator!
 virtual KotlinX.Serialization.Protobuf.Internal.ProtobufDecoder.SerializersModule.get -> KotlinX.Serialization.Modules.SerializersModule!
 virtual KotlinX.Serialization.Protobuf.Internal.ProtobufEncoder.SerializersModule.get -> KotlinX.Serialization.Modules.SerializersModule!

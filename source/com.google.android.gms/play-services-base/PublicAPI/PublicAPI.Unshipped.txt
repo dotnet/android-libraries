@@ -100,10 +100,12 @@ Android.Gms.Common.Api.Internal.GoogleApiManager.Zac() -> int
 Android.Gms.Common.Api.Internal.GoogleApiManager.Zad(Android.Gms.Common.Apis.GoogleApi! p0) -> void
 Android.Gms.Common.Api.Internal.GoogleApiManager.Zae(Android.Gms.Common.Api.Internal.Zaab! p0) -> void
 Android.Gms.Common.Api.Internal.GoogleApiManager.Zah(Java.Lang.IIterable! p0) -> Android.Gms.Tasks.Task!
+Android.Gms.Common.Api.Internal.GoogleApiManager.Zah(System.Func<Java.Util.IIterator!>! p0) -> Android.Gms.Tasks.Task!
 Android.Gms.Common.Api.Internal.GoogleApiManager.Zai() -> void
 Android.Gms.Common.Api.Internal.GoogleApiManager.Zaj(Android.Gms.Common.Apis.GoogleApi! p0) -> Android.Gms.Tasks.Task!
 Android.Gms.Common.Api.Internal.GoogleApiManager.Zak(Android.Gms.Common.Apis.GoogleApi! p0, int p1, Android.Gms.Common.Api.Internal.BaseImplementation.ApiMethodImpl! p2) -> void
 Android.Gms.Common.Api.Internal.GoogleApiManager.Zal(Android.Gms.Common.Apis.GoogleApi! p0, int p1, Android.Gms.Common.Api.Internal.TaskApiCall! p2, Android.Gms.Tasks.TaskCompletionSource! p3, Android.Gms.Common.Apis.Internal.IStatusExceptionMapper! p4) -> void
+Android.Gms.Common.Api.Internal.GoogleApiManager.Zal(Android.Gms.Common.Apis.GoogleApi! p0, int p1, Android.Gms.Common.Api.Internal.TaskApiCall! p2, Android.Gms.Tasks.TaskCompletionSource! p3, System.Func<Android.Gms.Common.Apis.Statuses!, Java.Lang.Exception!>! p4) -> void
 Android.Gms.Common.Api.Internal.GoogleApiManager.Zan(Android.Gms.Common.Apis.GoogleApi! p0, Android.Gms.Common.Api.Internal.RegisterListenerMethod! p1, Android.Gms.Common.Api.Internal.UnregisterListenerMethod! p2, Java.Lang.IRunnable! p3) -> Android.Gms.Tasks.Task!
 Android.Gms.Common.Api.Internal.GoogleApiManager.Zao(Android.Gms.Common.Apis.GoogleApi! p0, Android.Gms.Common.Api.Internal.ListenerHolder.ListenerKey! p1, int p2) -> Android.Gms.Tasks.Task!
 Android.Gms.Common.Api.Internal.GoogleApiManager.Zap() -> Android.OS.Handler!
@@ -182,8 +184,8 @@ Android.Gms.Common.Api.Internal.NonGmsServiceBrokerClient.LastDisconnectMessage.
 Android.Gms.Common.Api.Internal.NonGmsServiceBrokerClient.MinApkVersion.get -> int
 Android.Gms.Common.Api.Internal.NonGmsServiceBrokerClient.NonGmsServiceBrokerClient(Android.Content.Context! context, Android.OS.Looper! looper, Android.Content.ComponentName! componentName, Android.Gms.Common.Api.Internal.IConnectionCallbacks! callbacks, Android.Gms.Common.Api.Internal.IOnConnectionFailedListener! connectionFailedListener) -> void
 Android.Gms.Common.Api.Internal.NonGmsServiceBrokerClient.NonGmsServiceBrokerClient(Android.Content.Context! context, Android.OS.Looper! looper, string! packageName, string! action, Android.Gms.Common.Api.Internal.IConnectionCallbacks! callbacks, Android.Gms.Common.Api.Internal.IOnConnectionFailedListener! connectionFailedListener) -> void
-Android.Gms.Common.Api.Internal.NonGmsServiceBrokerClient.OnServiceConnected(Android.Content.ComponentName! p0, Android.OS.IBinder! p1) -> void
-Android.Gms.Common.Api.Internal.NonGmsServiceBrokerClient.OnServiceDisconnected(Android.Content.ComponentName! p0) -> void
+Android.Gms.Common.Api.Internal.NonGmsServiceBrokerClient.OnServiceConnected(Android.Content.ComponentName? p0, Android.OS.IBinder? p1) -> void
+Android.Gms.Common.Api.Internal.NonGmsServiceBrokerClient.OnServiceDisconnected(Android.Content.ComponentName? p0) -> void
 Android.Gms.Common.Api.Internal.NonGmsServiceBrokerClient.ProvidesSignIn() -> bool
 Android.Gms.Common.Api.Internal.NonGmsServiceBrokerClient.RequiresAccount() -> bool
 Android.Gms.Common.Api.Internal.NonGmsServiceBrokerClient.RequiresGooglePlayServices() -> bool
@@ -209,6 +211,8 @@ Android.Gms.Common.Api.Internal.RegisterListenerMethod.Zab() -> int
 Android.Gms.Common.Api.Internal.RegistrationMethods
 Android.Gms.Common.Api.Internal.RegistrationMethods.Builder
 Android.Gms.Common.Api.Internal.RegistrationMethods.Builder.Builder(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
+Android.Gms.Common.Api.Internal.RegistrationMethods.Builder.Register(System.Action<Java.Lang.Object!, Java.Lang.Object!>! register) -> Android.Gms.Common.Api.Internal.RegistrationMethods.Builder!
+Android.Gms.Common.Api.Internal.RegistrationMethods.Builder.Unregister(System.Action<Java.Lang.Object!, Java.Lang.Object!>! unregister) -> Android.Gms.Common.Api.Internal.RegistrationMethods.Builder!
 Android.Gms.Common.Api.Internal.RegistrationMethods.Register.get -> Android.Gms.Common.Api.Internal.RegisterListenerMethod!
 Android.Gms.Common.Api.Internal.RegistrationMethods.Register.set -> void
 Android.Gms.Common.Api.Internal.RegistrationMethods.RegistrationMethods(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
@@ -223,6 +227,8 @@ Android.Gms.Common.Api.Internal.StatusPendingResult.StatusPendingResult(nint jav
 Android.Gms.Common.Api.Internal.TaskApiCall
 Android.Gms.Common.Api.Internal.TaskApiCall.Builder
 Android.Gms.Common.Api.Internal.TaskApiCall.Builder.Builder(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
+Android.Gms.Common.Api.Internal.TaskApiCall.Builder.Execute(System.Action<Java.Lang.Object!, Java.Lang.Object!>! consumer) -> Android.Gms.Common.Api.Internal.TaskApiCall.Builder!
+Android.Gms.Common.Api.Internal.TaskApiCall.Builder.Run(System.Action<Java.Lang.Object!, Java.Lang.Object!>! consumer) -> Android.Gms.Common.Api.Internal.TaskApiCall.Builder!
 Android.Gms.Common.Api.Internal.TaskApiCall.TaskApiCall() -> void
 Android.Gms.Common.Api.Internal.TaskApiCall.TaskApiCall(Android.Gms.Common.Feature![]? features, bool autoResolveMissingFeatures, int methodKey) -> void
 Android.Gms.Common.Api.Internal.TaskApiCall.TaskApiCall(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
@@ -279,7 +285,7 @@ Android.Gms.Common.Api.Internal.Zabd
 Android.Gms.Common.Api.Internal.Zabd.InterfaceConsts
 Android.Gms.Common.Api.Internal.Zabd.OnConnected(Android.OS.Bundle? p0) -> void
 Android.Gms.Common.Api.Internal.Zabd.OnConnectionSuspended(int p0) -> void
-Android.Gms.Common.Api.Internal.Zabd.Zaa(Android.Gms.Common.ConnectionResult! p0, Android.Gms.Common.Apis.Api! p1, bool p2) -> void
+Android.Gms.Common.Api.Internal.Zabd.Zaa(Android.Gms.Common.ConnectionResult? p0, Android.Gms.Common.Apis.Api? p1, bool p2) -> void
 Android.Gms.Common.Api.Internal.Zabd.Zab(Android.Gms.Common.Api.Internal.BaseImplementation.ApiMethodImpl! p0) -> Android.Gms.Common.Api.Internal.BaseImplementation.ApiMethodImpl?
 Android.Gms.Common.Api.Internal.Zabd.Zac(Android.Gms.Common.Api.Internal.BaseImplementation.ApiMethodImpl! p0) -> Android.Gms.Common.Api.Internal.BaseImplementation.ApiMethodImpl?
 Android.Gms.Common.Api.Internal.Zabd.Zad(Android.Gms.Common.Apis.Api! p0) -> Android.Gms.Common.ConnectionResult?
@@ -472,6 +478,7 @@ Android.Gms.Common.Apis.GoogleApi.Settings
 Android.Gms.Common.Apis.GoogleApi.Settings.Builder
 Android.Gms.Common.Apis.GoogleApi.Settings.Builder.Builder() -> void
 Android.Gms.Common.Apis.GoogleApi.Settings.Builder.Builder(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
+Android.Gms.Common.Apis.GoogleApi.Settings.Builder.SetMapper(System.Func<Android.Gms.Common.Apis.Statuses!, Java.Lang.Exception!>! mapper) -> Android.Gms.Common.Apis.GoogleApi.Settings.Builder!
 Android.Gms.Common.Apis.GoogleApi.Settings.Settings(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Android.Gms.Common.Apis.GoogleApi.Settings.Zaa.get -> Android.Gms.Common.Apis.Internal.IStatusExceptionMapper!
 Android.Gms.Common.Apis.GoogleApi.Settings.Zaa.set -> void
@@ -484,7 +491,7 @@ Android.Gms.Common.Apis.GoogleApi.Zaf(Android.OS.Looper? p0, Android.Gms.Common.
 Android.Gms.Common.Apis.GoogleApiActivity
 Android.Gms.Common.Apis.GoogleApiActivity.GoogleApiActivity() -> void
 Android.Gms.Common.Apis.GoogleApiActivity.GoogleApiActivity(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
-Android.Gms.Common.Apis.GoogleApiActivity.OnCancel(Android.Content.IDialogInterface! p0) -> void
+Android.Gms.Common.Apis.GoogleApiActivity.OnCancel(Android.Content.IDialogInterface? p0) -> void
 Android.Gms.Common.Apis.GoogleApiClient
 Android.Gms.Common.Apis.GoogleApiClient.Builder
 Android.Gms.Common.Apis.GoogleApiClient.Builder.AddApi(Android.Gms.Common.Apis.Api! api) -> Android.Gms.Common.Apis.GoogleApiClient.Builder!
@@ -527,6 +534,8 @@ Android.Gms.Common.Apis.PendingResult.IStatusListener
 Android.Gms.Common.Apis.PendingResult.IStatusListener.OnComplete(Android.Gms.Common.Apis.Statuses! p0) -> void
 Android.Gms.Common.Apis.PendingResult.PendingResult() -> void
 Android.Gms.Common.Apis.PendingResult.PendingResult(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
+Android.Gms.Common.Apis.PendingResult.SetResultCallback(System.Action<Java.Lang.Object!>! p0) -> void
+Android.Gms.Common.Apis.PendingResult.SetResultCallback(System.Action<Java.Lang.Object!>! p0, long p1, Java.Util.Concurrent.TimeUnit! p2) -> void
 Android.Gms.Common.Apis.PendingResult.Status -> System.EventHandler<Android.Gms.Common.Apis.PendingResult.StatusEventArgs!>!
 Android.Gms.Common.Apis.PendingResult.StatusEventArgs
 Android.Gms.Common.Apis.PendingResult.StatusEventArgs.P0.get -> Android.Gms.Common.Apis.Statuses!
@@ -640,6 +649,7 @@ Android.Gms.Common.ErrorDialogFragment
 Android.Gms.Common.ErrorDialogFragment.ErrorDialogFragment() -> void
 Android.Gms.Common.ErrorDialogFragment.ErrorDialogFragment(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Android.Gms.Common.GoogleApiAvailability
+Android.Gms.Common.GoogleApiAvailability.CheckApiAvailability(System.Action<Java.Lang.IRunnable?>! executor, Android.Gms.Common.Apis.IHasApiKey! api, params Android.Gms.Common.Apis.IHasApiKey![]! apis) -> Android.Gms.Tasks.Task!
 Android.Gms.Common.GoogleApiAvailability.CheckApiAvailabilityAsync(Android.Gms.Common.Apis.GoogleApi! apiClient, Android.Gms.Common.Apis.GoogleApi![]! apis) -> System.Threading.Tasks.Task!
 Android.Gms.Common.GoogleApiAvailability.GoogleApiAvailability() -> void
 Android.Gms.Common.GoogleApiAvailability.GoogleApiAvailability(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
@@ -713,12 +723,12 @@ Android.Gms.Common.ModuleInstall.Internal.IZae.Zae(Android.Gms.Common.Apis.Statu
 Android.Gms.Common.ModuleInstall.Internal.IZah
 Android.Gms.Common.ModuleInstall.Internal.IZah.Zab(Android.Gms.Common.ModuleInstall.ModuleInstallStatusUpdate? p0) -> void
 Android.Gms.Common.ModuleInstall.Internal.Zay
-Android.Gms.Common.ModuleInstall.Internal.Zay.AreModulesAvailable(params Android.Gms.Common.Apis.IOptionalModuleApi![]? p0) -> Android.Gms.Tasks.Task?
-Android.Gms.Common.ModuleInstall.Internal.Zay.DeferredInstall(params Android.Gms.Common.Apis.IOptionalModuleApi![]? p0) -> Android.Gms.Tasks.Task?
-Android.Gms.Common.ModuleInstall.Internal.Zay.GetInstallModulesIntent(params Android.Gms.Common.Apis.IOptionalModuleApi![]? p0) -> Android.Gms.Tasks.Task?
-Android.Gms.Common.ModuleInstall.Internal.Zay.InstallModules(Android.Gms.Common.ModuleInstall.ModuleInstallRequest? p0) -> Android.Gms.Tasks.Task?
-Android.Gms.Common.ModuleInstall.Internal.Zay.ReleaseModules(params Android.Gms.Common.Apis.IOptionalModuleApi![]? p0) -> Android.Gms.Tasks.Task?
-Android.Gms.Common.ModuleInstall.Internal.Zay.UnregisterListener(Android.Gms.Common.ModuleInstall.IInstallStatusListener? p0) -> Android.Gms.Tasks.Task?
+Android.Gms.Common.ModuleInstall.Internal.Zay.AreModulesAvailable(params Android.Gms.Common.Apis.IOptionalModuleApi![]? p0) -> Android.Gms.Tasks.Task!
+Android.Gms.Common.ModuleInstall.Internal.Zay.DeferredInstall(params Android.Gms.Common.Apis.IOptionalModuleApi![]? p0) -> Android.Gms.Tasks.Task!
+Android.Gms.Common.ModuleInstall.Internal.Zay.GetInstallModulesIntent(params Android.Gms.Common.Apis.IOptionalModuleApi![]? p0) -> Android.Gms.Tasks.Task!
+Android.Gms.Common.ModuleInstall.Internal.Zay.InstallModules(Android.Gms.Common.ModuleInstall.ModuleInstallRequest? p0) -> Android.Gms.Tasks.Task!
+Android.Gms.Common.ModuleInstall.Internal.Zay.ReleaseModules(params Android.Gms.Common.Apis.IOptionalModuleApi![]? p0) -> Android.Gms.Tasks.Task!
+Android.Gms.Common.ModuleInstall.Internal.Zay.UnregisterListener(Android.Gms.Common.ModuleInstall.IInstallStatusListener? p0) -> Android.Gms.Tasks.Task!
 Android.Gms.Common.ModuleInstall.Internal.Zay.Zay(Android.App.Activity? p0) -> void
 Android.Gms.Common.ModuleInstall.Internal.Zay.Zay(Android.Content.Context? p0) -> void
 Android.Gms.Common.ModuleInstall.ModuleAvailabilityResponse
@@ -734,6 +744,7 @@ Android.Gms.Common.ModuleInstall.ModuleInstallIntentResponse.ModuleInstallIntent
 Android.Gms.Common.ModuleInstall.ModuleInstallRequest
 Android.Gms.Common.ModuleInstall.ModuleInstallRequest.Apis.get -> System.Collections.Generic.IList<Android.Gms.Common.Apis.IOptionalModuleApi!>!
 Android.Gms.Common.ModuleInstall.ModuleInstallRequest.Builder
+Android.Gms.Common.ModuleInstall.ModuleInstallRequest.Builder.AddApi(System.Func<Android.Gms.Common.Feature![]!>! api) -> Android.Gms.Common.ModuleInstall.ModuleInstallRequest.Builder!
 Android.Gms.Common.ModuleInstall.ModuleInstallRequest.Builder.Builder() -> void
 Android.Gms.Common.ModuleInstall.ModuleInstallRequest.Builder.Builder(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Android.Gms.Common.ModuleInstall.ModuleInstallRequest.Listener.get -> Android.Gms.Common.ModuleInstall.IInstallStatusListener?
@@ -830,7 +841,7 @@ Android.Gms.Common.Server.Response.Zaq.Zaq() -> void
 Android.Gms.Common.SignInButton
 Android.Gms.Common.SignInButton.IButtonSize
 Android.Gms.Common.SignInButton.IColorScheme
-Android.Gms.Common.SignInButton.OnClick(Android.Views.View! view) -> void
+Android.Gms.Common.SignInButton.OnClick(Android.Views.View? view) -> void
 Android.Gms.Common.SignInButton.SetColorScheme(int colorScheme) -> void
 Android.Gms.Common.SignInButton.SetScopes(Android.Gms.Common.Apis.Scope![]! p0) -> void
 Android.Gms.Common.SignInButton.SetSize(int buttonSize) -> void
@@ -952,117 +963,65 @@ const Android.Gms.Common.SignInButton.SizeIconOnly = 2 -> int
 const Android.Gms.Common.SignInButton.SizeStandard = 0 -> int
 const Android.Gms.Common.SignInButton.SizeWide = 1 -> int
 override Android.Gms.Auth.Api.SignIn.GoogleSignInAccount.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Auth.Api.SignIn.GoogleSignInAccount.ThresholdClass.get -> nint
-override Android.Gms.Auth.Api.SignIn.GoogleSignInAccount.ThresholdType.get -> System.Type!
 override Android.Gms.Auth.Api.SignIn.GoogleSignInAccount.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Auth.Api.SignIn.GoogleSignInOptions.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Auth.Api.SignIn.GoogleSignInOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Auth.Api.SignIn.GoogleSignInOptions.ThresholdClass.get -> nint
-override Android.Gms.Auth.Api.SignIn.GoogleSignInOptions.ThresholdType.get -> System.Type!
 override Android.Gms.Auth.Api.SignIn.GoogleSignInOptions.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Auth.Api.SignIn.Internal.GoogleSignInOptionsExtensionParcelable.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Auth.Api.SignIn.Internal.GoogleSignInOptionsExtensionParcelable.ThresholdClass.get -> nint
-override Android.Gms.Auth.Api.SignIn.Internal.GoogleSignInOptionsExtensionParcelable.ThresholdType.get -> System.Type!
 override Android.Gms.Auth.Api.SignIn.Internal.HashAccumulator.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Auth.Api.SignIn.Internal.HashAccumulator.ThresholdClass.get -> nint
-override Android.Gms.Auth.Api.SignIn.Internal.HashAccumulator.ThresholdType.get -> System.Type!
 override Android.Gms.Auth.Api.SignIn.Internal.Storage.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Auth.Api.SignIn.Internal.Storage.ThresholdClass.get -> nint
-override Android.Gms.Auth.Api.SignIn.Internal.Storage.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.ActivityLifecycleObserver.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.ActivityLifecycleObserver.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.ActivityLifecycleObserver.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.ApiExceptionMapper.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.ApiExceptionMapper.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.ApiExceptionMapper.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.ApiKey.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.BaseImplementation.ApiMethodImpl.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.BaseImplementation.ApiMethodImpl.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.BaseImplementation.ApiMethodImpl.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.BaseImplementation.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.BaseImplementation.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.BaseImplementation.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.BasePendingResult.Cancel() -> void
 override Android.Gms.Common.Api.Internal.BasePendingResult.IsCanceled.get -> bool
 override Android.Gms.Common.Api.Internal.BasePendingResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.BasePendingResult.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.BasePendingResult.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.DataHolderNotifier.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.DataHolderNotifier.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.DataHolderNotifier.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.DataHolderResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.DataHolderResult.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.DataHolderResult.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.GoogleApiManager.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.GoogleApiManager.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.GoogleApiManager.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.ListenerHolder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.ListenerHolder.ListenerKey.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.ListenerHolders.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.ListenerHolders.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.ListenerHolders.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.NonGmsServiceBrokerClient.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.OptionalPendingResultImpl.IsCanceled.get -> bool
 override Android.Gms.Common.Api.Internal.OptionalPendingResultImpl.IsDone.get -> bool
 override Android.Gms.Common.Api.Internal.OptionalPendingResultImpl.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.PendingResultFacade.IsCanceled.get -> bool
 override Android.Gms.Common.Api.Internal.PendingResultFacade.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.PendingResultFacade.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.PendingResultFacade.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.RegisterListenerMethod.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.RegisterListenerMethod.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.RegisterListenerMethod.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.RegistrationMethods.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.RegistrationMethods.Builder.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.RegistrationMethods.Builder.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.RegistrationMethods.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.RegistrationMethods.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.RegistrationMethods.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.StatusPendingResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.StatusPendingResult.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.StatusPendingResult.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.TaskApiCall.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.TaskApiCall.Builder.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.TaskApiCall.Builder.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.TaskApiCall.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.TaskApiCall.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.TaskApiCall.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.TaskUtil.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.TaskUtil.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.TaskUtil.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.UnregisterListenerMethod.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.UnregisterListenerMethod.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.UnregisterListenerMethod.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.Zaaa.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zaab.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zaad.IsConnected.get -> bool
 override Android.Gms.Common.Api.Internal.Zaad.IsConnecting.get -> bool
 override Android.Gms.Common.Api.Internal.Zaad.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.Zaad.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.Zaad.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.Zaag.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zaar.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zaas.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.Zaaz.Context.get -> Android.Content.Context?
+override Android.Gms.Common.Api.Internal.Zaaz.Context.get -> Android.Content.Context!
 override Android.Gms.Common.Api.Internal.Zaaz.IsConnected.get -> bool
 override Android.Gms.Common.Api.Internal.Zaaz.IsConnecting.get -> bool
 override Android.Gms.Common.Api.Internal.Zaaz.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.Zaaz.Looper.get -> Android.OS.Looper?
+override Android.Gms.Common.Api.Internal.Zaaz.Looper.get -> Android.OS.Looper!
 override Android.Gms.Common.Api.Internal.Zab.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zabd.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zabe.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zabk.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.Zabq.Context.get -> Android.Content.Context?
+override Android.Gms.Common.Api.Internal.Zabq.Context.get -> Android.Content.Context!
 override Android.Gms.Common.Api.Internal.Zabq.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.Zabq.Looper.get -> Android.OS.Looper?
+override Android.Gms.Common.Api.Internal.Zabq.Looper.get -> Android.OS.Looper!
 override Android.Gms.Common.Api.Internal.Zabr.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.Zabr.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.Zabr.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.Zabs.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zabx.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zac.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.Zac.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.Zac.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.Zacc.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zacd.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zach.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -1071,105 +1030,51 @@ override Android.Gms.Common.Api.Internal.Zaci.JniPeerMembers.get -> Java.Interop
 override Android.Gms.Common.Api.Internal.Zacs.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zacu.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zai.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.Zai.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.Zai.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.Zak.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zal.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Api.Internal.Zap.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Api.Internal.Zap.ThresholdClass.get -> nint
-override Android.Gms.Common.Api.Internal.Zap.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Api.Internal.Zas.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Apis.Api.AbstractClientBuilder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.Api.AbstractClientBuilder.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.Api.AbstractClientBuilder.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.Api.AnyClientKey.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.Api.AnyClientKey.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.Api.AnyClientKey.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.Api.ApiOptionsNoOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Apis.Api.BaseClientBuilder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.Api.BaseClientBuilder.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.Api.BaseClientBuilder.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.Api.ClientKey.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Apis.Api.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Apis.AvailabilityException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.AvailabilityException.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.AvailabilityException.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.Batch.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Apis.Batch.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Apis.BatchResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Apis.BatchResultToken.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Apis.BooleanResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.BooleanResult.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.BooleanResult.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.DataBufferResponse.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.DataBufferResponse.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.DataBufferResponse.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.GoogleApi.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Apis.GoogleApi.Settings.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.GoogleApi.Settings.Builder.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.GoogleApi.Settings.Builder.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.GoogleApi.Settings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.GoogleApi.Settings.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.GoogleApi.Settings.ThresholdType.get -> System.Type!
-override Android.Gms.Common.Apis.GoogleApi.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.GoogleApi.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.GoogleApiActivity.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.GoogleApiActivity.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.GoogleApiActivity.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.GoogleApiClient.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Apis.GoogleApiClient.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.GoogleApiClient.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.GoogleApiClient.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.OptionalPendingResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.OptionalPendingResult.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.OptionalPendingResult.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.PendingResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.PendingResult.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.PendingResult.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.PendingResults.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Apis.ResultTransform.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.ResultTransform.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.ResultTransform.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Apis.TransformedResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Apis.TransformedResult.ThresholdClass.get -> nint
-override Android.Gms.Common.Apis.TransformedResult.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Data.AbstractDataBuffer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Data.AbstractDataBuffer.ThresholdClass.get -> nint
-override Android.Gms.Common.Data.AbstractDataBuffer.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Data.BitmapTeleporter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Data.BitmapTeleporter.ThresholdClass.get -> nint
-override Android.Gms.Common.Data.BitmapTeleporter.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Data.DataBufferIterator.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Data.DataBufferIterator.ThresholdClass.get -> nint
-override Android.Gms.Common.Data.DataBufferIterator.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Data.DataBufferObserverSet.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Data.DataBufferRef.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Data.DataBufferRef.ThresholdClass.get -> nint
-override Android.Gms.Common.Data.DataBufferRef.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Data.DataBufferSafeParcelable.Get(int row) -> Java.Lang.Object!
 override Android.Gms.Common.Data.DataBufferSafeParcelable.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Data.DataBufferSafeParcelable.ThresholdClass.get -> nint
-override Android.Gms.Common.Data.DataBufferSafeParcelable.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Data.DataBufferUtils.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Data.DataHolder.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Data.DataHolder.Builder.ThresholdClass.get -> nint
-override Android.Gms.Common.Data.DataHolder.Builder.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Data.DataHolder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Data.EntityBuffer.Get(int position) -> Java.Lang.Object!
 override Android.Gms.Common.Data.EntityBuffer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Data.EntityBuffer.ThresholdClass.get -> nint
-override Android.Gms.Common.Data.EntityBuffer.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Data.FreezableUtils.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Data.SingleRefDataBufferIterator.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Data.SingleRefDataBufferIterator.ThresholdClass.get -> nint
-override Android.Gms.Common.Data.SingleRefDataBufferIterator.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Data.Zad.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.ErrorDialogFragment.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.ErrorDialogFragment.ThresholdClass.get -> nint
-override Android.Gms.Common.ErrorDialogFragment.ThresholdType.get -> System.Type!
 override Android.Gms.Common.GoogleApiAvailability.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.GoogleApiAvailability.ThresholdClass.get -> nint
-override Android.Gms.Common.GoogleApiAvailability.ThresholdType.get -> System.Type!
 override Android.Gms.Common.GooglePlayServicesUtil.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Images.ImageManager.ImageReceiver.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Images.ImageManager.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -1178,74 +1083,40 @@ override Android.Gms.Common.Images.WebImage.JniPeerMembers.get -> Java.Interop.J
 override Android.Gms.Common.Images.WebImage.WriteToParcel(Android.OS.Parcel! out, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Common.Images.Zaf.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Images.Zag.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Images.Zag.ThresholdClass.get -> nint
-override Android.Gms.Common.Images.Zag.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Images.Zah.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.ModuleInstall.Internal.ApiFeatureRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.ModuleInstall.Internal.ApiFeatureRequest.ThresholdClass.get -> nint
-override Android.Gms.Common.ModuleInstall.Internal.ApiFeatureRequest.ThresholdType.get -> System.Type!
 override Android.Gms.Common.ModuleInstall.Internal.Zay.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.ModuleInstall.ModuleAvailabilityResponse.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.ModuleInstall.ModuleAvailabilityResponse.ThresholdClass.get -> nint
-override Android.Gms.Common.ModuleInstall.ModuleAvailabilityResponse.ThresholdType.get -> System.Type!
 override Android.Gms.Common.ModuleInstall.ModuleAvailabilityResponse.WriteToParcel(Android.OS.Parcel! parcel, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Common.ModuleInstall.ModuleInstall.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.ModuleInstall.ModuleInstallIntentResponse.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.ModuleInstall.ModuleInstallIntentResponse.ThresholdClass.get -> nint
-override Android.Gms.Common.ModuleInstall.ModuleInstallIntentResponse.ThresholdType.get -> System.Type!
 override Android.Gms.Common.ModuleInstall.ModuleInstallIntentResponse.WriteToParcel(Android.OS.Parcel! parcel, Android.OS.ParcelableWriteFlags i) -> void
 override Android.Gms.Common.ModuleInstall.ModuleInstallRequest.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.ModuleInstall.ModuleInstallRequest.Builder.ThresholdClass.get -> nint
-override Android.Gms.Common.ModuleInstall.ModuleInstallRequest.Builder.ThresholdType.get -> System.Type!
 override Android.Gms.Common.ModuleInstall.ModuleInstallRequest.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.ModuleInstall.ModuleInstallResponse.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.ModuleInstall.ModuleInstallResponse.ThresholdClass.get -> nint
-override Android.Gms.Common.ModuleInstall.ModuleInstallResponse.ThresholdType.get -> System.Type!
 override Android.Gms.Common.ModuleInstall.ModuleInstallResponse.WriteToParcel(Android.OS.Parcel! parcel, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Common.ModuleInstall.ModuleInstallStatusCodes.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.ModuleInstall.ModuleInstallStatusUpdate.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.ModuleInstall.ModuleInstallStatusUpdate.ProgressInfo.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.ModuleInstall.ModuleInstallStatusUpdate.ProgressInfo.ThresholdClass.get -> nint
-override Android.Gms.Common.ModuleInstall.ModuleInstallStatusUpdate.ProgressInfo.ThresholdType.get -> System.Type!
-override Android.Gms.Common.ModuleInstall.ModuleInstallStatusUpdate.ThresholdClass.get -> nint
-override Android.Gms.Common.ModuleInstall.ModuleInstallStatusUpdate.ThresholdType.get -> System.Type!
 override Android.Gms.Common.ModuleInstall.ModuleInstallStatusUpdate.WriteToParcel(Android.OS.Parcel! parcel, Android.OS.ParcelableWriteFlags flags) -> void
 override Android.Gms.Common.Server.Converter.StringToIntConverter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Server.Converter.Zae.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Server.FavaDiagnosticsEntity.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Server.FavaDiagnosticsEntity.ThresholdClass.get -> nint
-override Android.Gms.Common.Server.FavaDiagnosticsEntity.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Server.Response.FastJsonResponse.Field.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Server.Response.FastJsonResponse.Field.ThresholdClass.get -> nint
-override Android.Gms.Common.Server.Response.FastJsonResponse.Field.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Server.Response.FastJsonResponse.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Server.Response.FastJsonResponse.ThresholdClass.get -> nint
-override Android.Gms.Common.Server.Response.FastJsonResponse.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Server.Response.FastParser.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Server.Response.FastParser.ParseException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Server.Response.FastParser.ParseException.ThresholdClass.get -> nint
-override Android.Gms.Common.Server.Response.FastParser.ParseException.ThresholdType.get -> System.Type!
-override Android.Gms.Common.Server.Response.FastParser.ThresholdClass.get -> nint
-override Android.Gms.Common.Server.Response.FastParser.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Server.Response.FastSafeParcelableJsonResponse.GetValueObject(string! p0) -> Java.Lang.Object?
 override Android.Gms.Common.Server.Response.FastSafeParcelableJsonResponse.IsPrimitiveFieldSet(string! p0) -> bool
 override Android.Gms.Common.Server.Response.FastSafeParcelableJsonResponse.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Server.Response.FastSafeParcelableJsonResponse.ThresholdClass.get -> nint
-override Android.Gms.Common.Server.Response.FastSafeParcelableJsonResponse.ThresholdType.get -> System.Type!
-override Android.Gms.Common.Server.Response.SafeParcelResponse.FieldMappings.get -> System.Collections.Generic.IDictionary<string!, Android.Gms.Common.Server.Response.FastJsonResponse.Field!>?
+override Android.Gms.Common.Server.Response.SafeParcelResponse.FieldMappings.get -> System.Collections.Generic.IDictionary<string!, Android.Gms.Common.Server.Response.FastJsonResponse.Field!>!
 override Android.Gms.Common.Server.Response.SafeParcelResponse.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.Server.Response.SafeParcelResponse.ThresholdClass.get -> nint
-override Android.Gms.Common.Server.Response.SafeParcelResponse.ThresholdType.get -> System.Type!
 override Android.Gms.Common.Server.Response.Zal.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Server.Response.Zam.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.Server.Response.Zaq.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.SignInButton.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Common.SupportErrorDialogFragment.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Common.SupportErrorDialogFragment.ThresholdClass.get -> nint
-override Android.Gms.Common.SupportErrorDialogFragment.ThresholdType.get -> System.Type!
 override Android.Gms.Dynamic.DeferredLifecycleHelper.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Dynamic.DeferredLifecycleHelper.ThresholdClass.get -> nint
-override Android.Gms.Dynamic.DeferredLifecycleHelper.ThresholdType.get -> System.Type!
 override Android.Gms.SignIn.SignInOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.SignIn.Zac.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.SignIn.Zad.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -1276,9 +1147,9 @@ override sealed Android.Gms.Common.Api.Internal.PendingResultFacade.Then(Android
 override sealed Android.Gms.Common.Api.Internal.Zaab.OnResume() -> void
 override sealed Android.Gms.Common.Api.Internal.Zaab.OnStart() -> void
 override sealed Android.Gms.Common.Api.Internal.Zaab.OnStop() -> void
-override sealed Android.Gms.Common.Api.Internal.Zaad.BlockingConnect() -> Android.Gms.Common.ConnectionResult?
-override sealed Android.Gms.Common.Api.Internal.Zaad.BlockingConnect(long p0, Java.Util.Concurrent.TimeUnit! p1) -> Android.Gms.Common.ConnectionResult?
-override sealed Android.Gms.Common.Api.Internal.Zaad.ClearDefaultAccountAndReconnect() -> Android.Gms.Common.Apis.PendingResult?
+override sealed Android.Gms.Common.Api.Internal.Zaad.BlockingConnect() -> Android.Gms.Common.ConnectionResult!
+override sealed Android.Gms.Common.Api.Internal.Zaad.BlockingConnect(long p0, Java.Util.Concurrent.TimeUnit! p1) -> Android.Gms.Common.ConnectionResult!
+override sealed Android.Gms.Common.Api.Internal.Zaad.ClearDefaultAccountAndReconnect() -> Android.Gms.Common.Apis.PendingResult!
 override sealed Android.Gms.Common.Api.Internal.Zaad.Connect() -> void
 override sealed Android.Gms.Common.Api.Internal.Zaad.Disconnect() -> void
 override sealed Android.Gms.Common.Api.Internal.Zaad.Dump(string? p0, Java.IO.FileDescriptor? p1, Java.IO.PrintWriter? p2, string![]? p3) -> void
@@ -1292,15 +1163,15 @@ override sealed Android.Gms.Common.Api.Internal.Zaad.RegisterConnectionFailedLis
 override sealed Android.Gms.Common.Api.Internal.Zaad.StopAutoManage(AndroidX.Fragment.App.FragmentActivity! p0) -> void
 override sealed Android.Gms.Common.Api.Internal.Zaad.UnregisterConnectionCallbacks(Android.Gms.Common.Apis.GoogleApiClient.IConnectionCallbacks! p0) -> void
 override sealed Android.Gms.Common.Api.Internal.Zaad.UnregisterConnectionFailedListener(Android.Gms.Common.Apis.GoogleApiClient.IOnConnectionFailedListener! p0) -> void
-override sealed Android.Gms.Common.Api.Internal.Zaaz.BlockingConnect() -> Android.Gms.Common.ConnectionResult?
-override sealed Android.Gms.Common.Api.Internal.Zaaz.BlockingConnect(long p0, Java.Util.Concurrent.TimeUnit! p1) -> Android.Gms.Common.ConnectionResult?
-override sealed Android.Gms.Common.Api.Internal.Zaaz.ClearDefaultAccountAndReconnect() -> Android.Gms.Common.Apis.PendingResult?
+override sealed Android.Gms.Common.Api.Internal.Zaaz.BlockingConnect() -> Android.Gms.Common.ConnectionResult!
+override sealed Android.Gms.Common.Api.Internal.Zaaz.BlockingConnect(long p0, Java.Util.Concurrent.TimeUnit! p1) -> Android.Gms.Common.ConnectionResult!
+override sealed Android.Gms.Common.Api.Internal.Zaaz.ClearDefaultAccountAndReconnect() -> Android.Gms.Common.Apis.PendingResult!
 override sealed Android.Gms.Common.Api.Internal.Zaaz.Connect() -> void
 override sealed Android.Gms.Common.Api.Internal.Zaaz.Connect(int p0) -> void
 override sealed Android.Gms.Common.Api.Internal.Zaaz.Disconnect() -> void
 override sealed Android.Gms.Common.Api.Internal.Zaaz.Dump(string? p0, Java.IO.FileDescriptor? p1, Java.IO.PrintWriter? p2, string![]? p3) -> void
-override sealed Android.Gms.Common.Api.Internal.Zaaz.Enqueue(Java.Lang.Object! p0) -> Java.Lang.Object?
-override sealed Android.Gms.Common.Api.Internal.Zaaz.Execute(Java.Lang.Object! p0) -> Java.Lang.Object?
+override sealed Android.Gms.Common.Api.Internal.Zaaz.Enqueue(Java.Lang.Object! p0) -> Java.Lang.Object!
+override sealed Android.Gms.Common.Api.Internal.Zaaz.Execute(Java.Lang.Object! p0) -> Java.Lang.Object!
 override sealed Android.Gms.Common.Api.Internal.Zaaz.GetClient(Android.Gms.Common.Apis.Api.AnyClientKey! p0) -> Java.Lang.Object!
 override sealed Android.Gms.Common.Api.Internal.Zaaz.GetConnectionResult(Android.Gms.Common.Apis.Api! p0) -> Android.Gms.Common.ConnectionResult!
 override sealed Android.Gms.Common.Api.Internal.Zaaz.HasApi(Android.Gms.Common.Apis.Api! p0) -> bool
@@ -1312,15 +1183,15 @@ override sealed Android.Gms.Common.Api.Internal.Zaaz.MaybeSignOut() -> void
 override sealed Android.Gms.Common.Api.Internal.Zaaz.Reconnect() -> void
 override sealed Android.Gms.Common.Api.Internal.Zaaz.RegisterConnectionCallbacks(Android.Gms.Common.Apis.GoogleApiClient.IConnectionCallbacks! p0) -> void
 override sealed Android.Gms.Common.Api.Internal.Zaaz.RegisterConnectionFailedListener(Android.Gms.Common.Apis.GoogleApiClient.IOnConnectionFailedListener! p0) -> void
-override sealed Android.Gms.Common.Api.Internal.Zaaz.RegisterListener(Java.Lang.Object! p0) -> Android.Gms.Common.Api.Internal.ListenerHolder?
+override sealed Android.Gms.Common.Api.Internal.Zaaz.RegisterListener(Java.Lang.Object! p0) -> Android.Gms.Common.Api.Internal.ListenerHolder!
 override sealed Android.Gms.Common.Api.Internal.Zaaz.StopAutoManage(AndroidX.Fragment.App.FragmentActivity! p0) -> void
 override sealed Android.Gms.Common.Api.Internal.Zaaz.UnregisterConnectionCallbacks(Android.Gms.Common.Apis.GoogleApiClient.IConnectionCallbacks! p0) -> void
 override sealed Android.Gms.Common.Api.Internal.Zaaz.UnregisterConnectionFailedListener(Android.Gms.Common.Apis.GoogleApiClient.IOnConnectionFailedListener! p0) -> void
 override sealed Android.Gms.Common.Api.Internal.Zaaz.Zao(Android.Gms.Common.Api.Internal.Zacs? p0) -> void
 override sealed Android.Gms.Common.Api.Internal.Zaaz.Zap(Android.Gms.Common.Api.Internal.Zacs? p0) -> void
-override sealed Android.Gms.Common.Api.Internal.Zab.OnStopCallOnce(Java.Lang.IRunnable? p0) -> Android.Gms.Common.Api.Internal.ActivityLifecycleObserver?
-override sealed Android.Gms.Common.Api.Internal.Zabq.Enqueue(Java.Lang.Object! p0) -> Java.Lang.Object?
-override sealed Android.Gms.Common.Api.Internal.Zabq.Execute(Java.Lang.Object! p0) -> Java.Lang.Object?
+override sealed Android.Gms.Common.Api.Internal.Zab.OnStopCallOnce(Java.Lang.IRunnable? p0) -> Android.Gms.Common.Api.Internal.ActivityLifecycleObserver!
+override sealed Android.Gms.Common.Api.Internal.Zabq.Enqueue(Java.Lang.Object! p0) -> Java.Lang.Object!
+override sealed Android.Gms.Common.Api.Internal.Zabq.Execute(Java.Lang.Object! p0) -> Java.Lang.Object!
 override sealed Android.Gms.Common.Api.Internal.Zabq.Zao(Android.Gms.Common.Api.Internal.Zacs? p0) -> void
 override sealed Android.Gms.Common.Api.Internal.Zabq.Zap(Android.Gms.Common.Api.Internal.Zacs? p0) -> void
 override sealed Android.Gms.Common.Api.Internal.Zabs.OnReceive(Android.Content.Context? p0, Android.Content.Intent? p1) -> void
@@ -1342,7 +1213,7 @@ override sealed Android.Gms.Common.Api.Internal.Zap.OnCreate(Android.OS.Bundle? 
 override sealed Android.Gms.Common.Api.Internal.Zap.OnSaveInstanceState(Android.OS.Bundle? p0) -> void
 override sealed Android.Gms.Common.Apis.BooleanResult.Equals(Java.Lang.Object? obj) -> bool
 override sealed Android.Gms.Common.Apis.BooleanResult.GetHashCode() -> int
-override sealed Android.Gms.Common.Apis.GoogleApiActivity.OnActivityResult(int p0, Android.App.Result p1, Android.Content.Intent! p2) -> void
+override sealed Android.Gms.Common.Apis.GoogleApiActivity.OnActivityResult(int p0, Android.App.Result p1, Android.Content.Intent? p2) -> void
 override sealed Android.Gms.Common.Apis.GoogleApiActivity.OnCreate(Android.OS.Bundle? p0) -> void
 override sealed Android.Gms.Common.Apis.GoogleApiActivity.OnSaveInstanceState(Android.OS.Bundle! p0) -> void
 override sealed Android.Gms.Common.Data.BitmapTeleporter.WriteToParcel(Android.OS.Parcel! dest, Android.OS.ParcelableWriteFlags flags) -> void
@@ -1415,6 +1286,7 @@ static Android.Gms.Common.Api.Internal.GoogleApiManager.Zab() -> Android.Gms.Com
 static Android.Gms.Common.Api.Internal.GoogleApiManager.Zat() -> bool
 static Android.Gms.Common.Api.Internal.ListenerHolders.CreateListenerHolder(Java.Lang.Object! listener, Android.OS.Looper! looper, string! listenerType) -> Android.Gms.Common.Api.Internal.ListenerHolder!
 static Android.Gms.Common.Api.Internal.ListenerHolders.CreateListenerHolder(Java.Lang.Object! listener, Java.Util.Concurrent.IExecutor! executor, string! listenerType) -> Android.Gms.Common.Api.Internal.ListenerHolder!
+static Android.Gms.Common.Api.Internal.ListenerHolders.CreateListenerHolder(Java.Lang.Object! listener, System.Action<Java.Lang.IRunnable?>! executor, string! listenerType) -> Android.Gms.Common.Api.Internal.ListenerHolder!
 static Android.Gms.Common.Api.Internal.ListenerHolders.CreateListenerKey(Java.Lang.Object! listener, string! listenerType) -> Android.Gms.Common.Api.Internal.ListenerHolder.ListenerKey!
 static Android.Gms.Common.Api.Internal.RegistrationMethods.InvokeBuilder() -> Android.Gms.Common.Api.Internal.RegistrationMethods.Builder!
 static Android.Gms.Common.Api.Internal.TaskApiCall.InvokeBuilder() -> Android.Gms.Common.Api.Internal.TaskApiCall.Builder!
@@ -1459,6 +1331,7 @@ static Android.Gms.Common.Data.DataHolder.InvokeBuilder(string![]! columns) -> A
 static Android.Gms.Common.Data.FreezableUtils.Freeze(Java.Lang.Object![]! array) -> System.Collections.IList!
 static Android.Gms.Common.Data.FreezableUtils.Freeze(System.Collections.IList! list) -> System.Collections.IList!
 static Android.Gms.Common.Data.FreezableUtils.FreezeIterable(Java.Lang.IIterable! iterable) -> System.Collections.IList!
+static Android.Gms.Common.Data.FreezableUtils.FreezeIterable(System.Func<Java.Util.IIterator!>! iterable) -> System.Collections.IList!
 static Android.Gms.Common.ErrorDialogFragment.NewInstance(Android.App.Dialog! dialog) -> Android.Gms.Common.ErrorDialogFragment!
 static Android.Gms.Common.ErrorDialogFragment.NewInstance(Android.App.Dialog! dialog, Android.Content.IDialogInterfaceOnCancelListener? cancelListener) -> Android.Gms.Common.ErrorDialogFragment!
 static Android.Gms.Common.GoogleApiAvailability.GooglePlayServicesVersionCode.get -> int

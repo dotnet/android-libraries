@@ -291,6 +291,8 @@ Firebase.Firestore.DocumentChange.Type
 Firebase.Firestore.DocumentIdAttribute
 Firebase.Firestore.DocumentIdAttribute.DocumentIdAttribute() -> void
 Firebase.Firestore.DocumentReference
+Firebase.Firestore.DocumentReference.AddSnapshotListener(System.Action<Java.Lang.IRunnable?>! executor, Firebase.Firestore.IEventListener! listener) -> Firebase.Firestore.IListenerRegistration!
+Firebase.Firestore.DocumentReference.AddSnapshotListener(System.Action<Java.Lang.IRunnable?>! executor, Firebase.Firestore.MetadataChanges! metadataChanges, Firebase.Firestore.IEventListener! listener) -> Firebase.Firestore.IListenerRegistration!
 Firebase.Firestore.DocumentReference.DocumentReference(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.Firestore.DocumentSnapshot
 Firebase.Firestore.DocumentSnapshot.DocumentSnapshot(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
@@ -308,9 +310,13 @@ Firebase.Firestore.Filter
 Firebase.Firestore.Filter.Filter() -> void
 Firebase.Firestore.Filter.Filter(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.Firestore.FirebaseFirestore
+Firebase.Firestore.FirebaseFirestore.AddSnapshotsInSyncListener(System.Action<Java.Lang.IRunnable?>! executor, Java.Lang.IRunnable! runnable) -> Firebase.Firestore.IListenerRegistration!
 Firebase.Firestore.FirebaseFirestore.FirebaseFirestore(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.Firestore.FirebaseFirestore.IInstanceRegistry
 Firebase.Firestore.FirebaseFirestore.IInstanceRegistry.Remove(string! p0) -> void
+Firebase.Firestore.FirebaseFirestore.RunBatch(System.Action<Firebase.Firestore.WriteBatch!>! batchFunction) -> Android.Gms.Tasks.Task!
+Firebase.Firestore.FirebaseFirestore.RunTransaction(Firebase.Firestore.TransactionOptions! options, System.Func<Firebase.Firestore.Transaction!, Java.Lang.Object?>! updateFunction) -> Android.Gms.Tasks.Task!
+Firebase.Firestore.FirebaseFirestore.RunTransaction(System.Func<Firebase.Firestore.Transaction!, Java.Lang.Object?>! updateFunction) -> Android.Gms.Tasks.Task!
 Firebase.Firestore.FirebaseFirestoreException
 Firebase.Firestore.FirebaseFirestoreException.Code
 Firebase.Firestore.FirebaseFirestoreException.Code.Value() -> int
@@ -340,6 +346,7 @@ Firebase.Firestore.FirebaseFirestoreSettings.Host.get -> string!
 Firebase.Firestore.FirebaseFirestoreSettings.IsPersistenceEnabled.get -> bool
 Firebase.Firestore.FirebaseFirestoreSettings.IsSslEnabled.get -> bool
 Firebase.Firestore.FirestoreKt
+Firebase.Firestore.FirestoreKtExtensions
 Firebase.Firestore.FirestoreRegistrar
 Firebase.Firestore.FirestoreRegistrar.FirestoreRegistrar() -> void
 Firebase.Firestore.FirestoreRegistrar.FirestoreRegistrar(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
@@ -382,6 +389,7 @@ Firebase.Firestore.Index.OrderedCodeWriter.WriteUtf8Ascending(string? sequence) 
 Firebase.Firestore.Index.OrderedCodeWriter.WriteUtf8Descending(string? sequence) -> void
 Firebase.Firestore.ListenSource
 Firebase.Firestore.LoadBundleTask
+Firebase.Firestore.LoadBundleTask.AddOnProgressListener(System.Action<Java.Lang.IRunnable?>! executor, Firebase.Firestore.IOnProgressListener! listener) -> Firebase.Firestore.LoadBundleTask!
 Firebase.Firestore.LoadBundleTask.LoadBundleTask() -> void
 Firebase.Firestore.LoadBundleTask.LoadBundleTask(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.Firestore.LoadBundleTaskProgress
@@ -1004,6 +1012,8 @@ Firebase.Firestore.Proto.WriteBatch.WritesCount.get -> int
 Firebase.Firestore.Proto.WriteBatch.WritesList.get -> System.Collections.Generic.IList<Google.Firestore.V1.Write!>?
 Firebase.Firestore.Proto.WriteBatch.WritesOrBuilderList.get -> System.Collections.Generic.IList<Google.Firestore.V1.IWriteOrBuilder!>?
 Firebase.Firestore.Query
+Firebase.Firestore.Query.AddSnapshotListener(System.Action<Java.Lang.IRunnable?>! executor, Firebase.Firestore.IEventListener! listener) -> Firebase.Firestore.IListenerRegistration!
+Firebase.Firestore.Query.AddSnapshotListener(System.Action<Java.Lang.IRunnable?>! executor, Firebase.Firestore.MetadataChanges! metadataChanges, Firebase.Firestore.IEventListener! listener) -> Firebase.Firestore.IListenerRegistration!
 Firebase.Firestore.Query.Direction
 Firebase.Firestore.Query.Query(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Firebase.Firestore.QueryDocumentSnapshot
@@ -1158,6 +1168,7 @@ Firebase.Firestore.SnapshotListenOptions.Activity.get -> Android.App.Activity?
 Firebase.Firestore.SnapshotListenOptions.Builder
 Firebase.Firestore.SnapshotListenOptions.Builder.Builder() -> void
 Firebase.Firestore.SnapshotListenOptions.Builder.Builder(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
+Firebase.Firestore.SnapshotListenOptions.Builder.SetExecutor(System.Action<Java.Lang.IRunnable?>! executor) -> Firebase.Firestore.SnapshotListenOptions.Builder!
 Firebase.Firestore.SnapshotListenOptions.Executor.get -> Java.Util.Concurrent.IExecutor!
 Firebase.Firestore.SnapshotListenOptions.MetadataChanges.get -> Firebase.Firestore.MetadataChanges!
 Firebase.Firestore.SnapshotListenOptions.Source.get -> Firebase.Firestore.ListenSource!
@@ -2801,14 +2812,23 @@ Google.Firestore.V1.FirestoreGrpc.FirestoreBlockingStub.RunQuery(Google.Firestor
 Google.Firestore.V1.FirestoreGrpc.FirestoreBlockingStub.UpdateDocument(Google.Firestore.V1.UpdateDocumentRequest? request) -> Google.Firestore.V1.Document?
 Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub
 Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.BeginTransaction(Google.Firestore.V1.BeginTransactionRequest? request) -> Google.Common.Util.Concurrent.IListenableFuture?
+Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.BeginTransactionAsync(Google.Firestore.V1.BeginTransactionRequest? request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Google.Firestore.V1.BeginTransactionResponse?>!
 Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.Commit(Google.Firestore.V1.CommitRequest? request) -> Google.Common.Util.Concurrent.IListenableFuture?
+Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.CommitAsync(Google.Firestore.V1.CommitRequest? request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Google.Firestore.V1.CommitResponse?>!
 Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.CreateDocument(Google.Firestore.V1.CreateDocumentRequest? request) -> Google.Common.Util.Concurrent.IListenableFuture?
+Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.CreateDocumentAsync(Google.Firestore.V1.CreateDocumentRequest? request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Google.Firestore.V1.Document?>!
 Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.DeleteDocument(Google.Firestore.V1.DeleteDocumentRequest? request) -> Google.Common.Util.Concurrent.IListenableFuture?
+Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.DeleteDocumentAsync(Google.Firestore.V1.DeleteDocumentRequest? request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Xamarin.Protobuf.Lite.Empty?>!
 Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.GetDocument(Google.Firestore.V1.GetDocumentRequest? request) -> Google.Common.Util.Concurrent.IListenableFuture?
+Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.GetDocumentAsync(Google.Firestore.V1.GetDocumentRequest? request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Google.Firestore.V1.Document?>!
 Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.ListCollectionIds(Google.Firestore.V1.ListCollectionIdsRequest? request) -> Google.Common.Util.Concurrent.IListenableFuture?
+Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.ListCollectionIdsAsync(Google.Firestore.V1.ListCollectionIdsRequest? request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Google.Firestore.V1.ListCollectionIdsResponse?>!
 Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.ListDocuments(Google.Firestore.V1.ListDocumentsRequest? request) -> Google.Common.Util.Concurrent.IListenableFuture?
+Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.ListDocumentsAsync(Google.Firestore.V1.ListDocumentsRequest? request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Google.Firestore.V1.ListDocumentsResponse?>!
 Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.Rollback(Google.Firestore.V1.RollbackRequest? request) -> Google.Common.Util.Concurrent.IListenableFuture?
+Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.RollbackAsync(Google.Firestore.V1.RollbackRequest? request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Xamarin.Protobuf.Lite.Empty?>!
 Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.UpdateDocument(Google.Firestore.V1.UpdateDocumentRequest? request) -> Google.Common.Util.Concurrent.IListenableFuture?
+Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.UpdateDocumentAsync(Google.Firestore.V1.UpdateDocumentRequest? request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Google.Firestore.V1.Document?>!
 Google.Firestore.V1.FirestoreGrpc.FirestoreImplBase
 Google.Firestore.V1.FirestoreGrpc.FirestoreImplBase.BindService() -> Xamarin.Grpc.ServerServiceDefinition?
 Google.Firestore.V1.FirestoreGrpc.FirestoreImplBase.FirestoreImplBase() -> void
@@ -5099,27 +5119,13 @@ const Google.Firestore.V1.WriteResponse.WriteResultsFieldNumber = 3 -> int
 const Google.Firestore.V1.WriteResult.TransformResultsFieldNumber = 2 -> int
 const Google.Firestore.V1.WriteResult.UpdateTimeFieldNumber = 1 -> int
 override Firebase.Firestore.AggregateField.AverageAggregateField.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.AggregateField.AverageAggregateField.ThresholdClass.get -> nint
-override Firebase.Firestore.AggregateField.AverageAggregateField.ThresholdType.get -> System.Type!
 override Firebase.Firestore.AggregateField.CountAggregateField.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.AggregateField.CountAggregateField.ThresholdClass.get -> nint
-override Firebase.Firestore.AggregateField.CountAggregateField.ThresholdType.get -> System.Type!
 override Firebase.Firestore.AggregateField.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.AggregateField.SumAggregateField.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.AggregateField.SumAggregateField.ThresholdClass.get -> nint
-override Firebase.Firestore.AggregateField.SumAggregateField.ThresholdType.get -> System.Type!
-override Firebase.Firestore.AggregateField.ThresholdClass.get -> nint
-override Firebase.Firestore.AggregateField.ThresholdType.get -> System.Type!
 override Firebase.Firestore.AggregateQuery.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.AggregateQuery.ThresholdClass.get -> nint
-override Firebase.Firestore.AggregateQuery.ThresholdType.get -> System.Type!
 override Firebase.Firestore.AggregateQuerySnapshot.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.AggregateQuerySnapshot.ThresholdClass.get -> nint
-override Firebase.Firestore.AggregateQuerySnapshot.ThresholdType.get -> System.Type!
 override Firebase.Firestore.AggregateSource.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Auth.CredentialsProvider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Auth.CredentialsProvider.ThresholdClass.get -> nint
-override Firebase.Firestore.Auth.CredentialsProvider.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Auth.FirebaseAppCheckTokenProvider.GetToken() -> Android.Gms.Tasks.Task?
 override Firebase.Firestore.Auth.FirebaseAppCheckTokenProvider.InvalidateToken() -> void
 override Firebase.Firestore.Auth.FirebaseAppCheckTokenProvider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -5133,110 +5139,52 @@ override Firebase.Firestore.Auth.FirebaseAuthCredentialsProvider.SetChangeListen
 override Firebase.Firestore.Auth.Token.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Auth.User.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Blob.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Blob.ThresholdClass.get -> nint
-override Firebase.Firestore.Blob.ThresholdType.get -> System.Type!
 override Firebase.Firestore.BuildConfig.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Bundle.BundleDocument.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Bundle.BundleDocument.ThresholdClass.get -> nint
-override Firebase.Firestore.Bundle.BundleDocument.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Bundle.BundleLoader.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Bundle.BundleLoader.ThresholdClass.get -> nint
-override Firebase.Firestore.Bundle.BundleLoader.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Bundle.BundleMetadata.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Bundle.BundleMetadata.ThresholdClass.get -> nint
-override Firebase.Firestore.Bundle.BundleMetadata.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Bundle.BundleReader.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Bundle.BundleReader.ThresholdClass.get -> nint
-override Firebase.Firestore.Bundle.BundleReader.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Bundle.BundleSerializer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Bundle.BundleSerializer.ThresholdClass.get -> nint
-override Firebase.Firestore.Bundle.BundleSerializer.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Bundle.BundledDocumentMetadata.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Bundle.BundledDocumentMetadata.ThresholdClass.get -> nint
-override Firebase.Firestore.Bundle.BundledDocumentMetadata.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Bundle.BundledQuery.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Bundle.BundledQuery.ThresholdClass.get -> nint
-override Firebase.Firestore.Bundle.BundledQuery.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Bundle.NamedQuery.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Bundle.NamedQuery.ThresholdClass.get -> nint
-override Firebase.Firestore.Bundle.NamedQuery.ThresholdType.get -> System.Type!
 override Firebase.Firestore.CollectionReference.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.CollectionReference.ThresholdClass.get -> nint
-override Firebase.Firestore.CollectionReference.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.ActivityScope.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.ActivityScope.StopListenerFragment.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.ActivityScope.StopListenerFragment.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.ActivityScope.StopListenerFragment.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.ActivityScope.StopListenerSupportFragment.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.ActivityScope.StopListenerSupportFragment.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.ActivityScope.StopListenerSupportFragment.ThresholdType.get -> System.Type!
-override Firebase.Firestore.Core.ActivityScope.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.ActivityScope.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.ArrayContainsAnyFilter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.ArrayContainsAnyFilter.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.ArrayContainsAnyFilter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.ArrayContainsFilter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.ArrayContainsFilter.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.ArrayContainsFilter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.AsyncEventListener.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.AsyncEventListener.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.AsyncEventListener.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.Bound.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.ComponentProvider.Configuration.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.ComponentProvider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.ComponentProvider.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.ComponentProvider.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.CompositeFilter.CanonicalId.get -> string?
 override Firebase.Firestore.Core.CompositeFilter.Filters.get -> System.Collections.Generic.IList<Firebase.Firestore.Core.Filter!>?
 override Firebase.Firestore.Core.CompositeFilter.FlattenedFilters.get -> System.Collections.Generic.IList<Firebase.Firestore.Core.FieldFilter!>?
 override Firebase.Firestore.Core.CompositeFilter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.CompositeFilter.Matches(Firebase.Firestore.Model.IDocument? doc) -> bool
 override Firebase.Firestore.Core.CompositeFilter.Operator.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.CompositeFilter.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.CompositeFilter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.DatabaseInfo.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.DocumentViewChange.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.DocumentViewChange.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.DocumentViewChange.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.DocumentViewChange.Type.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.DocumentViewChangeSet.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.DocumentViewChangeSet.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.DocumentViewChangeSet.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.EventManager.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.EventManager.ListenOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.EventManager.ListenOptions.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.EventManager.ListenOptions.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.FieldFilter.CanonicalId.get -> string?
 override Firebase.Firestore.Core.FieldFilter.Filters.get -> System.Collections.Generic.IList<Firebase.Firestore.Core.Filter!>?
 override Firebase.Firestore.Core.FieldFilter.FlattenedFilters.get -> System.Collections.Generic.IList<Firebase.Firestore.Core.FieldFilter!>?
 override Firebase.Firestore.Core.FieldFilter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.FieldFilter.Matches(Firebase.Firestore.Model.IDocument? doc) -> bool
 override Firebase.Firestore.Core.FieldFilter.Operator.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.FieldFilter.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.FieldFilter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.Filter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.Filter.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.Filter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.FirestoreClient.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.InFilter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.InFilter.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.InFilter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.KeyFieldFilter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.KeyFieldFilter.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.KeyFieldFilter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.KeyFieldInFilter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.KeyFieldInFilter.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.KeyFieldInFilter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.KeyFieldNotInFilter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.KeyFieldNotInFilter.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.KeyFieldNotInFilter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.LimboDocumentChange.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.LimboDocumentChange.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.LimboDocumentChange.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.LimboDocumentChange.Type.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.ListenSequence.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.ListenSequence.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.ListenSequence.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.MemoryComponentProvider.CreateEventManager(Firebase.Firestore.Core.ComponentProvider.Configuration? configuration) -> Firebase.Firestore.Core.EventManager?
 override Firebase.Firestore.Core.MemoryComponentProvider.CreateGarbageCollectionScheduler(Firebase.Firestore.Core.ComponentProvider.Configuration? configuration) -> Firebase.Firestore.Local.IScheduler?
 override Firebase.Firestore.Core.MemoryComponentProvider.CreateIndexBackfiller(Firebase.Firestore.Core.ComponentProvider.Configuration? configuration) -> Firebase.Firestore.Local.IndexBackfiller?
@@ -5245,117 +5193,53 @@ override Firebase.Firestore.Core.MemoryComponentProvider.CreatePersistence(Fireb
 override Firebase.Firestore.Core.MemoryComponentProvider.CreateRemoteStore(Firebase.Firestore.Core.ComponentProvider.Configuration? configuration) -> Firebase.Firestore.Remote.RemoteStore?
 override Firebase.Firestore.Core.MemoryComponentProvider.CreateSyncEngine(Firebase.Firestore.Core.ComponentProvider.Configuration? configuration) -> Firebase.Firestore.Core.SyncEngine?
 override Firebase.Firestore.Core.MemoryComponentProvider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.MemoryComponentProvider.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.MemoryComponentProvider.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.NotInFilter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.NotInFilter.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.NotInFilter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.OnlineState.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.OrderBy.Direction.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.OrderBy.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.OrderBy.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.OrderBy.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.Query.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.Query.LimitType.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.QueryListener.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.QueryListener.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.QueryListener.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.SQLiteComponentProvider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.SQLiteComponentProvider.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.SQLiteComponentProvider.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.SyncEngine.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.SyncEngine.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.SyncEngine.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.Target.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.TargetIdGenerator.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.TargetIdGenerator.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.TargetIdGenerator.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.Transaction.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.Transaction.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.Transaction.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.TransactionRunner.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.TransactionRunner.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.TransactionRunner.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.UserData.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.UserData.ParseAccumulator.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.UserData.ParseAccumulator.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.UserData.ParseAccumulator.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.UserData.ParseContext.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.UserData.ParseContext.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.UserData.ParseContext.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.UserData.ParsedSetData.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.UserData.ParsedSetData.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.UserData.ParsedSetData.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.UserData.ParsedUpdateData.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.UserData.ParsedUpdateData.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.UserData.ParsedUpdateData.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.UserData.Source.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.UserData.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.UserData.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.View.DocumentChanges.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.View.DocumentChanges.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.View.DocumentChanges.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.View.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.View.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.View.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.ViewChange.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.ViewChange.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.ViewChange.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Core.ViewSnapshot.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Core.ViewSnapshot.SyncState.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Core.ViewSnapshot.ThresholdClass.get -> nint
-override Firebase.Firestore.Core.ViewSnapshot.ThresholdType.get -> System.Type!
 override Firebase.Firestore.DocumentChange.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.DocumentChange.ThresholdClass.get -> nint
-override Firebase.Firestore.DocumentChange.ThresholdType.get -> System.Type!
 override Firebase.Firestore.DocumentChange.Type.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.DocumentReference.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.DocumentReference.ThresholdClass.get -> nint
-override Firebase.Firestore.DocumentReference.ThresholdType.get -> System.Type!
 override Firebase.Firestore.DocumentSnapshot.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.DocumentSnapshot.ServerTimestampBehavior.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.DocumentSnapshot.ThresholdClass.get -> nint
-override Firebase.Firestore.DocumentSnapshot.ThresholdType.get -> System.Type!
 override Firebase.Firestore.FieldPath.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.FieldValue.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.FieldValue.ThresholdClass.get -> nint
-override Firebase.Firestore.FieldValue.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Filter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Filter.ThresholdClass.get -> nint
-override Firebase.Firestore.Filter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.FirebaseFirestore.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.FirebaseFirestore.ThresholdClass.get -> nint
-override Firebase.Firestore.FirebaseFirestore.ThresholdType.get -> System.Type!
 override Firebase.Firestore.FirebaseFirestoreException.Code.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.FirebaseFirestoreException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.FirebaseFirestoreException.ThresholdClass.get -> nint
-override Firebase.Firestore.FirebaseFirestoreException.ThresholdType.get -> System.Type!
 override Firebase.Firestore.FirebaseFirestoreKtxRegistrar.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.FirebaseFirestoreSettings.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.FirebaseFirestoreSettings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.FirestoreKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.FirestoreRegistrar.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.FirestoreRegistrar.ThresholdClass.get -> nint
-override Firebase.Firestore.FirestoreRegistrar.ThresholdType.get -> System.Type!
 override Firebase.Firestore.GeoPoint.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.GeoPoint.ThresholdClass.get -> nint
-override Firebase.Firestore.GeoPoint.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Index.DirectionalIndexByteEncoder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Index.DirectionalIndexByteEncoder.ThresholdClass.get -> nint
-override Firebase.Firestore.Index.DirectionalIndexByteEncoder.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Index.FirestoreIndexValueWriter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Index.FirestoreIndexValueWriter.ThresholdClass.get -> nint
-override Firebase.Firestore.Index.FirestoreIndexValueWriter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Index.IndexByteEncoder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Index.IndexByteEncoder.ThresholdClass.get -> nint
-override Firebase.Firestore.Index.IndexByteEncoder.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Index.IndexEntry.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Index.IndexEntry.ThresholdClass.get -> nint
-override Firebase.Firestore.Index.IndexEntry.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Index.IntMath.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Index.OrderedCodeWriter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Index.OrderedCodeWriter.ThresholdClass.get -> nint
-override Firebase.Firestore.Index.OrderedCodeWriter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.ListenSource.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.LoadBundleTask.AddOnCompleteListener(Android.App.Activity! activity, Android.Gms.Tasks.IOnCompleteListener! onCompleteListener) -> Android.Gms.Tasks.Task!
 override Firebase.Firestore.LoadBundleTask.AddOnCompleteListener(Android.Gms.Tasks.IOnCompleteListener! onCompleteListener) -> Android.Gms.Tasks.Task!
@@ -5379,72 +5263,36 @@ override Firebase.Firestore.LoadBundleTask.JniPeerMembers.get -> Java.Interop.Jn
 override Firebase.Firestore.LoadBundleTask.OnSuccessTask(Android.Gms.Tasks.ISuccessContinuation! successContinuation) -> Android.Gms.Tasks.Task!
 override Firebase.Firestore.LoadBundleTask.OnSuccessTask(Java.Util.Concurrent.IExecutor! executor, Android.Gms.Tasks.ISuccessContinuation! successContinuation) -> Android.Gms.Tasks.Task!
 override Firebase.Firestore.LoadBundleTask.RawResult.get -> Firebase.Firestore.LoadBundleTaskProgress!
-override Firebase.Firestore.LoadBundleTask.ThresholdClass.get -> nint
-override Firebase.Firestore.LoadBundleTask.ThresholdType.get -> System.Type!
 override Firebase.Firestore.LoadBundleTaskProgress.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.LoadBundleTaskProgress.TaskState.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Local.IndexBackfiller.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Local.IndexBackfiller.Scheduler.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.IndexBackfiller.Scheduler.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.IndexBackfiller.Scheduler.ThresholdType.get -> System.Type!
-override Firebase.Firestore.Local.IndexBackfiller.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.IndexBackfiller.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.IndexManagerIndexType.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Local.LocalDocumentsResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Local.LocalSerializer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Local.LocalStore.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Local.LocalViewChanges.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Local.LruGarbageCollector.GCScheduler.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.LruGarbageCollector.GCScheduler.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.LruGarbageCollector.GCScheduler.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.LruGarbageCollector.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Local.LruGarbageCollector.Params.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.LruGarbageCollector.Params.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.LruGarbageCollector.Params.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.LruGarbageCollector.Results.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.LruGarbageCollector.Results.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.LruGarbageCollector.Results.ThresholdType.get -> System.Type!
-override Firebase.Firestore.Local.LruGarbageCollector.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.LruGarbageCollector.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.MemoryDocumentOverlayCache.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.MemoryDocumentOverlayCache.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.MemoryDocumentOverlayCache.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.MemoryOverlayMigrationManager.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.MemoryOverlayMigrationManager.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.MemoryOverlayMigrationManager.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.MemoryPersistence.IsStarted.get -> bool
 override Firebase.Firestore.Local.MemoryPersistence.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Local.MemoryPersistence.ReferenceDelegate.get -> Java.Lang.Object?
 override Firebase.Firestore.Local.MemoryPersistence.Shutdown() -> void
 override Firebase.Firestore.Local.MemoryPersistence.Start() -> void
 override Firebase.Firestore.Local.OverlayedDocument.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.OverlayedDocument.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.OverlayedDocument.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.Persistence.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.Persistence.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.Persistence.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.QueryContext.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.QueryContext.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.QueryContext.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.QueryEngine.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.QueryEngine.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.QueryEngine.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.QueryPurpose.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Local.QueryResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.QueryResult.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.QueryResult.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.ReferenceSet.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.ReferenceSet.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.ReferenceSet.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.SQLiteDocumentOverlayCache.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.SQLiteDocumentOverlayCache.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.SQLiteDocumentOverlayCache.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.SQLiteGlobalsCache.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.SQLiteGlobalsCache.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.SQLiteGlobalsCache.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.SQLiteOverlayMigrationManager.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Local.SQLiteOverlayMigrationManager.ThresholdClass.get -> nint
-override Firebase.Firestore.Local.SQLiteOverlayMigrationManager.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Local.SQLitePersistence.IsStarted.get -> bool
 override Firebase.Firestore.Local.SQLitePersistence.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Local.SQLitePersistence.ReferenceDelegate.get -> Java.Lang.Object?
@@ -5452,54 +5300,30 @@ override Firebase.Firestore.Local.SQLitePersistence.Shutdown() -> void
 override Firebase.Firestore.Local.SQLitePersistence.Start() -> void
 override Firebase.Firestore.Local.TargetData.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.MemoryCacheSettings.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.MemoryCacheSettings.Builder.ThresholdClass.get -> nint
-override Firebase.Firestore.MemoryCacheSettings.Builder.ThresholdType.get -> System.Type!
 override Firebase.Firestore.MemoryCacheSettings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.MemoryEagerGcSettings.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.MemoryEagerGcSettings.Builder.ThresholdClass.get -> nint
-override Firebase.Firestore.MemoryEagerGcSettings.Builder.ThresholdType.get -> System.Type!
 override Firebase.Firestore.MemoryEagerGcSettings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.MemoryLruGcSettings.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.MemoryLruGcSettings.Builder.ThresholdClass.get -> nint
-override Firebase.Firestore.MemoryLruGcSettings.Builder.ThresholdType.get -> System.Type!
 override Firebase.Firestore.MemoryLruGcSettings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.MetadataChanges.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.BasePath.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.BasePath.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.BasePath.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Model.DatabaseId.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.DocumentCollections.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.DocumentCollections.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.DocumentCollections.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Model.DocumentKey.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.DocumentSet.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.FieldIndex.IndexOffset.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.FieldIndex.IndexOffset.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.FieldIndex.IndexOffset.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Model.FieldIndex.IndexState.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.FieldIndex.IndexState.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.FieldIndex.IndexState.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Model.FieldIndex.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.FieldIndex.Segment.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.FieldIndex.Segment.Kind.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.FieldIndex.Segment.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.FieldIndex.Segment.ThresholdType.get -> System.Type!
-override Firebase.Firestore.Model.FieldIndex.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.FieldIndex.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Model.FieldPath.CanonicalString() -> string?
 override Firebase.Firestore.Model.FieldPath.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.MutableDocument.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.Mutation.ArrayTransformOperation.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.Mutation.ArrayTransformOperation.Remove.Apply(Google.Firestore.V1.Value? previousValue) -> Google.Firestore.V1.Value?
 override Firebase.Firestore.Model.Mutation.ArrayTransformOperation.Remove.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.Mutation.ArrayTransformOperation.Remove.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.Mutation.ArrayTransformOperation.Remove.ThresholdType.get -> System.Type!
-override Firebase.Firestore.Model.Mutation.ArrayTransformOperation.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.Mutation.ArrayTransformOperation.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Model.Mutation.ArrayTransformOperation.Union.Apply(Google.Firestore.V1.Value? previousValue) -> Google.Firestore.V1.Value?
 override Firebase.Firestore.Model.Mutation.ArrayTransformOperation.Union.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.Mutation.ArrayTransformOperation.Union.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.Mutation.ArrayTransformOperation.Union.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Model.Mutation.DeleteMutation.ApplyToLocalView(Firebase.Firestore.Model.MutableDocument? document, Firebase.Firestore.Model.Mutation.FieldMask? previousMask, Firebase.Timestamp? localWriteTime) -> Firebase.Firestore.Model.Mutation.FieldMask?
 override Firebase.Firestore.Model.Mutation.DeleteMutation.ApplyToRemoteDocument(Firebase.Firestore.Model.MutableDocument? document, Firebase.Firestore.Model.Mutation.MutationResult? mutationResult) -> void
 override Firebase.Firestore.Model.Mutation.DeleteMutation.FieldMask.get -> Firebase.Firestore.Model.Mutation.FieldMask?
@@ -5507,25 +5331,17 @@ override Firebase.Firestore.Model.Mutation.DeleteMutation.JniPeerMembers.get -> 
 override Firebase.Firestore.Model.Mutation.FieldMask.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.Mutation.FieldTransform.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.Mutation.Mutation.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.Mutation.Mutation.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.Mutation.Mutation.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Model.Mutation.MutationBatch.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.Mutation.MutationBatchResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.Mutation.MutationResult.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.Mutation.NumericIncrementTransformOperation.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.Mutation.NumericIncrementTransformOperation.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.Mutation.NumericIncrementTransformOperation.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Model.Mutation.Overlay.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.Mutation.Overlay.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.Mutation.Overlay.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Model.Mutation.PatchMutation.ApplyToLocalView(Firebase.Firestore.Model.MutableDocument? document, Firebase.Firestore.Model.Mutation.FieldMask? previousMask, Firebase.Timestamp? localWriteTime) -> Firebase.Firestore.Model.Mutation.FieldMask?
 override Firebase.Firestore.Model.Mutation.PatchMutation.ApplyToRemoteDocument(Firebase.Firestore.Model.MutableDocument? document, Firebase.Firestore.Model.Mutation.MutationResult? mutationResult) -> void
 override Firebase.Firestore.Model.Mutation.PatchMutation.FieldMask.get -> Firebase.Firestore.Model.Mutation.FieldMask?
 override Firebase.Firestore.Model.Mutation.PatchMutation.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.Mutation.Precondition.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.Mutation.ServerTimestampOperation.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.Mutation.ServerTimestampOperation.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.Mutation.ServerTimestampOperation.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Model.Mutation.SetMutation.ApplyToLocalView(Firebase.Firestore.Model.MutableDocument? document, Firebase.Firestore.Model.Mutation.FieldMask? previousMask, Firebase.Timestamp? localWriteTime) -> Firebase.Firestore.Model.Mutation.FieldMask?
 override Firebase.Firestore.Model.Mutation.SetMutation.ApplyToRemoteDocument(Firebase.Firestore.Model.MutableDocument? document, Firebase.Firestore.Model.Mutation.MutationResult? mutationResult) -> void
 override Firebase.Firestore.Model.Mutation.SetMutation.FieldMask.get -> Firebase.Firestore.Model.Mutation.FieldMask?
@@ -5540,15 +5356,9 @@ override Firebase.Firestore.Model.ResourcePath.JniPeerMembers.get -> Java.Intero
 override Firebase.Firestore.Model.ServerTimestamps.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.SnapshotVersion.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Model.TargetIndexMatcher.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.TargetIndexMatcher.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.TargetIndexMatcher.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Model.Values.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Model.Values.ThresholdClass.get -> nint
-override Firebase.Firestore.Model.Values.ThresholdType.get -> System.Type!
 override Firebase.Firestore.PersistentCacheIndexManager.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.PersistentCacheSettings.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.PersistentCacheSettings.Builder.ThresholdClass.get -> nint
-override Firebase.Firestore.PersistentCacheSettings.Builder.ThresholdType.get -> System.Type!
 override Firebase.Firestore.PersistentCacheSettings.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Proto.MaybeDocument.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Proto.MaybeDocument.DocumentTypeCase.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -5571,36 +5381,18 @@ override Firebase.Firestore.Proto.WriteBatch.Builder.JniPeerMembers.get -> Java.
 override Firebase.Firestore.Proto.WriteBatch.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Query.Direction.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Query.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Query.ThresholdClass.get -> nint
-override Firebase.Firestore.Query.ThresholdType.get -> System.Type!
 override Firebase.Firestore.QueryDocumentSnapshot.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.QueryDocumentSnapshot.ThresholdClass.get -> nint
-override Firebase.Firestore.QueryDocumentSnapshot.ThresholdType.get -> System.Type!
 override Firebase.Firestore.QuerySnapshot.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.QuerySnapshot.ThresholdClass.get -> nint
-override Firebase.Firestore.QuerySnapshot.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Remote.BloomFilter.BloomFilterCreateException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Remote.BloomFilter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Remote.ConnectivityMonitorNetworkStatus.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Remote.Datastore.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Remote.Datastore.ThresholdClass.get -> nint
-override Firebase.Firestore.Remote.Datastore.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Remote.ExistenceFilter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Remote.FirebaseClientGrpcMetadataProvider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Remote.FirebaseClientGrpcMetadataProvider.ThresholdClass.get -> nint
-override Firebase.Firestore.Remote.FirebaseClientGrpcMetadataProvider.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Remote.FirestoreChannel.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Remote.FirestoreChannel.StreamingListener.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Remote.FirestoreChannel.StreamingListener.ThresholdClass.get -> nint
-override Firebase.Firestore.Remote.FirestoreChannel.StreamingListener.ThresholdType.get -> System.Type!
-override Firebase.Firestore.Remote.FirestoreChannel.ThresholdClass.get -> nint
-override Firebase.Firestore.Remote.FirestoreChannel.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Remote.GrpcCallProvider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Remote.GrpcCallProvider.ThresholdClass.get -> nint
-override Firebase.Firestore.Remote.GrpcCallProvider.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Remote.RemoteComponenetProvider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Remote.RemoteComponenetProvider.ThresholdClass.get -> nint
-override Firebase.Firestore.Remote.RemoteComponenetProvider.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Remote.RemoteEvent.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Remote.RemoteSerializer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Remote.RemoteStore.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -5609,83 +5401,39 @@ override Firebase.Firestore.Remote.TargetChange.JniPeerMembers.get -> Java.Inter
 override Firebase.Firestore.Remote.WatchChange.DocumentChange.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Remote.WatchChange.ExistenceFilterWatchChange.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Remote.WatchChange.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Remote.WatchChange.ThresholdClass.get -> nint
-override Firebase.Firestore.Remote.WatchChange.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Remote.WatchChange.WatchTargetChange.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Remote.WatchChange.WatchTargetChangeType.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Remote.WatchChangeAggregator.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Remote.WatchChangeAggregator.ThresholdClass.get -> nint
-override Firebase.Firestore.Remote.WatchChangeAggregator.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Remote.WatchStream.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Remote.WatchStream.ThresholdClass.get -> nint
-override Firebase.Firestore.Remote.WatchStream.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Remote.WriteStream.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Remote.WriteStream.ThresholdClass.get -> nint
-override Firebase.Firestore.Remote.WriteStream.ThresholdType.get -> System.Type!
 override Firebase.Firestore.SetOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.SnapshotListenOptions.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.SnapshotListenOptions.Builder.ThresholdClass.get -> nint
-override Firebase.Firestore.SnapshotListenOptions.Builder.ThresholdType.get -> System.Type!
 override Firebase.Firestore.SnapshotListenOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.SnapshotMetadata.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.SnapshotMetadata.ThresholdClass.get -> nint
-override Firebase.Firestore.SnapshotMetadata.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Source.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Transaction.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Transaction.ThresholdClass.get -> nint
-override Firebase.Firestore.Transaction.ThresholdType.get -> System.Type!
 override Firebase.Firestore.TransactionOptions.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.TransactionOptions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.UserDataReader.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.UserDataWriter.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.UserDataWriter.ThresholdClass.get -> nint
-override Firebase.Firestore.UserDataWriter.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Util.ApiUtil.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Util.ApiUtil.ThresholdClass.get -> nint
-override Firebase.Firestore.Util.ApiUtil.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Util.Assert.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Util.Assert.ThresholdClass.get -> nint
-override Firebase.Firestore.Util.Assert.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Util.AsyncQueue.DelayedTask.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Util.AsyncQueue.DelayedTask.ThresholdClass.get -> nint
-override Firebase.Firestore.Util.AsyncQueue.DelayedTask.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Util.AsyncQueue.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Util.AsyncQueue.ThresholdClass.get -> nint
-override Firebase.Firestore.Util.AsyncQueue.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Util.AsyncQueue.TimerId.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Util.ByteBufferInputStream.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Util.ByteBufferInputStream.Read() -> int
-override Firebase.Firestore.Util.ByteBufferInputStream.ThresholdClass.get -> nint
-override Firebase.Firestore.Util.ByteBufferInputStream.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Util.CustomClassMapper.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Util.CustomClassMapper.ThresholdClass.get -> nint
-override Firebase.Firestore.Util.CustomClassMapper.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Util.Executors.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Util.ExponentialBackoff.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Util.ExponentialBackoff.ThresholdClass.get -> nint
-override Firebase.Firestore.Util.ExponentialBackoff.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Util.FileUtil.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Util.FileUtil.ThresholdClass.get -> nint
-override Firebase.Firestore.Util.FileUtil.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Util.Logger.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Firestore.Util.Logger.Level.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Util.Logger.ThresholdClass.get -> nint
-override Firebase.Firestore.Util.Logger.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Util.LogicUtils.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Util.LogicUtils.ThresholdClass.get -> nint
-override Firebase.Firestore.Util.LogicUtils.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Util.Preconditions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Util.Preconditions.ThresholdClass.get -> nint
-override Firebase.Firestore.Util.Preconditions.ThresholdType.get -> System.Type!
 override Firebase.Firestore.Util.Util.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.Util.Util.ThresholdClass.get -> nint
-override Firebase.Firestore.Util.Util.ThresholdType.get -> System.Type!
 override Firebase.Firestore.VectorValue.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.VectorValue.ThresholdClass.get -> nint
-override Firebase.Firestore.VectorValue.ThresholdType.get -> System.Type!
 override Firebase.Firestore.WriteBatch.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Firestore.WriteBatch.ThresholdClass.get -> nint
-override Firebase.Firestore.WriteBatch.ThresholdType.get -> System.Type!
 override Firestore.Admin.V1.Index.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firestore.Admin.V1.Index.IndexField.ArrayConfig.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firestore.Admin.V1.Index.IndexField.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -5809,8 +5557,6 @@ override Google.Firestore.V1.ExistenceFilter.JniPeerMembers.get -> Java.Interop.
 override Google.Firestore.V1.FirestoreGrpc.FirestoreBlockingStub.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Google.Firestore.V1.FirestoreGrpc.FirestoreFutureStub.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Google.Firestore.V1.FirestoreGrpc.FirestoreImplBase.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Google.Firestore.V1.FirestoreGrpc.FirestoreImplBase.ThresholdClass.get -> nint
-override Google.Firestore.V1.FirestoreGrpc.FirestoreImplBase.ThresholdType.get -> System.Type!
 override Google.Firestore.V1.FirestoreGrpc.FirestoreStub.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Google.Firestore.V1.FirestoreGrpc.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Google.Firestore.V1.FirestoreProto.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -6067,13 +5813,26 @@ static Firebase.Firestore.FirestoreKt.Firestore(Firebase.Firebase! obj, Firebase
 static Firebase.Firestore.FirestoreKt.Firestore(Firebase.Firebase! obj, Firebase.FirebaseApp! app, string! database) -> Firebase.Firestore.FirebaseFirestore!
 static Firebase.Firestore.FirestoreKt.Firestore(Firebase.Firebase! obj, string! database) -> Firebase.Firestore.FirebaseFirestore!
 static Firebase.Firestore.FirestoreKt.FirestoreSettings(Kotlin.Jvm.Functions.IFunction1! init) -> Firebase.Firestore.FirebaseFirestoreSettings!
+static Firebase.Firestore.FirestoreKt.FirestoreSettings(System.Action<Firebase.Firestore.FirebaseFirestoreSettings.Builder!>! init) -> Firebase.Firestore.FirebaseFirestoreSettings!
 static Firebase.Firestore.FirestoreKt.GetFirestore(Firebase.Firebase! obj) -> Firebase.Firestore.FirebaseFirestore!
 static Firebase.Firestore.FirestoreKt.MemoryCacheSettings(Kotlin.Jvm.Functions.IFunction1! init) -> Firebase.Firestore.MemoryCacheSettings!
+static Firebase.Firestore.FirestoreKt.MemoryCacheSettings(System.Action<Firebase.Firestore.MemoryCacheSettings.Builder!>! init) -> Firebase.Firestore.MemoryCacheSettings!
 static Firebase.Firestore.FirestoreKt.MemoryEagerGcSettings(Kotlin.Jvm.Functions.IFunction1! init) -> Firebase.Firestore.MemoryEagerGcSettings!
+static Firebase.Firestore.FirestoreKt.MemoryEagerGcSettings(System.Action<Firebase.Firestore.MemoryEagerGcSettings.Builder!>! init) -> Firebase.Firestore.MemoryEagerGcSettings!
 static Firebase.Firestore.FirestoreKt.MemoryLruGcSettings(Kotlin.Jvm.Functions.IFunction1! init) -> Firebase.Firestore.MemoryLruGcSettings!
+static Firebase.Firestore.FirestoreKt.MemoryLruGcSettings(System.Action<Firebase.Firestore.MemoryLruGcSettings.Builder!>! init) -> Firebase.Firestore.MemoryLruGcSettings!
 static Firebase.Firestore.FirestoreKt.PersistentCacheSettings(Kotlin.Jvm.Functions.IFunction1! init) -> Firebase.Firestore.PersistentCacheSettings!
+static Firebase.Firestore.FirestoreKt.PersistentCacheSettings(System.Action<Firebase.Firestore.PersistentCacheSettings.Builder!>! init) -> Firebase.Firestore.PersistentCacheSettings!
 static Firebase.Firestore.FirestoreKt.Snapshots(Firebase.Firestore.DocumentReference! obj, Firebase.Firestore.MetadataChanges! metadataChanges) -> Xamarin.KotlinX.Coroutines.Flow.IFlow!
 static Firebase.Firestore.FirestoreKt.Snapshots(Firebase.Firestore.Query! obj, Firebase.Firestore.MetadataChanges! metadataChanges) -> Xamarin.KotlinX.Coroutines.Flow.IFlow!
+static Firebase.Firestore.FirestoreKt.SnapshotsAsAsyncEnumerable(Firebase.Firestore.DocumentReference! obj, Firebase.Firestore.MetadataChanges! metadataChanges, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Firebase.Firestore.DocumentSnapshot!>!
+static Firebase.Firestore.FirestoreKt.SnapshotsAsAsyncEnumerable(Firebase.Firestore.Query! obj, Firebase.Firestore.MetadataChanges! metadataChanges, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Firebase.Firestore.QuerySnapshot!>!
+static Firebase.Firestore.FirestoreKtExtensions.Firestore(this Firebase.Firebase! obj, Firebase.FirebaseApp! app) -> Firebase.Firestore.FirebaseFirestore!
+static Firebase.Firestore.FirestoreKtExtensions.Firestore(this Firebase.Firebase! obj, Firebase.FirebaseApp! app, string! database) -> Firebase.Firestore.FirebaseFirestore!
+static Firebase.Firestore.FirestoreKtExtensions.Firestore(this Firebase.Firebase! obj, string! database) -> Firebase.Firestore.FirebaseFirestore!
+static Firebase.Firestore.FirestoreKtExtensions.GetFirestore(this Firebase.Firebase! obj) -> Firebase.Firestore.FirebaseFirestore!
+static Firebase.Firestore.FirestoreKtExtensions.Snapshots(this Firebase.Firestore.DocumentReference! obj, Firebase.Firestore.MetadataChanges! metadataChanges) -> Xamarin.KotlinX.Coroutines.Flow.IFlow!
+static Firebase.Firestore.FirestoreKtExtensions.Snapshots(this Firebase.Firestore.Query! obj, Firebase.Firestore.MetadataChanges! metadataChanges) -> Xamarin.KotlinX.Coroutines.Flow.IFlow!
 static Firebase.Firestore.Index.FirestoreIndexValueWriter.Instance.get -> Firebase.Firestore.Index.FirestoreIndexValueWriter?
 static Firebase.Firestore.Index.IndexEntry.Create(int indexId, Firebase.Firestore.Model.DocumentKey? documentKey, byte[]? arrayValue, byte[]? directionalValue) -> Firebase.Firestore.Index.IndexEntry?
 static Firebase.Firestore.Index.IntMath.Divide(int p, int q, Java.Math.RoundingMode? mode) -> int
@@ -6437,9 +6196,9 @@ static Firebase.Firestore.Util.LogicUtils.ComputeDistributedNormalForm(Firebase.
 static Firebase.Firestore.Util.LogicUtils.ComputeInExpansion(Firebase.Firestore.Core.Filter? filter) -> Firebase.Firestore.Core.Filter?
 static Firebase.Firestore.Util.LogicUtils.GetDnfTerms(Firebase.Firestore.Core.CompositeFilter? filter) -> System.Collections.Generic.IList<Firebase.Firestore.Core.Filter!>?
 static Firebase.Firestore.Util.Preconditions.CheckArgument(bool expression, string? errorMessageTemplate, params Java.Lang.Object![]? errorMessageArgs) -> void
-static Firebase.Firestore.Util.Preconditions.CheckNotNull(Java.Lang.Object? reference) -> Java.Lang.Object?
-static Firebase.Firestore.Util.Preconditions.CheckNotNull(Java.Lang.Object? reference, Java.Lang.Object? errorMessage) -> Java.Lang.Object?
-static Firebase.Firestore.Util.Preconditions.CheckNotNull(Java.Lang.Object? reference, string? errorFormatString, params Java.Lang.Object![]? formatArgs) -> Java.Lang.Object?
+static Firebase.Firestore.Util.Preconditions.CheckNotNull(Java.Lang.Object! reference) -> Java.Lang.Object?
+static Firebase.Firestore.Util.Preconditions.CheckNotNull(Java.Lang.Object! reference, Java.Lang.Object? errorMessage) -> Java.Lang.Object?
+static Firebase.Firestore.Util.Preconditions.CheckNotNull(Java.Lang.Object! reference, string? errorFormatString, params Java.Lang.Object![]? formatArgs) -> Java.Lang.Object?
 static Firebase.Firestore.Util.Preconditions.CheckState(bool expression) -> void
 static Firebase.Firestore.Util.Preconditions.CheckState(bool expression, string? message) -> void
 static Firebase.Firestore.Util.Util.AutoId() -> string?

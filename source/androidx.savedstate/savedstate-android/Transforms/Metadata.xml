@@ -50,6 +50,11 @@
         >
         Java.Lang.Object
     </attr>
+    <!-- The managed return type above satisfies IKSerializer but cannot feed the generated Flow wrapper. -->
+    <remove-attr
+        path="/api/package[@name='androidx.savedstate.serialization.serializers']/class[@name='MutableStateFlowSerializer']/method[@name='deserialize' and count(parameter)=1 and parameter[1][@type='kotlinx.serialization.encoding.Decoder']]"
+        name="kotlin-flow-element-type"
+        />
 
     <attr
         path="/api/package[@name='androidx.savedstate.serialization.serializers']/class[@name='SizeFSerializer']/method[@name='serialize' and count(parameter)=2 and parameter[1][@type='kotlinx.serialization.encoding.Encoder'] and parameter[2][@type='android.util.SizeF']]/parameter[2]"
