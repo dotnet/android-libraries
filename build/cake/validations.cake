@@ -23,6 +23,7 @@ Task ("metadata-verify")
     }
     
     metadata_files = GetFiles ($"./source/**/Metadata*.xml");
+    metadata_files.Add (GetFiles ($"./servicing/source/**/Metadata*.xml"));
     
     foreach (var fp in metadata_files)
     {

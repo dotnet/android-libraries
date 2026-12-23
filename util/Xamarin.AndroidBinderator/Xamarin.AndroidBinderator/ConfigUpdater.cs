@@ -26,10 +26,12 @@ public class ConfigUpdater
 				continue;
 
 			if (HasUpdate (art, a)) {
-				var new_version = GetLatestVersion (a)?.ToString () ?? string.Empty;
+				var latest = GetLatestVersion (a);
+				var new_version = latest?.Parsed.ToString () ?? string.Empty;
 				var needs_prefix = NeedsPrefix (art.NugetVersion!, art.Version);
 
-				art.LatestVersion = new_version;
+				// Keep the upstream Maven spelling, ex: '2.61' must not become '2.61.0'
+				art.LatestVersion = latest?.Raw ?? string.Empty;
 				art.LatestNuGetVersion = new_version;
 
 				if (needs_prefix) {
@@ -81,24 +83,29 @@ public class ConfigUpdater
 		// Already on latest
 		var current = GetVersion (model.Version);
 
-		if (latest <= current)
+		if (latest.Value.Parsed <= current)
 			return false;
 
 		return true;
 	}
 
-	static SemanticVersion? GetLatestVersion (Artifact artifact, bool includePrerelease = false)
+	internal static (string Raw, SemanticVersion Parsed)? GetLatestVersion (Artifact artifact, bool includePrerelease = false)
 	{
-		var versions = artifact.Versions.Select (v => GetVersion (v));
+		(string Raw, SemanticVersion Parsed)? latest = null;
+		foreach (var raw in artifact.Versions) {
+			var parsed = GetVersion (raw);
 
-		// Handle 'com.google.guava.guava' which ships its release packages looking like prerelease, ex: '33.1.0-android'
-		if (!includePrerelease)
-			versions = versions.Where (v => !v.IsPrerelease || v.Release == "android");
+			// Handle 'com.google.guava.guava' which ships its release packages looking like prerelease, ex: '33.1.0-android'
+			if (!includePrerelease && parsed.IsPrerelease && parsed.Release != "android")
+				continue;
 
-		if (!versions.Any ())
-			return null;
-
-		return versions.Max ();
+			// Prefer the shorter upstream spelling when version precedence is equal.
+			if (latest is not { } current || parsed > current.Parsed ||
+				(parsed == current.Parsed && (raw.Length < current.Raw.Length ||
+					(raw.Length == current.Raw.Length && string.CompareOrdinal (raw, current.Raw) < 0))))
+				latest = (raw, parsed);
+		}
+		return latest;
 	}
 
 	static SemanticVersion GetVersion (string s)

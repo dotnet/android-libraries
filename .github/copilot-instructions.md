@@ -30,6 +30,12 @@ dotnet cake --target=update-config # Update to latest Maven versions
 dotnet cake --target=bump-config   # Increment NuGet revision (4th component)
 ```
 
+### Copilot Agent Environment
+`.github/workflows/copilot-setup-steps.yml` runs only `dotnet cake --target=binderate`.
+The `generated/` projects exist, but nothing is built. To build all libraries, run
+`dotnet cake --target=libs` (about 30 minutes). Do not add a full build to the setup
+steps: Copilot code review uses the same file and stops after 20 or 45 minutes.
+
 ## config.json Entry Structure
 ```json
 {
@@ -61,6 +67,25 @@ dotnet cake --target=bump-config   # Increment NuGet revision (4th component)
 ```
 
 Reference: https://github.com/dotnet/java-interop/wiki/Troubleshooting-Android-Bindings-Issues
+
+### Internal Java Packages
+
+Do not bind newly encountered implementation packages with an `internal`
+segment in the Java package name. Confirm upstream intent from the package or
+type declarations (for example, `@RestrictTo`). Exclude the package and its
+subpackages in the artifact's `Transforms/Metadata.xml`, not in a global
+transform. For example:
+
+```xml
+<remove-node path="/api/package[@name='androidx.example.internal' or starts-with(@name, 'androidx.example.internal.')]" />
+```
+
+Check whether supported API signatures, base types, or interfaces depend on
+the filtered types. Do not remove previously shipped APIs or break supported
+signatures just to eliminate an `Internal` namespace; flag those cases for
+compatibility review. Rebuild and review the generated `PublicAPI.Unshipped.txt`
+and namespace changes. Do not delete entries from `published-namespaces.txt`
+while the build still emits those namespaces.
 
 ## Common Issues and Fixes
 
@@ -116,6 +141,15 @@ This preserves the public chain without exposing the internal intermediary.
 See `source/GPS.Metadata.Common.xml` (ReflectedParcelable/Parcelable) and
 `source/androidx.health.connect/connect-client/Transforms/Metadata.xml`
 (IntervalRecord/InstantaneousRecord/SeriesRecord → Record) for examples.
+
+### Servicing Old Exact-Pinned Dependencies (NU1703)
+Some old artifacts pin an exact old Maven version (for example `play-services-gass`
+20.0.0 pins `play-services-ads-lite [20.0.0]`). If the published NuGet package for
+that version supports only MonoAndroid, NuGet shows NU1703. Do not remap the pin
+to a newer version. Rebind the old version as a new NuGet revision in
+`servicing/config.json` (customizations in `servicing/source/`, build with
+`dotnet cake --target=nuget-servicing`). See "Servicing Packages" in
+`docs/development-tips.md`.
 
 ### Build File Locking Errors (XARLP7024)
 Transient parallel build issue. Usually resolves on retry. If persistent, may need to reduce build parallelism in `build/cake/build-and-package.cake`.

@@ -10,6 +10,9 @@ parameters:
 - name: listenableFutureMajorVersion
   type: string
   default: '1'
+- name: registerServicingPackages
+  type: boolean
+  default: false
 
 stages:
 - stage: publish_signed_packages
@@ -143,6 +146,7 @@ stages:
                   --inventory "$outputRoot\Audit\signed-package-inventory.json" `
                   --manifest "$outputRoot\AssetManifests\Manifest.xml" `
                   --listenablefuture-major-version '${{ parameters.listenableFutureMajorVersion }}' `
+                  --register-servicing-packages '${{ parameters.registerServicingPackages }}' `
                   --repository-name '$(Build.Repository.Name)' `
                   --build-number '$(Build.BuildNumber)' `
                   --branch '$(Build.SourceBranch)' `
