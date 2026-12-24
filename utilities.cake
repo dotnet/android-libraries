@@ -2096,7 +2096,9 @@ static List<string> FindNamespaces (string assembly)
 
     foreach (var module in asm.Modules)
         foreach (var type in module.Types)
-            if (!string.IsNullOrWhiteSpace (type.Namespace) && type.Namespace != "_Microsoft.Android.Resource.Designer" )
+            // Only public types contribute: internal-only namespaces (for example
+            // the generated Java.Interop.__TypeRegistrations helper) are not public API.
+            if (type.IsPublic && !string.IsNullOrWhiteSpace (type.Namespace) && type.Namespace != "_Microsoft.Android.Resource.Designer" )
                 list.Add (type.Namespace);
 
     return list.ToList ();
