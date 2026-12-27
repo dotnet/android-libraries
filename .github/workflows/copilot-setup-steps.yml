@@ -88,16 +88,14 @@ jobs:
     - name: Log disk space (after externals cache restore)
       uses: ./.github/workflows/log-disk-space
 
-    - name: Run dotnet cake
-      run: dotnet cake
+    # Generate the projects only. A full `dotnet cake` takes over 30 minutes.
+    # Copilot code review also uses this file and stops at 20 or 45 minutes,
+    # and its token expires before a full build completes.
+    - name: Run binderate
+      run: dotnet cake --target=binderate
 
-    - name: Log disk space (after dotnet cake)
-      if: always()
-      uses: ./.github/workflows/log-disk-space
-
-    # Save the externals cache after dotnet cake runs
-    # This ensures the cache reflects the original config.json state
-    # before any potential modifications by the build process
+    # Save the cache immediately after binderate. When a setup step fails,
+    # Copilot skips all remaining setup steps.
     - name: Save externals cache
       id: cache-externals-save
       uses: actions/cache/save@v4
@@ -105,6 +103,10 @@ jobs:
       with:
         path: ./externals
         key: externals-${{ hashFiles('config.json') }}
+
+    - name: Log disk space (after binderate)
+      if: always()
+      uses: ./.github/workflows/log-disk-space
 
     - name: Display environment info
       run: |

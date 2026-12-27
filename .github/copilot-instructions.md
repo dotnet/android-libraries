@@ -27,6 +27,12 @@ dotnet cake --target=update-config # Update to latest Maven versions
 dotnet cake --target=bump-config   # Increment NuGet revision (4th component)
 ```
 
+### Copilot Agent Environment
+`.github/workflows/copilot-setup-steps.yml` runs only `dotnet cake --target=binderate`.
+The `generated/` projects exist, but nothing is built. To build all libraries, run
+`dotnet cake --target=libs` (about 30 minutes). Do not add a full build to the setup
+steps: Copilot code review uses the same file and stops after 20 or 45 minutes.
+
 ## config.json Entry Structure
 ```json
 {
