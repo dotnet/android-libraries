@@ -38,24 +38,27 @@ jobs:
       arguments: -c $(configuration)
   
   # Figure out which tests this slice is running
-  - pwsh: |
-      Get-Content $PSCommandPath
-      dotnet dotnet-test-slicer slice `
-        --test-assembly="${{ parameters.testAssembly }}" `
-        --test-filter="${{ parameters.testFilter }}" `
-        --slice-number=$(System.JobPositionInPhase) `
-        --total-slices=$(System.TotalJobsInPhase) `
-        --outfile="${{ parameters.testAssembly }}.runsettings"
-    displayName: Slice unit tests
-    failOnStderr: true      
+  - ${{ if gt(parameters.agentCount, 1) }}:
+    - pwsh: |
+        Get-Content $PSCommandPath
+        dotnet dotnet-test-slicer slice `
+          --test-assembly="${{ parameters.testAssembly }}" `
+          --test-filter="${{ parameters.testFilter }}" `
+          --slice-number=$(System.JobPositionInPhase) `
+          --total-slices=$(System.TotalJobsInPhase) `
+          --outfile="${{ parameters.testAssembly }}.runsettings"
+      displayName: Slice unit tests
+      failOnStderr: true
     
   # Run unit tests
   - task: DotNetCoreCLI@2
     inputs:
       command: test
       projects: ${{ parameters.testAssembly }}
-      arguments: >-
-        --settings "${{ parameters.testAssembly }}.runsettings"
+      ${{ if gt(parameters.agentCount, 1) }}:
+        arguments: --settings "${{ parameters.testAssembly }}.runsettings"
+      ${{ else }}:
+        arguments: -- "NUnit.Where=${{ parameters.testFilter }}"
       publishTestResults: true
       testRunTitle: ${{ parameters.jobName }} Package Tests - $(System.JobPositionInPhase)
     displayName: Run unit tests

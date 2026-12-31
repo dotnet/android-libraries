@@ -2,6 +2,7 @@
 KotlinX.AtomicFU.AtomicArray
 KotlinX.AtomicFU.AtomicArray.Get(int index) -> KotlinX.AtomicFU.AtomicRef!
 KotlinX.AtomicFU.AtomicArray.Size.get -> int
+KotlinX.AtomicFU.AtomicArray.this[int index].get -> KotlinX.AtomicFU.AtomicRef!
 KotlinX.AtomicFU.AtomicBoolean
 KotlinX.AtomicFU.AtomicBoolean.CompareAndSet(bool expect, bool update) -> bool
 KotlinX.AtomicFU.AtomicBoolean.GetAndSet(bool value) -> bool
@@ -13,8 +14,10 @@ KotlinX.AtomicFU.AtomicBooleanArray
 KotlinX.AtomicFU.AtomicBooleanArray.AtomicBooleanArray(int size) -> void
 KotlinX.AtomicFU.AtomicBooleanArray.Get(int index) -> KotlinX.AtomicFU.AtomicBoolean!
 KotlinX.AtomicFU.AtomicBooleanArray.Size.get -> int
+KotlinX.AtomicFU.AtomicBooleanArray.this[int index].get -> KotlinX.AtomicFU.AtomicBoolean!
 KotlinX.AtomicFU.AtomicFU
 KotlinX.AtomicFU.AtomicFU_commonKt
+KotlinX.AtomicFU.AtomicFU_commonKtExtensions
 KotlinX.AtomicFU.AtomicInt
 KotlinX.AtomicFU.AtomicInt.AddAndGet(int delta) -> int
 KotlinX.AtomicFU.AtomicInt.AndDecrement.get -> int
@@ -34,6 +37,7 @@ KotlinX.AtomicFU.AtomicIntArray
 KotlinX.AtomicFU.AtomicIntArray.AtomicIntArray(int size) -> void
 KotlinX.AtomicFU.AtomicIntArray.Get(int index) -> KotlinX.AtomicFU.AtomicInt!
 KotlinX.AtomicFU.AtomicIntArray.Size.get -> int
+KotlinX.AtomicFU.AtomicIntArray.this[int index].get -> KotlinX.AtomicFU.AtomicInt!
 KotlinX.AtomicFU.AtomicLong
 KotlinX.AtomicFU.AtomicLong.AddAndGet(long delta) -> long
 KotlinX.AtomicFU.AtomicLong.AndDecrement.get -> long
@@ -53,6 +57,7 @@ KotlinX.AtomicFU.AtomicLongArray
 KotlinX.AtomicFU.AtomicLongArray.AtomicLongArray(int size) -> void
 KotlinX.AtomicFU.AtomicLongArray.Get(int index) -> KotlinX.AtomicFU.AtomicLong!
 KotlinX.AtomicFU.AtomicLongArray.Size.get -> int
+KotlinX.AtomicFU.AtomicLongArray.this[int index].get -> KotlinX.AtomicFU.AtomicLong!
 KotlinX.AtomicFU.AtomicRef
 KotlinX.AtomicFU.AtomicRef.CompareAndSet(Java.Lang.Object? expect, Java.Lang.Object? update) -> bool
 KotlinX.AtomicFU.AtomicRef.GetAndSet(Java.Lang.Object? value) -> Java.Lang.Object?
@@ -79,6 +84,7 @@ KotlinX.AtomicFU.Locks.SynchronousMutex.TryLock() -> bool
 KotlinX.AtomicFU.Locks.SynchronousMutex.TryLock(long _v_c_kotlin_time_Duration__timeout_0) -> bool
 KotlinX.AtomicFU.Locks.SynchronousMutex.Unlock() -> void
 KotlinX.AtomicFU.Locks.SynchronousMutexKt
+KotlinX.AtomicFU.Locks.SynchronousMutexKtExtensions
 KotlinX.AtomicFU.MangledJsNamesKt
 KotlinX.AtomicFU.TraceBase
 KotlinX.AtomicFU.TraceBase.None
@@ -88,6 +94,7 @@ KotlinX.AtomicFU.TraceFormat.TraceFormat() -> void
 KotlinX.AtomicFU.TraceFormat.TraceFormat(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 KotlinX.AtomicFU.TraceFormatKt
 KotlinX.AtomicFU.TraceKt
+KotlinX.AtomicFU.TraceKtExtensions
 override KotlinX.AtomicFU.AtomicArray.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.AtomicFU.AtomicBoolean.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.AtomicFU.AtomicBooleanArray.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -108,11 +115,7 @@ override KotlinX.AtomicFU.Locks.SynchronousMutexKt.JniPeerMembers.get -> Java.In
 override KotlinX.AtomicFU.MangledJsNamesKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.AtomicFU.TraceBase.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.AtomicFU.TraceBase.None.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.AtomicFU.TraceBase.ThresholdClass.get -> nint
-override KotlinX.AtomicFU.TraceBase.ThresholdType.get -> System.Type!
 override KotlinX.AtomicFU.TraceFormat.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override KotlinX.AtomicFU.TraceFormat.ThresholdClass.get -> nint
-override KotlinX.AtomicFU.TraceFormat.ThresholdType.get -> System.Type!
 override KotlinX.AtomicFU.TraceFormatKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override KotlinX.AtomicFU.TraceKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 static KotlinX.AtomicFU.AtomicFU.Atomic(Java.Lang.Object? initial) -> KotlinX.AtomicFU.AtomicRef!
@@ -125,27 +128,64 @@ static KotlinX.AtomicFU.AtomicFU.Atomic(long initial) -> KotlinX.AtomicFU.Atomic
 static KotlinX.AtomicFU.AtomicFU.Atomic(long initial, KotlinX.AtomicFU.TraceBase! trace) -> KotlinX.AtomicFU.AtomicLong!
 static KotlinX.AtomicFU.AtomicFU_commonKt.AtomicArrayOfNulls(int size) -> KotlinX.AtomicFU.AtomicArray!
 static KotlinX.AtomicFU.AtomicFU_commonKt.GetAndUpdate(KotlinX.AtomicFU.AtomicBoolean! obj, Kotlin.Jvm.Functions.IFunction1! function) -> bool
+static KotlinX.AtomicFU.AtomicFU_commonKt.GetAndUpdate(KotlinX.AtomicFU.AtomicBoolean! obj, System.Func<bool, bool>! function) -> bool
 static KotlinX.AtomicFU.AtomicFU_commonKt.GetAndUpdate(KotlinX.AtomicFU.AtomicInt! obj, Kotlin.Jvm.Functions.IFunction1! function) -> int
+static KotlinX.AtomicFU.AtomicFU_commonKt.GetAndUpdate(KotlinX.AtomicFU.AtomicInt! obj, System.Func<int, int>! function) -> int
 static KotlinX.AtomicFU.AtomicFU_commonKt.GetAndUpdate(KotlinX.AtomicFU.AtomicLong! obj, Kotlin.Jvm.Functions.IFunction1! function) -> long
+static KotlinX.AtomicFU.AtomicFU_commonKt.GetAndUpdate(KotlinX.AtomicFU.AtomicLong! obj, System.Func<long, long>! function) -> long
 static KotlinX.AtomicFU.AtomicFU_commonKt.GetAndUpdate(KotlinX.AtomicFU.AtomicRef! obj, Kotlin.Jvm.Functions.IFunction1! function) -> Java.Lang.Object?
+static KotlinX.AtomicFU.AtomicFU_commonKt.GetAndUpdate(KotlinX.AtomicFU.AtomicRef! obj, System.Func<Java.Lang.Object?, Java.Lang.Object?>! function) -> Java.Lang.Object?
 static KotlinX.AtomicFU.AtomicFU_commonKt.Loop(KotlinX.AtomicFU.AtomicBoolean! obj, Kotlin.Jvm.Functions.IFunction1! action) -> Java.Lang.Void!
+static KotlinX.AtomicFU.AtomicFU_commonKt.Loop(KotlinX.AtomicFU.AtomicBoolean! obj, System.Action<bool>! action) -> Java.Lang.Void!
 static KotlinX.AtomicFU.AtomicFU_commonKt.Loop(KotlinX.AtomicFU.AtomicInt! obj, Kotlin.Jvm.Functions.IFunction1! action) -> Java.Lang.Void!
+static KotlinX.AtomicFU.AtomicFU_commonKt.Loop(KotlinX.AtomicFU.AtomicInt! obj, System.Action<int>! action) -> Java.Lang.Void!
 static KotlinX.AtomicFU.AtomicFU_commonKt.Loop(KotlinX.AtomicFU.AtomicLong! obj, Kotlin.Jvm.Functions.IFunction1! action) -> Java.Lang.Void!
+static KotlinX.AtomicFU.AtomicFU_commonKt.Loop(KotlinX.AtomicFU.AtomicLong! obj, System.Action<long>! action) -> Java.Lang.Void!
 static KotlinX.AtomicFU.AtomicFU_commonKt.Loop(KotlinX.AtomicFU.AtomicRef! obj, Kotlin.Jvm.Functions.IFunction1! action) -> Java.Lang.Void!
+static KotlinX.AtomicFU.AtomicFU_commonKt.Loop(KotlinX.AtomicFU.AtomicRef! obj, System.Action<Java.Lang.Object?>! action) -> Java.Lang.Void!
 static KotlinX.AtomicFU.AtomicFU_commonKt.Update(KotlinX.AtomicFU.AtomicBoolean! obj, Kotlin.Jvm.Functions.IFunction1! function) -> void
+static KotlinX.AtomicFU.AtomicFU_commonKt.Update(KotlinX.AtomicFU.AtomicBoolean! obj, System.Func<bool, bool>! function) -> void
 static KotlinX.AtomicFU.AtomicFU_commonKt.Update(KotlinX.AtomicFU.AtomicInt! obj, Kotlin.Jvm.Functions.IFunction1! function) -> void
+static KotlinX.AtomicFU.AtomicFU_commonKt.Update(KotlinX.AtomicFU.AtomicInt! obj, System.Func<int, int>! function) -> void
 static KotlinX.AtomicFU.AtomicFU_commonKt.Update(KotlinX.AtomicFU.AtomicLong! obj, Kotlin.Jvm.Functions.IFunction1! function) -> void
+static KotlinX.AtomicFU.AtomicFU_commonKt.Update(KotlinX.AtomicFU.AtomicLong! obj, System.Func<long, long>! function) -> void
 static KotlinX.AtomicFU.AtomicFU_commonKt.Update(KotlinX.AtomicFU.AtomicRef! obj, Kotlin.Jvm.Functions.IFunction1! function) -> void
+static KotlinX.AtomicFU.AtomicFU_commonKt.Update(KotlinX.AtomicFU.AtomicRef! obj, System.Func<Java.Lang.Object?, Java.Lang.Object?>! function) -> void
 static KotlinX.AtomicFU.AtomicFU_commonKt.UpdateAndGet(KotlinX.AtomicFU.AtomicBoolean! obj, Kotlin.Jvm.Functions.IFunction1! function) -> bool
+static KotlinX.AtomicFU.AtomicFU_commonKt.UpdateAndGet(KotlinX.AtomicFU.AtomicBoolean! obj, System.Func<bool, bool>! function) -> bool
 static KotlinX.AtomicFU.AtomicFU_commonKt.UpdateAndGet(KotlinX.AtomicFU.AtomicInt! obj, Kotlin.Jvm.Functions.IFunction1! function) -> int
+static KotlinX.AtomicFU.AtomicFU_commonKt.UpdateAndGet(KotlinX.AtomicFU.AtomicInt! obj, System.Func<int, int>! function) -> int
 static KotlinX.AtomicFU.AtomicFU_commonKt.UpdateAndGet(KotlinX.AtomicFU.AtomicLong! obj, Kotlin.Jvm.Functions.IFunction1! function) -> long
+static KotlinX.AtomicFU.AtomicFU_commonKt.UpdateAndGet(KotlinX.AtomicFU.AtomicLong! obj, System.Func<long, long>! function) -> long
 static KotlinX.AtomicFU.AtomicFU_commonKt.UpdateAndGet(KotlinX.AtomicFU.AtomicRef! obj, Kotlin.Jvm.Functions.IFunction1! function) -> Java.Lang.Object?
+static KotlinX.AtomicFU.AtomicFU_commonKt.UpdateAndGet(KotlinX.AtomicFU.AtomicRef! obj, System.Func<Java.Lang.Object?, Java.Lang.Object?>! function) -> Java.Lang.Object?
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.GetAndUpdate(this KotlinX.AtomicFU.AtomicBoolean! obj, Kotlin.Jvm.Functions.IFunction1! function) -> bool
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.GetAndUpdate(this KotlinX.AtomicFU.AtomicInt! obj, Kotlin.Jvm.Functions.IFunction1! function) -> int
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.GetAndUpdate(this KotlinX.AtomicFU.AtomicLong! obj, Kotlin.Jvm.Functions.IFunction1! function) -> long
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.GetAndUpdate(this KotlinX.AtomicFU.AtomicRef! obj, Kotlin.Jvm.Functions.IFunction1! function) -> Java.Lang.Object?
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.Loop(this KotlinX.AtomicFU.AtomicBoolean! obj, Kotlin.Jvm.Functions.IFunction1! action) -> Java.Lang.Void!
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.Loop(this KotlinX.AtomicFU.AtomicInt! obj, Kotlin.Jvm.Functions.IFunction1! action) -> Java.Lang.Void!
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.Loop(this KotlinX.AtomicFU.AtomicLong! obj, Kotlin.Jvm.Functions.IFunction1! action) -> Java.Lang.Void!
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.Loop(this KotlinX.AtomicFU.AtomicRef! obj, Kotlin.Jvm.Functions.IFunction1! action) -> Java.Lang.Void!
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.Update(this KotlinX.AtomicFU.AtomicBoolean! obj, Kotlin.Jvm.Functions.IFunction1! function) -> void
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.Update(this KotlinX.AtomicFU.AtomicInt! obj, Kotlin.Jvm.Functions.IFunction1! function) -> void
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.Update(this KotlinX.AtomicFU.AtomicLong! obj, Kotlin.Jvm.Functions.IFunction1! function) -> void
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.Update(this KotlinX.AtomicFU.AtomicRef! obj, Kotlin.Jvm.Functions.IFunction1! function) -> void
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.UpdateAndGet(this KotlinX.AtomicFU.AtomicBoolean! obj, Kotlin.Jvm.Functions.IFunction1! function) -> bool
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.UpdateAndGet(this KotlinX.AtomicFU.AtomicInt! obj, Kotlin.Jvm.Functions.IFunction1! function) -> int
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.UpdateAndGet(this KotlinX.AtomicFU.AtomicLong! obj, Kotlin.Jvm.Functions.IFunction1! function) -> long
+static KotlinX.AtomicFU.AtomicFU_commonKtExtensions.UpdateAndGet(this KotlinX.AtomicFU.AtomicRef! obj, Kotlin.Jvm.Functions.IFunction1! function) -> Java.Lang.Object?
 static KotlinX.AtomicFU.Locks.ParkingSupport.Instance.get -> KotlinX.AtomicFU.Locks.ParkingSupport!
 static KotlinX.AtomicFU.Locks.SynchronousMutexKt.WithLock(KotlinX.AtomicFU.Locks.SynchronousMutex! obj, Kotlin.Jvm.Functions.IFunction0! block) -> Java.Lang.Object?
+static KotlinX.AtomicFU.Locks.SynchronousMutexKt.WithLock(KotlinX.AtomicFU.Locks.SynchronousMutex! obj, System.Func<Java.Lang.Object?>! block) -> Java.Lang.Object?
+static KotlinX.AtomicFU.Locks.SynchronousMutexKtExtensions.WithLock(this KotlinX.AtomicFU.Locks.SynchronousMutex! obj, Kotlin.Jvm.Functions.IFunction0! block) -> Java.Lang.Object?
 static KotlinX.AtomicFU.TraceBase.None.Instance.get -> KotlinX.AtomicFU.TraceBase.None!
 static KotlinX.AtomicFU.TraceKt.Named(KotlinX.AtomicFU.TraceBase! obj, string! name) -> KotlinX.AtomicFU.TraceBase!
+static KotlinX.AtomicFU.TraceKt.Trace() -> KotlinX.AtomicFU.TraceBase!
+static KotlinX.AtomicFU.TraceKt.Trace(int size) -> KotlinX.AtomicFU.TraceBase!
 static KotlinX.AtomicFU.TraceKt.Trace(int size, KotlinX.AtomicFU.TraceFormat! format) -> KotlinX.AtomicFU.TraceBase!
 static KotlinX.AtomicFU.TraceKt.TraceFormatDefault.get -> KotlinX.AtomicFU.TraceFormat!
+static KotlinX.AtomicFU.TraceKtExtensions.Named(this KotlinX.AtomicFU.TraceBase! obj, string! name) -> KotlinX.AtomicFU.TraceBase!
 virtual KotlinX.AtomicFU.TraceBase.Append(Java.Lang.Object! e) -> void
 virtual KotlinX.AtomicFU.TraceBase.Append(Java.Lang.Object! event1, Java.Lang.Object! event2) -> void
 virtual KotlinX.AtomicFU.TraceBase.Append(Java.Lang.Object! event1, Java.Lang.Object! event2, Java.Lang.Object! event3) -> void

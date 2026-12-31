@@ -41,6 +41,8 @@ AndroidX.Tracing.EventMetadataCloseable
 AndroidX.Tracing.EventMetadataCloseable.Closeable.get -> Java.Lang.IAutoCloseable!
 AndroidX.Tracing.EventMetadataCloseable.Closeable.set -> void
 AndroidX.Tracing.EventMetadataCloseable.EventMetadataCloseable() -> void
+AndroidX.Tracing.EventMetadataCloseable.EventMetadataCloseable(AndroidX.Tracing.EventMetadata! metadata) -> void
+AndroidX.Tracing.EventMetadataCloseable.EventMetadataCloseable(AndroidX.Tracing.EventMetadata! metadata, Java.Lang.IAutoCloseable! closeable) -> void
 AndroidX.Tracing.EventMetadataCloseable.EventMetadataCloseable(AndroidX.Tracing.EventMetadata! metadata, Java.Lang.IAutoCloseable! closeable, AndroidX.Tracing.IPropagationToken! propagationToken) -> void
 AndroidX.Tracing.EventMetadataCloseable.Metadata.get -> AndroidX.Tracing.EventMetadata!
 AndroidX.Tracing.EventMetadataCloseable.Metadata.set -> void
@@ -97,6 +99,7 @@ AndroidX.Tracing.PooledTracePacketArray
 AndroidX.Tracing.PooledTracePacketArray.FillCount.get -> int
 AndroidX.Tracing.PooledTracePacketArray.FillCount.set -> void
 AndroidX.Tracing.PooledTracePacketArray.ForEach(Kotlin.Jvm.Functions.IFunction1! block) -> void
+AndroidX.Tracing.PooledTracePacketArray.ForEach(System.Action<AndroidX.Tracing.TraceEvent!>! block) -> void
 AndroidX.Tracing.PooledTracePacketArray.Packets.get -> System.Collections.Generic.IList<AndroidX.Tracing.TraceEvent!>?
 AndroidX.Tracing.PooledTracePacketArray.Packets.set -> void
 AndroidX.Tracing.ProcessTrack
@@ -127,6 +130,7 @@ AndroidX.Tracing.Queue.Queue() -> void
 AndroidX.Tracing.Queue.Queue(int capacity) -> void
 AndroidX.Tracing.Queue.RemoveFirst() -> void
 AndroidX.Tracing.Queue.Size.get -> int
+AndroidX.Tracing.Queue.this[int index].get -> Java.Lang.Object?
 AndroidX.Tracing.QueueKt
 AndroidX.Tracing.SliceTrack
 AndroidX.Tracing.SliceTrack.Instant(string! category, string! name, System.Collections.Generic.IList<Java.Lang.Long!>! flowIds) -> AndroidX.Tracing.EventMetadataCloseable!
@@ -146,6 +150,7 @@ AndroidX.Tracing.ThreadTrack.ThreadTrack(nint javaReference, Android.Runtime.Jni
 AndroidX.Tracing.ThreadTrackKt
 AndroidX.Tracing.Threads_jvmAndAndroidKt
 AndroidX.Tracing.Throwables
+AndroidX.Tracing.ThrowablesExtensions
 AndroidX.Tracing.Trace
 AndroidX.Tracing.TraceAttributes
 AndroidX.Tracing.TraceAttributes.TraceAttributes(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
@@ -176,6 +181,7 @@ AndroidX.Tracing.TraceEvent.CounterLongValue.set -> void
 AndroidX.Tracing.TraceEvent.FlowIds.get -> System.Collections.IList!
 AndroidX.Tracing.TraceEvent.FlowIds.set -> void
 AndroidX.Tracing.TraceEvent.ForEachMetadataEntry(Kotlin.Jvm.Functions.IFunction1! block) -> void
+AndroidX.Tracing.TraceEvent.ForEachMetadataEntry(System.Action<AndroidX.Tracing.MetadataEntry!>! block) -> void
 AndroidX.Tracing.TraceEvent.Frames.get -> System.Collections.IList!
 AndroidX.Tracing.TraceEvent.Frames.set -> void
 AndroidX.Tracing.TraceEvent.LastAttributeIndex.get -> int
@@ -208,7 +214,11 @@ AndroidX.Tracing.TraceKt
 AndroidX.Tracing.TraceTokens
 AndroidX.Tracing.Tracer
 AndroidX.Tracing.Tracer.BeginCoroutineSection(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, Kotlin.Jvm.Functions.IFunction1! metadataBlock, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+AndroidX.Tracing.Tracer.BeginCoroutineSectionAsync(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, Kotlin.Jvm.Functions.IFunction1! metadataBlock, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<AndroidX.Tracing.EventMetadataCloseable!>!
+AndroidX.Tracing.Tracer.BeginCoroutineSectionAsync(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, System.Action<AndroidX.Tracing.EventMetadata!>! metadataBlock, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<AndroidX.Tracing.EventMetadataCloseable!>!
+AndroidX.Tracing.Tracer.BeginCoroutineSectionWithMetadataAsync(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<AndroidX.Tracing.EventMetadataCloseable!>!
 AndroidX.Tracing.Tracer.BeginSection(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, Kotlin.Jvm.Functions.IFunction1! metadataBlock) -> Java.Lang.IAutoCloseable!
+AndroidX.Tracing.Tracer.BeginSection(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, System.Action<AndroidX.Tracing.EventMetadata!>! metadataBlock) -> Java.Lang.IAutoCloseable!
 AndroidX.Tracing.Tracer.Companion
 AndroidX.Tracing.Tracer.Companion.Global.get -> AndroidX.Tracing.Tracer!
 AndroidX.Tracing.Tracer.Companion.ResetGlobalTracer() -> void
@@ -217,14 +227,21 @@ AndroidX.Tracing.Tracer.Companion.StubTracer.get -> AndroidX.Tracing.Tracer!
 AndroidX.Tracing.Tracer.Instant(string! category, string! name) -> void
 AndroidX.Tracing.Tracer.Instant(string! category, string! name, AndroidX.Tracing.IPropagationToken? token) -> void
 AndroidX.Tracing.Tracer.Instant(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, Kotlin.Jvm.Functions.IFunction1! metadataBlock) -> void
+AndroidX.Tracing.Tracer.Instant(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, System.Action<AndroidX.Tracing.EventMetadata!>! metadataBlock) -> void
+AndroidX.Tracing.Tracer.TokenForManualPropagation() -> AndroidX.Tracing.IPropagationToken!
+AndroidX.Tracing.Tracer.TokenFromCoroutineContextAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<AndroidX.Tracing.IPropagationToken!>!
 AndroidX.Tracing.Tracer.Trace(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, Kotlin.Jvm.Functions.IFunction0! block) -> Java.Lang.Object?
 AndroidX.Tracing.Tracer.Trace(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, Kotlin.Jvm.Functions.IFunction0! block) -> Java.Lang.Object?
 AndroidX.Tracing.Tracer.Trace(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, Kotlin.Jvm.Functions.IFunction1! metadataBlock, Kotlin.Jvm.Functions.IFunction0! block) -> Java.Lang.Object?
+AndroidX.Tracing.Tracer.Trace(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, System.Action<AndroidX.Tracing.EventMetadata!>! metadataBlock, System.Func<Java.Lang.Object?>! block) -> Java.Lang.Object?
 AndroidX.Tracing.Tracer.Trace(string! category, string! name, Kotlin.Jvm.Functions.IFunction0! block) -> Java.Lang.Object?
 AndroidX.Tracing.Tracer.TraceCoroutine(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, Kotlin.Jvm.Functions.IFunction1! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
 AndroidX.Tracing.Tracer.TraceCoroutine(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, Kotlin.Jvm.Functions.IFunction1! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
 AndroidX.Tracing.Tracer.TraceCoroutine(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, Kotlin.Jvm.Functions.IFunction1! metadataBlock, Kotlin.Jvm.Functions.IFunction1! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
 AndroidX.Tracing.Tracer.TraceCoroutine(string! category, string! name, Kotlin.Jvm.Functions.IFunction1! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+AndroidX.Tracing.Tracer.TraceCoroutineAsync(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, Kotlin.Jvm.Functions.IFunction1! metadataBlock, Kotlin.Jvm.Functions.IFunction1! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+AndroidX.Tracing.Tracer.TraceCoroutineAsync(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, System.Action<AndroidX.Tracing.EventMetadata!>! metadataBlock, System.Func<Java.Lang.Object?>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+AndroidX.Tracing.Tracer.TraceCoroutineAsync(string! category, string! name, AndroidX.Tracing.IPropagationToken? token, bool isRoot, System.Action<AndroidX.Tracing.EventMetadata!>! metadataBlock, System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
 AndroidX.Tracing.Tracer.Tracer() -> void
 AndroidX.Tracing.Tracer.Tracer(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.Tracing.Track
@@ -300,11 +317,7 @@ const AndroidX.Tracing.TrackDescriptorKt.TrackDescriptorTypeCounter = 1 -> int
 const AndroidX.Tracing.TrackDescriptorKt.TrackDescriptorTypeProcess = 3 -> int
 const AndroidX.Tracing.TrackDescriptorKt.TrackDescriptorTypeThread = 2 -> int
 override AndroidX.Tracing.AbstractTraceDriver.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.AbstractTraceDriver.ThresholdClass.get -> nint
-override AndroidX.Tracing.AbstractTraceDriver.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.AbstractTraceSink.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.AbstractTraceSink.ThresholdClass.get -> nint
-override AndroidX.Tracing.AbstractTraceSink.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.AtomicBoolean_androidKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.AtomicInteger_androidKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.AtomicLongKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -314,8 +327,6 @@ override AndroidX.Tracing.ClockSource_androidKt.JniPeerMembers.get -> Java.Inter
 override AndroidX.Tracing.CommonKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.ContextElements_jvmAndAndroidKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.CounterTrack.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.CounterTrack.ThresholdClass.get -> nint
-override AndroidX.Tracing.CounterTrack.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.CounterTrackKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.EmptyTraceContext.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.EmptyTraceSink.Close() -> void
@@ -324,8 +335,6 @@ override AndroidX.Tracing.EmptyTraceSink.Flush() -> void
 override AndroidX.Tracing.EmptyTraceSink.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.EmptyTraceSink.OnDroppedTraceEvent() -> void
 override AndroidX.Tracing.EventMetadata.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.EventMetadata.ThresholdClass.get -> nint
-override AndroidX.Tracing.EventMetadata.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.EventMetadataCloseable.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.EventMetadataCloseableKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.Frame.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -344,61 +353,43 @@ override AndroidX.Tracing.PerfettoTracer.TokenFromThreadContext() -> AndroidX.Tr
 override AndroidX.Tracing.PerfettoTracer.WriteInstant(string! category, string! name, AndroidX.Tracing.IPropagationToken? token) -> AndroidX.Tracing.EventMetadataCloseable!
 override AndroidX.Tracing.PerfettoTracer_androidKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.PlatformThreadContextElement.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.PlatformThreadContextElement.ThresholdClass.get -> nint
-override AndroidX.Tracing.PlatformThreadContextElement.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.Poolable.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.Poolable.ThresholdClass.get -> nint
-override AndroidX.Tracing.Poolable.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.PooledTracePacketArray.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.PooledTracePacketArray.Recycle() -> void
 override AndroidX.Tracing.ProcessTrack.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.ProcessTrack.ThresholdClass.get -> nint
-override AndroidX.Tracing.ProcessTrack.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.ProcessTrackKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.PropagationUnsupportedToken.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.ProtoPoolKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.Queue.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.QueueKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.SliceTrack.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.SliceTrack.ThresholdClass.get -> nint
-override AndroidX.Tracing.SliceTrack.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.Synchronized_androidKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.Tasks_androidKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.ThreadTrack.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.ThreadTrack.ThresholdClass.get -> nint
-override AndroidX.Tracing.ThreadTrack.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.ThreadTrackKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.Threads_jvmAndAndroidKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.Throwables.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.Trace.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.TraceAttributes.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.TraceAttributes.ThresholdClass.get -> nint
-override AndroidX.Tracing.TraceAttributes.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.TraceContext.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.TraceContext.ThresholdClass.get -> nint
-override AndroidX.Tracing.TraceContext.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.TraceEvent.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.TraceEventKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.TraceKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.TraceTokens.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.Tracer.Companion.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.Tracer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.Tracer.ThresholdClass.get -> nint
-override AndroidX.Tracing.Tracer.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.Track.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.Tracing.Track.ThresholdClass.get -> nint
-override AndroidX.Tracing.Track.ThresholdType.get -> System.Type!
 override AndroidX.Tracing.TrackDescriptor.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.Tracing.TrackDescriptorKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 static AndroidX.Tracing.ClockSource_androidKt.NanoTime() -> long
-static AndroidX.Tracing.CommonKt.Id.get -> Java.Util.Concurrent.Atomic.AtomicLong!
 static AndroidX.Tracing.EmptyTraceContext.Instance.get -> AndroidX.Tracing.EmptyTraceContext!
 static AndroidX.Tracing.EmptyTraceSink.Instance.get -> AndroidX.Tracing.EmptyTraceSink!
-static AndroidX.Tracing.EventMetadataCloseableKt.EmptyEventMetadataCloseable.get -> AndroidX.Tracing.EventMetadataCloseable!
 static AndroidX.Tracing.PropagationUnsupportedToken.Instance.get -> AndroidX.Tracing.PropagationUnsupportedToken!
 static AndroidX.Tracing.Synchronized_androidKt.Synchronized(Java.Lang.Object! lock, Kotlin.Jvm.Functions.IFunction0! block) -> Java.Lang.Object?
+static AndroidX.Tracing.Synchronized_androidKt.Synchronized(Java.Lang.Object! lock, System.Func<Java.Lang.Object?>! block) -> Java.Lang.Object?
 static AndroidX.Tracing.Tasks_androidKt.CurrentTaskId() -> long
 static AndroidX.Tracing.Throwables.RecordExceptionAndThrow(AndroidX.Tracing.Tracer! obj, string! category, string! name, Java.Lang.Throwable! throwable) -> Java.Lang.Void!
+static AndroidX.Tracing.ThrowablesExtensions.RecordExceptionAndThrow(this AndroidX.Tracing.Tracer! obj, string! category, string! name, Java.Lang.Throwable! throwable) -> Java.Lang.Void!
 static AndroidX.Tracing.Trace.BeginAsyncSection(string! methodName, int cookie) -> void
 static AndroidX.Tracing.Trace.BeginSection(string! label) -> void
 static AndroidX.Tracing.Trace.EndAsyncSection(string! methodName, int cookie) -> void
@@ -409,10 +400,17 @@ static AndroidX.Tracing.Trace.IsEnabled.get -> bool
 static AndroidX.Tracing.Trace.SetCounter(string! counterName, int counterValue) -> void
 static AndroidX.Tracing.Trace.SetCounter(string! counterName, long counterValue) -> void
 static AndroidX.Tracing.TraceKt.Trace(Kotlin.Jvm.Functions.IFunction0! lazyLabel, Kotlin.Jvm.Functions.IFunction0! block) -> Java.Lang.Object?
+static AndroidX.Tracing.TraceKt.Trace(System.Func<string!>! lazyLabel, System.Func<Java.Lang.Object?>! block) -> Java.Lang.Object?
 static AndroidX.Tracing.TraceKt.Trace(string! label, Kotlin.Jvm.Functions.IFunction0! block) -> Java.Lang.Object?
+static AndroidX.Tracing.TraceKt.Trace(string! label, System.Func<Java.Lang.Object?>! block) -> Java.Lang.Object?
 static AndroidX.Tracing.TraceKt.TraceAsync(Kotlin.Jvm.Functions.IFunction0! lazyMethodName, Kotlin.Jvm.Functions.IFunction0! lazyCookie, Kotlin.Jvm.Functions.IFunction0! block) -> Java.Lang.Object?
+static AndroidX.Tracing.TraceKt.TraceAsync(System.Func<string!>! lazyMethodName, System.Func<int>! lazyCookie, System.Func<Java.Lang.Object?>! block) -> Java.Lang.Object?
 static AndroidX.Tracing.TraceKt.TraceAsync(string! methodName, int cookie, Kotlin.Jvm.Functions.IFunction1! block, Kotlin.Coroutines.IContinuation! _completion) -> Java.Lang.Object?
+static AndroidX.Tracing.TraceKt.TraceAsyncAsync(string! methodName, int cookie, Kotlin.Jvm.Functions.IFunction1! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Tracing.TraceKt.TraceAsyncAsync(string! methodName, int cookie, System.Func<Java.Lang.Object?>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
+static AndroidX.Tracing.TraceKt.TraceAsyncAsync(string! methodName, int cookie, System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task<Java.Lang.Object?>!>! block, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Java.Lang.Object?>!
 static AndroidX.Tracing.Tracer.Global.get -> AndroidX.Tracing.Tracer!
+static AndroidX.Tracing.Tracer.ResetGlobalTracer() -> void
 static AndroidX.Tracing.Tracer.SetGlobalTracer(AndroidX.Tracing.Tracer! tracer) -> void
 static AndroidX.Tracing.Tracer.StubTracer.get -> AndroidX.Tracing.Tracer!
 virtual AndroidX.Tracing.CounterTrack.InvokeName() -> string!

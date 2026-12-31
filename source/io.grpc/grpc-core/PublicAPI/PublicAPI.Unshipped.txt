@@ -123,7 +123,7 @@ Xamarin.Grpc.Core.Internal.IClientStream.Attributes.get -> Xamarin.Grpc.Attribut
 Xamarin.Grpc.Core.Internal.IClientStream.Cancel(Xamarin.Grpc.Status? p0) -> void
 Xamarin.Grpc.Core.Internal.IClientStream.HalfClose() -> void
 Xamarin.Grpc.Core.Internal.IClientStream.SetAuthority(string? p0) -> void
-Xamarin.Grpc.Core.Internal.IClientStream.SetDeadline(Xamarin.Grpc.Deadline? p0) -> void
+Xamarin.Grpc.Core.Internal.IClientStream.SetDeadline(Xamarin.Grpc.Deadline! p0) -> void
 Xamarin.Grpc.Core.Internal.IClientStream.SetDecompressorRegistry(Xamarin.Grpc.DecompressorRegistry? p0) -> void
 Xamarin.Grpc.Core.Internal.IClientStream.SetFullStreamDecompression(bool p0) -> void
 Xamarin.Grpc.Core.Internal.IClientStream.SetMaxInboundMessageSize(int p0) -> void
@@ -437,20 +437,10 @@ const Xamarin.Grpc.Core.Internal.GrpcUtil.Timeout = "grpc-timeout" -> string!
 const Xamarin.Grpc.Core.Internal.KeepAliveEnforcer.MaxPingStrikes = 2 -> int
 const Xamarin.Grpc.Core.Internal.PickFirstLoadBalancerProvider.GrpcPfUseHappyEyeballs = "GRPC_PF_USE_HAPPY_EYEBALLS" -> string!
 override Xamarin.Grpc.Core.Internal.AbstractReadableBuffer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.AbstractReadableBuffer.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.AbstractReadableBuffer.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.AbstractStream.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.AbstractStream.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.AbstractStream.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.AbstractStream.TransportState.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.AbstractStream.TransportState.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.AbstractStream.TransportState.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.AbstractStream.TransportState._1RequestRunnable.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.AbstractStream.TransportState._1RequestRunnable.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.AbstractStream.TransportState._1RequestRunnable.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.ApplicationThreadDeframer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.ApplicationThreadDeframer.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.ApplicationThreadDeframer.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.AtomicBackoff.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.AtomicBackoff.State.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.CertificateUtils.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -461,66 +451,40 @@ override Xamarin.Grpc.Core.Internal.ConscryptLoader.JniPeerMembers.get -> Java.I
 override Xamarin.Grpc.Core.Internal.DelayedClientCall.Attributes.get -> Xamarin.Grpc.Attributes?
 override Xamarin.Grpc.Core.Internal.DelayedClientCall.IsReady.get -> bool
 override Xamarin.Grpc.Core.Internal.DelayedClientCall.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.DelayedClientCall.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.DelayedClientCall.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.DnsNameResolver.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.DnsNameResolver.ServiceAuthority.get -> string?
 override Xamarin.Grpc.Core.Internal.DnsNameResolver.Shutdown() -> void
 override Xamarin.Grpc.Core.Internal.DnsNameResolver.SrvRecord.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.DnsNameResolver.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.DnsNameResolver.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.ExponentialBackoffPolicy.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.ExponentialBackoffPolicy.Provider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.FailingClientStream.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.FixedObjectPool.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.ForwardingClientStreamTracer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.ForwardingClientStreamTracer.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.ForwardingClientStreamTracer.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.ForwardingReadableBuffer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.ForwardingReadableBuffer.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.ForwardingReadableBuffer.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.GoAwayDisconnectError.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.GrpcAttributes.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.GrpcUtil.AuthorityEscaper.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.GrpcUtil.AuthorityEscaper.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.GrpcUtil.AuthorityEscaper.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.GrpcUtil.GrpcBuildVersion.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.GrpcUtil.Http2Error.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.GrpcUtil.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.Http2Ping.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.Http2Ping.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.Http2Ping.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.InUseStateAggregator.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.InUseStateAggregator.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.InUseStateAggregator.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.InsightBuilder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.JsonParser.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.JsonUtil.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.JsonUtil.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.JsonUtil.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.KeepAliveEnforcer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.KeepAliveManager.ClientKeepAlivePinger.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.KeepAliveManager.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.KeepAliveManager.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.KeepAliveManager.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.LogExceptionRunnable.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.MaxConnectionIdleManager.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.MessageDeframer.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.MessageDeframer.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.MessageDeframer.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.NameResolverFactoryToProviderFacade.DefaultScheme.get -> string?
 override Xamarin.Grpc.Core.Internal.NameResolverFactoryToProviderFacade.IsAvailable.get -> bool
 override Xamarin.Grpc.Core.Internal.NameResolverFactoryToProviderFacade.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.NameResolverFactoryToProviderFacade.NewNameResolver(Java.Net.URI? targetUri, Xamarin.Grpc.NameResolver.Args? args) -> Xamarin.Grpc.NameResolver?
 override Xamarin.Grpc.Core.Internal.NameResolverFactoryToProviderFacade.Priority() -> int
-override Xamarin.Grpc.Core.Internal.NameResolverFactoryToProviderFacade.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.NameResolverFactoryToProviderFacade.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.NoopClientStream.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.NoopClientStream.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.NoopClientStream.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.NoopSslSession.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.NoopSslSession.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.NoopSslSession.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.PickFirstLoadBalancerProvider.IsAvailable.get -> bool
 override Xamarin.Grpc.Core.Internal.PickFirstLoadBalancerProvider.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.PickFirstLoadBalancerProvider.NewLoadBalancer(Xamarin.Grpc.LoadBalancer.Helper? helper) -> Xamarin.Grpc.LoadBalancer?
@@ -538,7 +502,7 @@ override Xamarin.Grpc.Core.Internal.RetryingNameResolver.ServiceAuthority.get ->
 override Xamarin.Grpc.Core.Internal.RetryingNameResolver.Shutdown() -> void
 override Xamarin.Grpc.Core.Internal.RetryingNameResolver.Start(Xamarin.Grpc.NameResolver.IListener? p0) -> void
 override Xamarin.Grpc.Core.Internal.RetryingNameResolver.Start(Xamarin.Grpc.NameResolver.Listener2? listener) -> void
-override Xamarin.Grpc.Core.Internal.RetryingNameResolver.ToString() -> string?
+override Xamarin.Grpc.Core.Internal.RetryingNameResolver.ToString() -> string!
 override Xamarin.Grpc.Core.Internal.SerializingExecutor.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.ServiceConfigUtil.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.ServiceConfigUtil.LbConfig.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -549,8 +513,6 @@ override Xamarin.Grpc.Core.Internal.SimpleDisconnectError.JniPeerMembers.get -> 
 override Xamarin.Grpc.Core.Internal.SpiffeUtil.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.SpiffeUtil.SpiffeBundle.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.SpiffeUtil.SpiffeId.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Xamarin.Grpc.Core.Internal.SpiffeUtil.SpiffeId.ThresholdClass.get -> nint
-override Xamarin.Grpc.Core.Internal.SpiffeUtil.SpiffeId.ThresholdType.get -> System.Type!
 override Xamarin.Grpc.Core.Internal.StatsTraceContext.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.TransportFrameUtil.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Xamarin.Grpc.Core.Internal.TransportTracer.Factory.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
@@ -562,7 +524,7 @@ override sealed Xamarin.Grpc.Core.Internal.DelayedClientCall.Request(int numMess
 override sealed Xamarin.Grpc.Core.Internal.DelayedClientCall.SendMessage(Java.Lang.Object? message) -> void
 override sealed Xamarin.Grpc.Core.Internal.DelayedClientCall.SetMessageCompression(bool enable) -> void
 override sealed Xamarin.Grpc.Core.Internal.DelayedClientCall.Start(Xamarin.Grpc.ClientCall.Listener? listener, Xamarin.Grpc.Metadata? headers) -> void
-override sealed Xamarin.Grpc.Core.Internal.PickSubchannelArgsImpl.ToString() -> string?
+override sealed Xamarin.Grpc.Core.Internal.PickSubchannelArgsImpl.ToString() -> string!
 static Xamarin.Grpc.Core.Internal.CertificateUtils.CreateTrustManager(System.IO.Stream? rootCerts) -> Javax.Net.Ssl.ITrustManager![]?
 static Xamarin.Grpc.Core.Internal.CertificateUtils.CreateTrustManager(byte[]? rootCerts) -> Javax.Net.Ssl.ITrustManager![]?
 static Xamarin.Grpc.Core.Internal.CertificateUtils.GetX509ExtendedTrustManager(System.Collections.Generic.IList<Javax.Net.Ssl.ITrustManager!>? trustManagers) -> Javax.Net.Ssl.IX509TrustManager?
@@ -761,7 +723,7 @@ virtual Xamarin.Grpc.Core.Internal.NoopClientStream.OptimizeForDirectExecutor() 
 virtual Xamarin.Grpc.Core.Internal.NoopClientStream.Request(int numMessages) -> void
 virtual Xamarin.Grpc.Core.Internal.NoopClientStream.SetAuthority(string? authority) -> void
 virtual Xamarin.Grpc.Core.Internal.NoopClientStream.SetCompressor(Xamarin.Grpc.ICompressor? compressor) -> void
-virtual Xamarin.Grpc.Core.Internal.NoopClientStream.SetDeadline(Xamarin.Grpc.Deadline? deadline) -> void
+virtual Xamarin.Grpc.Core.Internal.NoopClientStream.SetDeadline(Xamarin.Grpc.Deadline! deadline) -> void
 virtual Xamarin.Grpc.Core.Internal.NoopClientStream.SetDecompressorRegistry(Xamarin.Grpc.DecompressorRegistry? decompressorRegistry) -> void
 virtual Xamarin.Grpc.Core.Internal.NoopClientStream.SetFullStreamDecompression(bool fullStreamDecompression) -> void
 virtual Xamarin.Grpc.Core.Internal.NoopClientStream.SetMaxInboundMessageSize(int maxSize) -> void

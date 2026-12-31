@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace AndroidX.Media3.Common.Video
 {
@@ -11,6 +12,8 @@ namespace AndroidX.Media3.Common.Video
 			// the IHardwareBufferFrame / IHardwareBufferFrameBuilder interface types), which
 			// C# does not allow for implicit interface implementations. Provide explicit
 			// interface implementations that delegate to the concrete-typed members.
+			// IHardwareBufferFrame is a Media3 @UnstableApi type.
+			[Experimental ("ExperimentalApi")]
 			IHardwareBufferFrame? IHardwareBufferFrameBuilder.Build()
 				=> this.Build();
 

@@ -89,6 +89,7 @@ Firebase.Inject.IDeferred
 Firebase.Inject.IDeferred.WhenAvailable(Firebase.Inject.IDeferredDeferredHandler! p0) -> void
 Firebase.Inject.IDeferredDeferredHandler
 Firebase.Inject.IDeferredDeferredHandler.Handle(Firebase.Inject.IProvider? p0) -> void
+Firebase.Inject.IDeferredExtensions
 Firebase.Inject.IProvider
 Firebase.Inject.IProvider.Get() -> Java.Lang.Object?
 const Firebase.Components.BuildConfig.BuildType = "release" -> string!
@@ -97,35 +98,19 @@ const Firebase.Components.BuildConfig.LibraryPackageName = "com.google.firebase.
 const Firebase.Components.BuildConfig.VersionName = "20.0.0" -> string!
 override Firebase.Components.BuildConfig.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Components.Component.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Components.Component.Builder.ThresholdClass.get -> nint
-override Firebase.Components.Component.Builder.ThresholdType.get -> System.Type!
 override Firebase.Components.Component.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Components.ComponentDiscovery.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Components.ComponentRuntime.Builder.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Components.ComponentRuntime.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Components.ComponentRuntime.ThresholdClass.get -> nint
-override Firebase.Components.ComponentRuntime.ThresholdType.get -> System.Type!
 override Firebase.Components.Dependency.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Components.DependencyCycleException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Components.DependencyCycleException.ThresholdClass.get -> nint
-override Firebase.Components.DependencyCycleException.ThresholdType.get -> System.Type!
 override Firebase.Components.DependencyException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Components.DependencyException.ThresholdClass.get -> nint
-override Firebase.Components.DependencyException.ThresholdType.get -> System.Type!
 override Firebase.Components.InvalidRegistrarException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Components.InvalidRegistrarException.ThresholdClass.get -> nint
-override Firebase.Components.InvalidRegistrarException.ThresholdType.get -> System.Type!
 override Firebase.Components.Lazy.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Components.Lazy.ThresholdClass.get -> nint
-override Firebase.Components.Lazy.ThresholdType.get -> System.Type!
 override Firebase.Components.MissingDependencyException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Components.MissingDependencyException.ThresholdClass.get -> nint
-override Firebase.Components.MissingDependencyException.ThresholdType.get -> System.Type!
 override Firebase.Components.Preconditions.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Components.Qualified.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.Events.Event.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.Events.Event.ThresholdClass.get -> nint
-override Firebase.Events.Event.ThresholdType.get -> System.Type!
 static Firebase.Components.Component.IntoSet(Java.Lang.Object? value, Firebase.Components.Qualified? anInterface) -> Firebase.Components.Component?
 static Firebase.Components.Component.IntoSet(Java.Lang.Object? value, Java.Lang.Class? anInterface) -> Firebase.Components.Component?
 static Firebase.Components.Component.IntoSetBuilder(Firebase.Components.Qualified? anInterface) -> Firebase.Components.Component.Builder?
@@ -159,6 +144,7 @@ static Firebase.Components.Preconditions.CheckNotNull(Java.Lang.Object? referenc
 static Firebase.Components.Preconditions.CheckState(bool expression, string? errorMesage) -> void
 static Firebase.Components.Qualified.InvokeQualified(Java.Lang.Class? qualifier, Java.Lang.Class? type) -> Firebase.Components.Qualified!
 static Firebase.Components.Qualified.Unqualified(Java.Lang.Class? type) -> Firebase.Components.Qualified!
+static Firebase.Inject.IDeferredExtensions.WhenAvailable(this Firebase.Inject.IDeferred! self, System.Action<Firebase.Inject.IProvider?>! p0) -> void
 virtual Firebase.Components.Component.Builder.Add(Firebase.Components.Dependency? dependency) -> Firebase.Components.Component.Builder?
 virtual Firebase.Components.Component.Builder.AlwaysEager() -> Firebase.Components.Component.Builder?
 virtual Firebase.Components.Component.Builder.Build() -> Firebase.Components.Component?

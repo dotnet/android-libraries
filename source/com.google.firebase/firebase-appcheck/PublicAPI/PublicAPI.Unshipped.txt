@@ -14,7 +14,10 @@ Firebase.AppCheck.FirebaseAppCheck.FirebaseAppCheck(nint javaReference, Android.
 Firebase.AppCheck.FirebaseAppCheck.GetLimitedUseToken() -> Android.Gms.Tasks.Task!
 Firebase.AppCheck.FirebaseAppCheck.IAppCheckListener
 Firebase.AppCheck.FirebaseAppCheck.IAppCheckListener.OnAppCheckTokenChanged(Firebase.AppCheck.AppCheckToken! p0) -> void
+Firebase.AppCheck.FirebaseAppCheck.InstallAppCheckProviderFactory(System.Func<Firebase.FirebaseApp!, Firebase.AppCheck.IAppCheckProvider!>! p0) -> void
+Firebase.AppCheck.FirebaseAppCheck.InstallAppCheckProviderFactory(System.Func<Firebase.FirebaseApp!, Firebase.AppCheck.IAppCheckProvider!>! p0, bool p1) -> void
 Firebase.AppCheck.FirebaseAppCheckKt
+Firebase.AppCheck.FirebaseAppCheckKtExtensions
 Firebase.AppCheck.FirebaseAppCheckKtxRegistrar
 Firebase.AppCheck.FirebaseAppCheckKtxRegistrar.Components.get -> System.Collections.Generic.IList<Firebase.Components.Component!>!
 Firebase.AppCheck.FirebaseAppCheckKtxRegistrar.FirebaseAppCheckKtxRegistrar() -> void
@@ -86,20 +89,12 @@ const Firebase.AppCheck.Internal.NetworkClient.Recaptcha = 4 -> int
 const Firebase.AppCheck.Internal.NetworkClient.Unknown = 0 -> int
 const Firebase.AppCheck.Internal.Util.Logger.Tag = "FirebaseAppCheck" -> string!
 override Firebase.AppCheck.AppCheckToken.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.AppCheck.AppCheckToken.ThresholdClass.get -> nint
-override Firebase.AppCheck.AppCheckToken.ThresholdType.get -> System.Type!
 override Firebase.AppCheck.BuildConfig.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.AppCheck.FirebaseAppCheck.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.AppCheck.FirebaseAppCheck.ThresholdClass.get -> nint
-override Firebase.AppCheck.FirebaseAppCheck.ThresholdType.get -> System.Type!
 override Firebase.AppCheck.FirebaseAppCheckKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.AppCheck.FirebaseAppCheckKtxRegistrar.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.AppCheck.FirebaseAppCheckRegistrar.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.AppCheck.FirebaseAppCheckRegistrar.ThresholdClass.get -> nint
-override Firebase.AppCheck.FirebaseAppCheckRegistrar.ThresholdType.get -> System.Type!
 override Firebase.AppCheck.Internal.AppCheckTokenResponse.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.AppCheck.Internal.AppCheckTokenResponse.ThresholdClass.get -> nint
-override Firebase.AppCheck.Internal.AppCheckTokenResponse.ThresholdType.get -> System.Type!
 override Firebase.AppCheck.Internal.DefaultAppCheckToken.ExpireTimeMillis.get -> long
 override Firebase.AppCheck.Internal.DefaultAppCheckToken.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.AppCheck.Internal.DefaultAppCheckToken.Token.get -> string!
@@ -118,39 +113,25 @@ override Firebase.AppCheck.Internal.DefaultFirebaseAppCheck.LimitedUseToken.get 
 override Firebase.AppCheck.Internal.DefaultFirebaseAppCheck.RemoveAppCheckListener(Firebase.AppCheck.FirebaseAppCheck.IAppCheckListener! listener) -> void
 override Firebase.AppCheck.Internal.DefaultFirebaseAppCheck.RemoveAppCheckTokenListener(Firebase.AppCheck.Interop.IAppCheckTokenListener! listener) -> void
 override Firebase.AppCheck.Internal.DefaultFirebaseAppCheck.SetTokenAutoRefreshEnabled(bool isTokenAutoRefreshEnabled) -> void
-override Firebase.AppCheck.Internal.DefaultFirebaseAppCheck.ThresholdClass.get -> nint
-override Firebase.AppCheck.Internal.DefaultFirebaseAppCheck.ThresholdType.get -> System.Type!
 override Firebase.AppCheck.Internal.DefaultTokenRefresher.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.AppCheck.Internal.DefaultTokenRefresher.ThresholdClass.get -> nint
-override Firebase.AppCheck.Internal.DefaultTokenRefresher.ThresholdType.get -> System.Type!
 override Firebase.AppCheck.Internal.HttpErrorResponse.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.AppCheck.Internal.HttpErrorResponse.ThresholdClass.get -> nint
-override Firebase.AppCheck.Internal.HttpErrorResponse.ThresholdType.get -> System.Type!
 override Firebase.AppCheck.Internal.NetworkClient.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.AppCheck.Internal.NetworkClient.ThresholdClass.get -> nint
-override Firebase.AppCheck.Internal.NetworkClient.ThresholdType.get -> System.Type!
 override Firebase.AppCheck.Internal.RetryManager.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.AppCheck.Internal.RetryManager.ThresholdClass.get -> nint
-override Firebase.AppCheck.Internal.RetryManager.ThresholdType.get -> System.Type!
 override Firebase.AppCheck.Internal.StorageHelper.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.AppCheck.Internal.StorageHelper.ThresholdClass.get -> nint
-override Firebase.AppCheck.Internal.StorageHelper.ThresholdType.get -> System.Type!
 override Firebase.AppCheck.Internal.TokenRefreshManager.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Firebase.AppCheck.Internal.Util.ClockDefaultClock.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.AppCheck.Internal.Util.ClockDefaultClock.ThresholdClass.get -> nint
-override Firebase.AppCheck.Internal.Util.ClockDefaultClock.ThresholdType.get -> System.Type!
 override Firebase.AppCheck.Internal.Util.Logger.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.AppCheck.Internal.Util.Logger.ThresholdClass.get -> nint
-override Firebase.AppCheck.Internal.Util.Logger.ThresholdType.get -> System.Type!
 override Firebase.AppCheck.Internal.Util.TokenParser.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Firebase.AppCheck.Internal.Util.TokenParser.ThresholdClass.get -> nint
-override Firebase.AppCheck.Internal.Util.TokenParser.ThresholdType.get -> System.Type!
 static Firebase.AppCheck.FirebaseAppCheck.GetInstance(Firebase.FirebaseApp! firebaseApp) -> Firebase.AppCheck.FirebaseAppCheck!
 static Firebase.AppCheck.FirebaseAppCheck.Instance.get -> Firebase.AppCheck.FirebaseAppCheck!
 static Firebase.AppCheck.FirebaseAppCheckKt.AppCheck(Firebase.Firebase! obj, Firebase.FirebaseApp! app) -> Firebase.AppCheck.FirebaseAppCheck!
 static Firebase.AppCheck.FirebaseAppCheckKt.Component1(Firebase.AppCheck.AppCheckToken! obj) -> string!
 static Firebase.AppCheck.FirebaseAppCheckKt.Component2(Firebase.AppCheck.AppCheckToken! obj) -> long
 static Firebase.AppCheck.FirebaseAppCheckKt.GetAppCheck(Firebase.Firebase! obj) -> Firebase.AppCheck.FirebaseAppCheck!
+static Firebase.AppCheck.FirebaseAppCheckKtExtensions.AppCheck(this Firebase.Firebase! obj, Firebase.FirebaseApp! app) -> Firebase.AppCheck.FirebaseAppCheck!
+static Firebase.AppCheck.FirebaseAppCheckKtExtensions.Component1(this Firebase.AppCheck.AppCheckToken! obj) -> string!
+static Firebase.AppCheck.FirebaseAppCheckKtExtensions.Component2(this Firebase.AppCheck.AppCheckToken! obj) -> long
+static Firebase.AppCheck.FirebaseAppCheckKtExtensions.GetAppCheck(this Firebase.Firebase! obj) -> Firebase.AppCheck.FirebaseAppCheck!
 static Firebase.AppCheck.Internal.AppCheckTokenResponse.FromJsonString(string! jsonString) -> Firebase.AppCheck.Internal.AppCheckTokenResponse!
 static Firebase.AppCheck.Internal.DefaultAppCheckToken.ConstructFromAppCheckTokenResponse(Firebase.AppCheck.Internal.AppCheckTokenResponse! tokenResponse) -> Firebase.AppCheck.Internal.DefaultAppCheckToken!
 static Firebase.AppCheck.Internal.DefaultAppCheckToken.ConstructFromRawToken(string! token) -> Firebase.AppCheck.Internal.DefaultAppCheckToken!

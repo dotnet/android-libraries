@@ -37,6 +37,16 @@ Android.Gms.Tasks.SuccessEventArgs
 Android.Gms.Tasks.SuccessEventArgs.Result.get -> Java.Lang.Object?
 Android.Gms.Tasks.SuccessEventArgs.SuccessEventArgs(Java.Lang.Object? result) -> void
 Android.Gms.Tasks.Task
+Android.Gms.Tasks.Task.AddOnCanceledListener(System.Action<Java.Lang.IRunnable?>! p0, Android.Gms.Tasks.IOnCanceledListener! p1) -> Android.Gms.Tasks.Task!
+Android.Gms.Tasks.Task.AddOnCompleteListener(System.Action<Java.Lang.IRunnable?>! p0, Android.Gms.Tasks.IOnCompleteListener! p1) -> Android.Gms.Tasks.Task!
+Android.Gms.Tasks.Task.AddOnFailureListener(System.Action<Java.Lang.IRunnable?>! p0, Android.Gms.Tasks.IOnFailureListener! p1) -> Android.Gms.Tasks.Task!
+Android.Gms.Tasks.Task.AddOnSuccessListener(System.Action<Java.Lang.IRunnable?>! p0, Android.Gms.Tasks.IOnSuccessListener! p1) -> Android.Gms.Tasks.Task!
+Android.Gms.Tasks.Task.ContinueWith(System.Action<Java.Lang.IRunnable?>! p0, System.Func<Android.Gms.Tasks.Task!, Java.Lang.Object?>! p1) -> Android.Gms.Tasks.Task!
+Android.Gms.Tasks.Task.ContinueWith(System.Func<Android.Gms.Tasks.Task!, Java.Lang.Object?>! p0) -> Android.Gms.Tasks.Task!
+Android.Gms.Tasks.Task.ContinueWithTask(System.Action<Java.Lang.IRunnable?>! p0, System.Func<Android.Gms.Tasks.Task!, Java.Lang.Object?>! p1) -> Android.Gms.Tasks.Task!
+Android.Gms.Tasks.Task.ContinueWithTask(System.Func<Android.Gms.Tasks.Task!, Java.Lang.Object?>! p0) -> Android.Gms.Tasks.Task!
+Android.Gms.Tasks.Task.OnSuccessTask(System.Action<Java.Lang.IRunnable?>! p0, System.Func<Java.Lang.Object?, Android.Gms.Tasks.Task!>! p1) -> Android.Gms.Tasks.Task!
+Android.Gms.Tasks.Task.OnSuccessTask(System.Func<Java.Lang.Object?, Android.Gms.Tasks.Task!>! p0) -> Android.Gms.Tasks.Task!
 Android.Gms.Tasks.Task.Task() -> void
 Android.Gms.Tasks.Task.Task(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 Android.Gms.Tasks.TaskCompletionSource
@@ -60,24 +70,12 @@ abstract Android.Gms.Tasks.Task.IsComplete.get -> bool
 abstract Android.Gms.Tasks.Task.IsSuccessful.get -> bool
 abstract Android.Gms.Tasks.Task.RawResult.get -> Java.Lang.Object?
 override Android.Gms.Tasks.CancellationToken.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Tasks.CancellationToken.ThresholdClass.get -> nint
-override Android.Gms.Tasks.CancellationToken.ThresholdType.get -> System.Type!
 override Android.Gms.Tasks.CancellationTokenSource.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Tasks.CancellationTokenSource.ThresholdClass.get -> nint
-override Android.Gms.Tasks.CancellationTokenSource.ThresholdType.get -> System.Type!
 override Android.Gms.Tasks.DuplicateTaskCompletionException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Tasks.NativeOnCompleteListener.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Tasks.NativeOnCompleteListener.ThresholdClass.get -> nint
-override Android.Gms.Tasks.NativeOnCompleteListener.ThresholdType.get -> System.Type!
 override Android.Gms.Tasks.RuntimeExecutionException.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Tasks.RuntimeExecutionException.ThresholdClass.get -> nint
-override Android.Gms.Tasks.RuntimeExecutionException.ThresholdType.get -> System.Type!
 override Android.Gms.Tasks.Task.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Tasks.Task.ThresholdClass.get -> nint
-override Android.Gms.Tasks.Task.ThresholdType.get -> System.Type!
 override Android.Gms.Tasks.TaskCompletionSource.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override Android.Gms.Tasks.TaskCompletionSource.ThresholdClass.get -> nint
-override Android.Gms.Tasks.TaskCompletionSource.ThresholdType.get -> System.Type!
 override Android.Gms.Tasks.TaskExecutors.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override Android.Gms.Tasks.TasksClass.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 static Android.Gms.Extensions.TasksExtensions.AsAsync(this Android.Gms.Tasks.Task! task) -> System.Threading.Tasks.Task!
@@ -91,6 +89,8 @@ static Android.Gms.Tasks.TasksClass.Await(Android.Gms.Tasks.Task! task) -> Java.
 static Android.Gms.Tasks.TasksClass.Await(Android.Gms.Tasks.Task! task, long timeout, Java.Util.Concurrent.TimeUnit! unit) -> Java.Lang.Object?
 static Android.Gms.Tasks.TasksClass.Call(Java.Util.Concurrent.ICallable! callable) -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.Call(Java.Util.Concurrent.IExecutor! executor, Java.Util.Concurrent.ICallable! callable) -> Android.Gms.Tasks.Task!
+static Android.Gms.Tasks.TasksClass.Call(System.Action<Java.Lang.IRunnable?>! executor, System.Func<Java.Lang.Object?>! callable) -> Android.Gms.Tasks.Task!
+static Android.Gms.Tasks.TasksClass.Call(System.Func<Java.Lang.Object?>! callable) -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.ForCanceled() -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.ForException(Java.Lang.Exception! e) -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.ForResult(Java.Lang.Object? result) -> Android.Gms.Tasks.Task!
@@ -98,10 +98,14 @@ static Android.Gms.Tasks.TasksClass.WhenAll(System.Collections.Generic.ICollecti
 static Android.Gms.Tasks.TasksClass.WhenAll(params Android.Gms.Tasks.Task![]? tasks) -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.WhenAllComplete(Java.Util.Concurrent.IExecutor! executor, System.Collections.Generic.ICollection<Android.Gms.Tasks.Task!>? tasks) -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.WhenAllComplete(Java.Util.Concurrent.IExecutor! executor, params Android.Gms.Tasks.Task![]? tasks) -> Android.Gms.Tasks.Task!
+static Android.Gms.Tasks.TasksClass.WhenAllComplete(System.Action<Java.Lang.IRunnable?>! executor, System.Collections.Generic.ICollection<Android.Gms.Tasks.Task!>? tasks) -> Android.Gms.Tasks.Task!
+static Android.Gms.Tasks.TasksClass.WhenAllComplete(System.Action<Java.Lang.IRunnable?>! executor, params Android.Gms.Tasks.Task![]? tasks) -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.WhenAllComplete(System.Collections.Generic.ICollection<Android.Gms.Tasks.Task!>? tasks) -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.WhenAllComplete(params Android.Gms.Tasks.Task![]? tasks) -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.WhenAllSuccess(Java.Util.Concurrent.IExecutor! executor, System.Collections.Generic.ICollection<Android.Gms.Tasks.Task!>? tasks) -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.WhenAllSuccess(Java.Util.Concurrent.IExecutor! executor, params Android.Gms.Tasks.Task![]? tasks) -> Android.Gms.Tasks.Task!
+static Android.Gms.Tasks.TasksClass.WhenAllSuccess(System.Action<Java.Lang.IRunnable?>! executor, System.Collections.Generic.ICollection<Android.Gms.Tasks.Task!>? tasks) -> Android.Gms.Tasks.Task!
+static Android.Gms.Tasks.TasksClass.WhenAllSuccess(System.Action<Java.Lang.IRunnable?>! executor, params Android.Gms.Tasks.Task![]? tasks) -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.WhenAllSuccess(System.Collections.Generic.ICollection<Android.Gms.Tasks.Task!>? tasks) -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.WhenAllSuccess(params Android.Gms.Tasks.Task![]? tasks) -> Android.Gms.Tasks.Task!
 static Android.Gms.Tasks.TasksClass.WithTimeout(Android.Gms.Tasks.Task! task, long timeout, Java.Util.Concurrent.TimeUnit! unit) -> Android.Gms.Tasks.Task!

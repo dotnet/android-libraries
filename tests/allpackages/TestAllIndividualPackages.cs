@@ -15,8 +15,8 @@ public class TestAllIndividualPackages
 	static string base_dir = "";
 	static string test_dir = Path.Combine ("output", "tests" , "allpackages");
 	static string configuration = "Release";
-	static string platform_version = "29";
-	static string net_version = "net10.0";
+	static string platform_version = "31"; // Required by AICore
+	static string net_version = "net12.0";
 
 	// These packages are ignored because they contain the same Java code as
 	// other packages, which causes a conflict when building the project.
@@ -25,11 +25,15 @@ public class TestAllIndividualPackages
 		"Xamarin.Protobuf.Lite",
 		"Xamarin.Google.Android.Libraries.Places.Compat",
 
+		// The standalone Ads SDK duplicates mediation types in Google Play Services Ads.
+		"Xamarin.Google.Android.Libraries.Ads.Mobile.Sdk",
+
 		// PlayServices packages
 		// - Duplicate managed types (due to Games.V2)
 		"Xamarin.GooglePlayServices.Games",
 
 		// - Duplicate Java types
+		"Xamarin.GooglePlayServices.Drive", // Also bundled in Games.V2
 		"Xamarin.GooglePlayServices.Ads.Base",
 		"Xamarin.GooglePlayServices.Ads.Lite",
 		"Xamarin.GooglePlayServices.Ads.Api",
@@ -74,9 +78,26 @@ public class TestAllIndividualPackages
 		// - Duplicate Java types
 		"Xamarin.AndroidX.Paging.Common.Jvm",
 
+		// The Android variant already contains the Compose runtime annotations.
+		"Xamarin.AndroidX.Compose.Runtime.Annotation.Jvm",
+
+		// DataStore Preferences brings in the Android variant.
+		"Xamarin.AndroidX.DataStore.Preferences.Core.Jvm",
+
 		// MLKit packages
 		// - Duplicate Java types
 		"Xamarin.Google.MLKit.FaceDetection",
+
+		// Firebase, ML Kit, and Retrofit bring in OkHttp Android. These packages use JVM.
+		"Square.OkHttp3.JVM",
+		"Square.OkHttp3.JavaNetCookieJar",
+		"Square.OkHttp3.LoggingInterceptor",
+		"Square.OkHttp3.OkHttp.Brotli",
+		"Square.OkHttp3.OkHttp.TLS",
+		"Square.OkHttp3.UrlConnection",
+
+		// Parcelize Runtime contains the same types as the old Kotlin Android Extensions runtime.
+		"Xamarin.Kotlin.Android.Extensions.Runtime.Library",
 
 		// Google Play packages
 		// - Split into separate packages, these older ones cause duplicate bound types
@@ -100,6 +121,11 @@ public class TestAllIndividualPackages
 		"Xamarin.Google.AI.Edge.LiteRT.Metadata",
 		"Xamarin.Google.AI.Edge.LiteRT.Support",
 		"Xamarin.Google.AI.Edge.LiteRT.Support.API",
+
+		// These packages bring LiteRT back through dependencies.
+		"Xamarin.GooglePlayServices.TfLite.Gpu",
+		"Xamarin.GooglePlayServices.TfLite.Java",
+		"Xamarin.GooglePlayServices.TfLite.Support",
 
 		"Xamarin.CodeHaus.Mojo.AnimalSnifferAnnotations",
 
@@ -130,17 +156,11 @@ public class TestAllIndividualPackages
 			File.WriteAllText (directory_props, props_content);
 
 		// Set up a NuGet.config file that allows us to use the locally built NuGet packages.
-		var nuget_config_src = Path.Combine (base_dir, "tests", "common", "NuGet.config");
-		var nuget_config_dst = Path.Combine (base_dir, test_dir, "NuGet.config");
-
-		if (!File.Exists (nuget_config_dst)) {
-			var contents = File.ReadAllText (nuget_config_src);
-			contents = contents.Replace ("../output", "../..");
-			File.WriteAllText (nuget_config_dst, contents);
-		}
+		AndroidLibraries.Tests.TestNuGetConfig.Write (base_dir, test_dir);
 	}
 
 	[Test]
+	[Category ("Android")]
 	public void ListenableFuture9999 ()
 	{
 		var package = Directory.GetFiles (Path.Combine (base_dir, "output"), "Xamarin.Google.Guava.ListenableFuture.9999.*.nupkg").Single ();
@@ -165,13 +185,18 @@ public class TestAllIndividualPackages
 	[Test]
 	public void PaletteKtxForwardsPaletteKt ()
 	{
-		var assembly_dir = Path.Combine (base_dir, "generated", "androidx.palette.palette-ktx", "bin", configuration);
-		var assemblies = Directory.GetFiles (assembly_dir, "Xamarin.AndroidX.Palette.Palette.Ktx.dll", SearchOption.AllDirectories);
+		var package = Directory.GetFiles (Path.Combine (base_dir, "output"), "Xamarin.AndroidX.Palette.Palette.Ktx.*.nupkg").Single ();
+		using var archive = ZipFile.OpenRead (package);
+		var assemblies = archive.Entries.Where (e => e.Name == "Xamarin.AndroidX.Palette.Palette.Ktx.dll"
+			&& e.FullName.StartsWith ("lib/", StringComparison.Ordinal)).ToArray ();
 
-		Assert.That (assemblies, Is.Not.Empty, "Build the Palette Ktx binding before checking compatibility.");
+		Assert.That (assemblies, Is.Not.Empty, "The Palette Ktx package must contain a library assembly.");
 
 		foreach (var assembly in assemblies) {
-			using var stream = File.OpenRead (assembly);
+			using var stream = new MemoryStream ();
+			using (var entry = assembly.Open ())
+				entry.CopyTo (stream);
+			stream.Position = 0;
 			using var reader = new PEReader (stream);
 			var metadata = reader.GetMetadataReader ();
 			var forwarders = metadata.ExportedTypes
@@ -180,12 +205,12 @@ public class TestAllIndividualPackages
 					&& metadata.GetString (type.Name) == "PaletteKt")
 				.ToArray ();
 
-			Assert.That (forwarders, Has.Length.EqualTo (1), assembly);
-			Assert.That (forwarders [0].IsForwarder, Is.True, assembly);
-			Assert.That (forwarders [0].Implementation.Kind, Is.EqualTo (HandleKind.AssemblyReference), assembly);
+			Assert.That (forwarders, Has.Length.EqualTo (1), assembly.FullName);
+			Assert.That (forwarders [0].IsForwarder, Is.True, assembly.FullName);
+			Assert.That (forwarders [0].Implementation.Kind, Is.EqualTo (HandleKind.AssemblyReference), assembly.FullName);
 
 			var target = metadata.GetAssemblyReference ((AssemblyReferenceHandle) forwarders [0].Implementation);
-			Assert.That (metadata.GetString (target.Name), Is.EqualTo ("Xamarin.AndroidX.Palette"), assembly);
+			Assert.That (metadata.GetString (target.Name), Is.EqualTo ("Xamarin.AndroidX.Palette"), assembly.FullName);
 		}
 	}
 
@@ -244,19 +269,20 @@ public class TestAllIndividualPackages
 				node.InnerText = $"{net_version}-android";
 			}
 		}
+		foreach (XmlNode node in xd.GetElementsByTagName ("SupportedOSPlatformVersion"))
+			node.InnerText = platform_version;
 		xd.Save(proj_file);
 
-    	ReplaceInFile (proj_file, ">21</SupportedOSPlatformVersion>", $">{platform_version}</SupportedOSPlatformVersion>");
-		ReplaceInFile (proj_file, ">21.0</SupportedOSPlatformVersion>", $">{platform_version}</SupportedOSPlatformVersion>");
 		ReplaceInFile (proj_file, $";{net_version}-ios", "");
 		ReplaceInFile (proj_file, $";{net_version}-maccatalyst", "");
 		ReplaceInFile (proj_file, $";{net_version}-windows10.0.19041.0", "");
 
 		// Get all packages to test
 		var packages = GetAllPackages (isGps);
+		Assert.That (packages, Is.Not.Empty, "No packages selected for the consumer app.");
 
 		// Add the package
-		AddPackagesToProjectFile (proj_file, packages.ToArray ());
+		AddPackagesToProjectFile (proj_file, packages);
 
 		// Build the project
 		await RunAndAssertSuccess ($"build -c {configuration} -bl", case_dir, true);
@@ -269,22 +295,21 @@ public class TestAllIndividualPackages
 		}
 	}
 
-	static IEnumerable<BinderatorConfigFileParser.ArtifactModel> GetAllPackages (bool isGps)
+	static BinderatorConfigFileParser.ArtifactModel [] GetAllPackages (bool isGps)
 	{
 		var config_file = Path.Combine (base_dir, "config.json");
 		var config = BinderatorConfigFileParser.ParseConfigurationFile (config_file).Result.FirstOrDefault ();
 		if (config?.Artifacts is null)
 			return [];
 
-		var packages = config.Artifacts.Where (a => !a.DependencyOnly).ToArray ();
+		var packages = config.Artifacts.Where (a => !a.DependencyOnly
+			&& !ignored_packages.Contains (a.NugetId)
+			&& (!isGps || a.GroupId == "com.google.android.gms")).ToArray ();
 
 		foreach (var package in packages)
 			package.NugetVersion += config.NugetVersionSuffix;
 
-		if (isGps)
-			return packages.Where (p => p.TemplateSet == "gps");
-
-		return packages.Where (p => p.TemplateSet != "gps");
+		return packages;
 	}
 
 	static void ReplaceInFile (string filename, string oldValue, string newValue)
@@ -305,9 +330,6 @@ public class TestAllIndividualPackages
 		root.AppendChild (item_group);
 
 		foreach (var package in packages) {
-			if (ignored_packages.Contains (package.NugetId))
-				continue;
-
 			var package_ref = xml.CreateElement ("PackageReference");
 			package_ref.SetAttribute ("Include", package.NugetId);
 			package_ref.SetAttribute ("Version", package.NugetVersion);

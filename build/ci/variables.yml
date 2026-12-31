@@ -4,7 +4,7 @@ variables:
   BUILD_COMMIT: $(Build.SourceVersion)
 
   # Build variables
-  mainBranchName: main                                                                  # Name of Git "main" branch
+  mainBranchName: release/net12.0                                                        # API comparison branch
   configuration: Release                                                                # Build configuration: 'Debug', 'Release'
   verbosity: 'normal'                                                                   # Build verbosity: 'minimal', 'normal', 'diagnostic'
   DOTNET_SYSTEM_NET_SECURITY_NOREVOCATIONCHECKBYDEFAULT: true
@@ -29,8 +29,7 @@ variables:
   macosAgentPoolName: VSEng-VSMac-Xamarin-Shared                                        # macOS VM pool name
   
   # Tool variables
-  dotnetVersion: '10.x'                                                                 # .NET version to install on agent
-  dotnetFrameworkVersion: 10                                                            # The number to use for TF (eg: netX.0-android)
+  dotnetFrameworkVersion: 12                                                            # The number to use for TF (eg: netX.0-android)
 
   # Standard test variables
   standardTestProject: tests/allpackages/AllPackagesTests.csproj                                                      # Standard tests project file

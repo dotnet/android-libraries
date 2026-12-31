@@ -366,11 +366,18 @@
         >
         Java.Lang.Object
     </attr>
+    <!-- Keep the JNI descriptor but marshal the package-private return type as Object. -->
     <attr
         path="/api/package[@name='com.google.firebase.firestore.local']/class[@name='MemoryPersistence']/method[@name='getReferenceDelegate' and count(parameter)=0]"
-        name="managedReturn"
+        name="return"
         >
-        Java.Lang.Object
+        java.lang.Object
+    </attr>
+    <attr
+        path="/api/package[@name='com.google.firebase.firestore.local']/class[@name='MemoryPersistence']/method[@name='getReferenceDelegate' and count(parameter)=0]"
+        name="managed-jni-signature"
+        >
+        ()Lcom/google/firebase/firestore/local/ReferenceDelegate;
     </attr>
 
 

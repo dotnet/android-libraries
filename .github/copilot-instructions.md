@@ -14,8 +14,11 @@ Creates .NET for Android bindings for Google's Java/Kotlin libraries (AndroidX, 
 - **`source/AssemblyInfo.cs`**: **DO NOT EDIT** - contains placeholder tokens
 
 ## Target Frameworks
-- `net10.0-android` (API 36)
+- `net12.0-android37.2` (minimum Android API 24)
 - Legacy Xamarin.Android support ended May 1, 2024
+
+Run `pwsh ./eng/provision-dotnet.ps1` to install the pinned nightly toolchain.
+See `docs/development-tips.md` for preview versioning and dependency updates.
 
 ## Common Build Commands
 ```bash

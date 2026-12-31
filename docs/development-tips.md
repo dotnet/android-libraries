@@ -2,6 +2,25 @@
 
 This is a collection of tasks you might want to do in this repository, and how to do them.
 
+## .NET 12 preview branch
+
+For `release/net12.0` setup, see [BUILDING.md](../BUILDING.md). Update the pinned
+nightly SDK and Android builds with:
+
+```text
+darc update-dependencies --channel ".NET 12.0.1xx SDK"
+```
+
+Update `AndroidManifestPackageId` in `eng/Versions.props` if Android changes its
+manifest package band. A maintainer must create Maestro subscriptions from
+`dotnet/dotnet` and `dotnet/android` to `release/net12.0`; version files alone do
+not create subscriptions.
+
+Keep `nugetVersionSuffix` in `config.json` and `PackageVersionSuffix` in the root
+and `util/Directory.Build.props` set to `-net12.0-preview`, not on each artifact.
+Use `bump-config` before shipping another preview with unchanged Maven versions.
+Keep `SignedPackagePublisher`'s `IsStable = true` for isolated BAR feeds.
+
 ## Updating Packages
 
 Initially, run:
@@ -26,9 +45,10 @@ Run it only after a successful full build (`dotnet cake`). After a partial
 build, it drops the namespaces of the projects that were not built. It records
 only namespaces that contain at least one public type.
 
-For PR descriptions, run:
+For PR descriptions on this branch, fetch the `release/net12.0` baseline and run:
 
 ```bash
+git fetch --no-tags origin release/net12.0:refs/remotes/origin/release/net12.0
 dotnet cake utilities.cake -t=api-diff-markdown-info-pr
 ```
 
@@ -137,6 +157,9 @@ dotnet cake --target=nuget-servicing
 The `ci` target runs this task after the `nuget` task. Some dependencies (for
 example `Xamarin.AndroidX.Room.Runtime.Android`) are not on `dotnet-public`, so
 the servicing restore also uses the packages that `nuget` writes to `output/`.
+On preview branches, a servicing dependency uses the branch suffix when its
+Maven and NuGet versions match a package built from `config.json`. Other
+servicing dependencies keep their published version pins.
 `nuget-diff.cake` compares each servicing package with its earlier version
 (for example `120.0.0.1` with `120.0.0`).
 

@@ -44,6 +44,7 @@ AndroidX.NavigationEvent.NavigationEventDispatcher.Dispose() -> void
 AndroidX.NavigationEvent.NavigationEventDispatcher.Enabled.get -> bool
 AndroidX.NavigationEvent.NavigationEventDispatcher.Enabled.set -> void
 AndroidX.NavigationEvent.NavigationEventDispatcher.History.get -> Xamarin.KotlinX.Coroutines.Flow.IStateFlow!
+AndroidX.NavigationEvent.NavigationEventDispatcher.HistoryAsAsyncEnumerable(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<AndroidX.NavigationEvent.NavigationEventHistory!>!
 AndroidX.NavigationEvent.NavigationEventDispatcher.IPriority
 AndroidX.NavigationEvent.NavigationEventDispatcher.NavigationEventDispatcher() -> void
 AndroidX.NavigationEvent.NavigationEventDispatcher.NavigationEventDispatcher(AndroidX.NavigationEvent.IOnBackCompletedFallback! onBackCompletedFallback) -> void
@@ -51,6 +52,7 @@ AndroidX.NavigationEvent.NavigationEventDispatcher.NavigationEventDispatcher(And
 AndroidX.NavigationEvent.NavigationEventDispatcher.NavigationEventDispatcher(AndroidX.NavigationEvent.NavigationEventDispatcher! parent) -> void
 AndroidX.NavigationEvent.NavigationEventDispatcher.RemoveInput(AndroidX.NavigationEvent.NavigationEventInput! input) -> void
 AndroidX.NavigationEvent.NavigationEventDispatcher.TransitionState.get -> Xamarin.KotlinX.Coroutines.Flow.IStateFlow!
+AndroidX.NavigationEvent.NavigationEventDispatcher.TransitionStateAsAsyncEnumerable(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<AndroidX.NavigationEvent.NavigationEventTransitionState!>!
 AndroidX.NavigationEvent.NavigationEventDispatcherKt
 AndroidX.NavigationEvent.NavigationEventDispatcherOwnerFactory
 AndroidX.NavigationEvent.NavigationEventHandler
@@ -93,6 +95,7 @@ AndroidX.NavigationEvent.NavigationEventInput.HasEnabledHandlers.get -> bool
 AndroidX.NavigationEvent.NavigationEventInput.NavigationEventInput() -> void
 AndroidX.NavigationEvent.NavigationEventInput.NavigationEventInput(nint javaReference, Android.Runtime.JniHandleOwnership transfer) -> void
 AndroidX.NavigationEvent.NavigationEventKt
+AndroidX.NavigationEvent.NavigationEventKtExtensions
 AndroidX.NavigationEvent.NavigationEventTransitionState
 AndroidX.NavigationEvent.NavigationEventTransitionState.Companion
 AndroidX.NavigationEvent.NavigationEventTransitionState.IDirection
@@ -109,6 +112,7 @@ AndroidX.NavigationEvent.OnBackInvokedInput.OnBackInvokedInput(nint javaReferenc
 AndroidX.NavigationEvent.OnBackInvokedOverlayInput
 AndroidX.NavigationEvent.OnBackInvokedOverlayInput.OnBackInvokedOverlayInput(Android.Window.IOnBackInvokedDispatcher! onBackInvokedDispatcher) -> void
 AndroidX.NavigationEvent.ViewTreeNavigationEventDispatcherOwner
+AndroidX.NavigationEvent.ViewTreeNavigationEventDispatcherOwnerExtensions
 const AndroidX.NavigationEvent.NavigationEvent.EdgeLeft = 0 -> int
 const AndroidX.NavigationEvent.NavigationEvent.EdgeNone = 2 -> int
 const AndroidX.NavigationEvent.NavigationEvent.EdgeRight = 1 -> int
@@ -127,36 +131,30 @@ override AndroidX.NavigationEvent.NavigationEventDispatcher.JniPeerMembers.get -
 override AndroidX.NavigationEvent.NavigationEventDispatcherKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.NavigationEvent.NavigationEventDispatcherOwnerFactory.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.NavigationEvent.NavigationEventHandler.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.NavigationEvent.NavigationEventHandler.ThresholdClass.get -> nint
-override AndroidX.NavigationEvent.NavigationEventHandler.ThresholdType.get -> System.Type!
 override AndroidX.NavigationEvent.NavigationEventHistory.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.NavigationEvent.NavigationEventInfo.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.NavigationEvent.NavigationEventInfo.None.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.NavigationEvent.NavigationEventInfo.ThresholdClass.get -> nint
-override AndroidX.NavigationEvent.NavigationEventInfo.ThresholdType.get -> System.Type!
 override AndroidX.NavigationEvent.NavigationEventInput.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.NavigationEvent.NavigationEventInput.ThresholdClass.get -> nint
-override AndroidX.NavigationEvent.NavigationEventInput.ThresholdType.get -> System.Type!
 override AndroidX.NavigationEvent.NavigationEventKt.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.NavigationEvent.NavigationEventTransitionState.Companion.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.NavigationEvent.NavigationEventTransitionState.Idle.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.NavigationEvent.NavigationEventTransitionState.InProgress.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.NavigationEvent.NavigationEventTransitionState.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.NavigationEvent.NavigationEventTransitionState.ThresholdClass.get -> nint
-override AndroidX.NavigationEvent.NavigationEventTransitionState.ThresholdType.get -> System.Type!
 override AndroidX.NavigationEvent.OnBackInvokedDefaultInput.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.NavigationEvent.OnBackInvokedInput.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-override AndroidX.NavigationEvent.OnBackInvokedInput.ThresholdClass.get -> nint
-override AndroidX.NavigationEvent.OnBackInvokedInput.ThresholdType.get -> System.Type!
 override AndroidX.NavigationEvent.OnBackInvokedOverlayInput.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
 override AndroidX.NavigationEvent.ViewTreeNavigationEventDispatcherOwner.JniPeerMembers.get -> Java.Interop.JniPeerMembers!
-static AndroidX.NavigationEvent.NavigationEventDispatcherOwnerFactory.Create(AndroidX.NavigationEvent.NavigationEventDispatcher! navigationEventDispatcher) -> AndroidX.NavigationEvent.INavigationEventDispatcherOwner!
+static AndroidX.NavigationEvent.NavigationEventDispatcherOwnerFactory.NavigationEventDispatcherOwner(AndroidX.NavigationEvent.NavigationEventDispatcher! navigationEventDispatcher) -> AndroidX.NavigationEvent.INavigationEventDispatcherOwner!
 static AndroidX.NavigationEvent.NavigationEventInfo.None.Instance.get -> AndroidX.NavigationEvent.NavigationEventInfo.None!
 static AndroidX.NavigationEvent.NavigationEventKt.ToBackEvent(AndroidX.NavigationEvent.NavigationEvent! obj) -> Android.Window.BackEvent!
 static AndroidX.NavigationEvent.NavigationEventKt.ToNavigationEvent(Android.Window.BackEvent! obj) -> AndroidX.NavigationEvent.NavigationEvent!
+static AndroidX.NavigationEvent.NavigationEventKtExtensions.ToBackEvent(this AndroidX.NavigationEvent.NavigationEvent! obj) -> Android.Window.BackEvent!
+static AndroidX.NavigationEvent.NavigationEventKtExtensions.ToNavigationEvent(this Android.Window.BackEvent! obj) -> AndroidX.NavigationEvent.NavigationEvent!
 static AndroidX.NavigationEvent.NavigationEventTransitionState.Idle.Instance.get -> AndroidX.NavigationEvent.NavigationEventTransitionState.Idle!
-static AndroidX.NavigationEvent.ViewTreeNavigationEventDispatcherOwner.Get(Android.Views.View! obj) -> AndroidX.NavigationEvent.INavigationEventDispatcherOwner?
-static AndroidX.NavigationEvent.ViewTreeNavigationEventDispatcherOwner.Set(Android.Views.View! obj, AndroidX.NavigationEvent.INavigationEventDispatcherOwner? navigationEventDispatcherOwner) -> void
+static AndroidX.NavigationEvent.ViewTreeNavigationEventDispatcherOwner.FindViewTreeNavigationEventDispatcherOwner(Android.Views.View! obj) -> AndroidX.NavigationEvent.INavigationEventDispatcherOwner?
+static AndroidX.NavigationEvent.ViewTreeNavigationEventDispatcherOwner.SetViewTreeNavigationEventDispatcherOwner(Android.Views.View! obj, AndroidX.NavigationEvent.INavigationEventDispatcherOwner? navigationEventDispatcherOwner) -> void
+static AndroidX.NavigationEvent.ViewTreeNavigationEventDispatcherOwnerExtensions.FindViewTreeNavigationEventDispatcherOwner(this Android.Views.View! obj) -> AndroidX.NavigationEvent.INavigationEventDispatcherOwner?
+static AndroidX.NavigationEvent.ViewTreeNavigationEventDispatcherOwnerExtensions.SetViewTreeNavigationEventDispatcherOwner(this Android.Views.View! obj, AndroidX.NavigationEvent.INavigationEventDispatcherOwner? navigationEventDispatcherOwner) -> void
 virtual AndroidX.NavigationEvent.NavigationEventHandler.OnBackCancelled() -> void
 virtual AndroidX.NavigationEvent.NavigationEventHandler.OnBackCompleted() -> void
 virtual AndroidX.NavigationEvent.NavigationEventHandler.OnBackProgressed(AndroidX.NavigationEvent.NavigationEvent! e) -> void
