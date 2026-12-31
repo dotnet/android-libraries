@@ -1,4 +1,6 @@
 
+using System.Text.RegularExpressions;
+
 // SECTION: Arguments and Settings
 
 var ROOT_DIR = MakeAbsolute((DirectoryPath)Argument("root", "."));
@@ -67,7 +69,7 @@ if (!nupkgs.Any()) {
 
 		if (exitCode != 0) {
 			// Remove this exception once api-tools can format the Camera.Core constructor signature.
-			if (nupkg.GetFilename().FullPath == "Xamarin.AndroidX.Camera.Core.1.7.0-net12.0-preview.nupkg" &&
+			if (Regex.IsMatch(nupkg.GetFilename().FullPath, @"\AXamarin\.AndroidX\.Camera\.Core\.[0-9]+(?:\.[0-9]+){2,3}-net12\.0-preview\.nupkg\z") &&
 				errorOutput.Contains("length ('-50') must be a non-negative value. (Parameter 'length')", StringComparison.Ordinal)) {
 				Warning("##vso[task.logissue type=warning]Camera.Core API diff is missing: api-tools crashed formatting a constructor signature.");
 				return;

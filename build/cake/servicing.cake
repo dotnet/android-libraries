@@ -12,13 +12,29 @@ Task ("binderate-servicing")
 
     // Use the same branch-wide 'nugetVersionSuffix' as config.json
     var main_config = System.Text.Json.Nodes.JsonNode.Parse (System.IO.File.ReadAllText ("./config.json")).AsArray () [0];
-    var servicing_config = System.Text.Json.Nodes.JsonNode.Parse (System.IO.File.ReadAllText (servicing_config_file));
+    var servicing_configs = System.Text.Json.Nodes.JsonNode.Parse (System.IO.File.ReadAllText (servicing_config_file)).AsArray ();
+    var servicing_config = servicing_configs [0];
     var suffix = (string) main_config ["nugetVersionSuffix"];
-    if (!string.IsNullOrEmpty (suffix))
-        servicing_config.AsArray () [0] ["nugetVersionSuffix"] = suffix;
+    if (!string.IsNullOrEmpty (suffix)) {
+        servicing_config ["nugetVersionSuffix"] = suffix;
+
+        // Use the local preview for matching pins. Other dependency-only entries still use published packages.
+        foreach (var dependency in servicing_config ["artifacts"].AsArray ().Where (a => (bool?) a ["dependencyOnly"] == true)) {
+            var version = (string) dependency ["nugetVersion"];
+            if (!string.IsNullOrEmpty (version) && main_config ["artifacts"].AsArray ().Any (a =>
+                (bool?) a ["dependencyOnly"] != true &&
+                (string) a ["groupId"] == (string) dependency ["groupId"] &&
+                (string) a ["artifactId"] == (string) dependency ["artifactId"] &&
+                (string) a ["version"] == (string) dependency ["version"] &&
+                (string) a ["nugetId"] == (string) dependency ["nugetId"] &&
+                (string) a ["nugetVersion"] == version)) {
+                dependency ["nugetVersion"] = version + suffix;
+            }
+        }
+    }
 
     var configFile = MakeAbsolute (new FilePath ("./output/servicing.config.json")).FullPath;
-    System.IO.File.WriteAllText (configFile, servicing_config.ToJsonString ());
+    System.IO.File.WriteAllText (configFile, servicing_configs.ToJsonString ());
 
     var args = new ProcessArgumentBuilder ()
         .Append ("binderate")
